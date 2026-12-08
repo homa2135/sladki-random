@@ -1,0 +1,5 @@
+{
+  "boots": ["boots", "phase_boots", "power_treads", "arcane_boots", "tranquil_boots", "travel_boots", "travel_boots_2", "guardian_greaves", "boots_of_bearing", "berserkers_sabatons"],
+  "damage": ["lesser_crit", "greater_crit", "monkey_king_bar", "desolator", "rapier", "bloodthorn", "orchid", "broadsword", "claymore", "mithril_hammer", "demon_edge", "relic", "javelin", "basher", "abyssal_blade", "silver_edge", "invis_sword", "butterfly", "moon_shard", "satanic", "armlet", "maelstrom", "mjollnir", "radiance", "bfury", "mask_of_madness", "manta", "disperser", "diffusal_blade", "witch_blade", "echo_sabre", "harpoon", "nullifier", "starforge", "devastator"],
+  "farm": ["bfury", "maelstrom", "mjollnir", "radiance", "hand_of_midas", "manta", "meteor_hammer", "starforge"]
+}

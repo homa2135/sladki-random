@@ -1,0 +1,4053 @@
+{
+  "patch": "7.42",
+  "patchDate": "2026-11-18T21:28:07.019Z",
+  "heroes": [
+    {
+      "id": 102,
+      "key": "abaddon",
+      "name": "Abaddon",
+      "attribute": "all",
+      "image": "assets/heroes/abaddon.webp",
+      "aliases": [
+        "Abaddon"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/abaddon.webm",
+      "portrait": "assets/portraits/abaddon.webp"
+    },
+    {
+      "id": 73,
+      "key": "alchemist",
+      "name": "Alchemist",
+      "attribute": "str",
+      "image": "assets/heroes/alchemist.webp",
+      "aliases": [
+        "Razzil"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/alchemist.webm",
+      "portrait": "assets/portraits/alchemist.webp"
+    },
+    {
+      "id": 68,
+      "key": "ancient_apparition",
+      "name": "Ancient Apparition",
+      "attribute": "int",
+      "image": "assets/heroes/ancient_apparition.webp",
+      "aliases": [
+        "aa"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/ancient_apparition.webm",
+      "portrait": "assets/portraits/ancient_apparition.webp"
+    },
+    {
+      "id": 1,
+      "key": "antimage",
+      "name": "Anti-Mage",
+      "attribute": "agi",
+      "image": "assets/heroes/antimage.webp",
+      "aliases": [
+        "am",
+        "wei"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/antimage.webm",
+      "portrait": "assets/portraits/antimage.webp"
+    },
+    {
+      "id": 113,
+      "key": "arc_warden",
+      "name": "Arc Warden",
+      "attribute": "all",
+      "image": "assets/heroes/arc_warden.webp",
+      "aliases": [
+        "zet",
+        "aw"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/arc_warden.webm",
+      "portrait": "assets/portraits/arc_warden.webp"
+    },
+    {
+      "id": 2,
+      "key": "axe",
+      "name": "Axe",
+      "attribute": "str",
+      "image": "assets/heroes/axe.webp",
+      "aliases": [],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/axe.webm",
+      "portrait": "assets/portraits/axe.webp"
+    },
+    {
+      "id": 3,
+      "key": "bane",
+      "name": "Bane",
+      "attribute": "all",
+      "image": "assets/heroes/bane.webp",
+      "aliases": [],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/bane.webm",
+      "portrait": "assets/portraits/bane.webp"
+    },
+    {
+      "id": 65,
+      "key": "batrider",
+      "name": "Batrider",
+      "attribute": "all",
+      "image": "assets/heroes/batrider.webp",
+      "aliases": [
+        "br"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/batrider.webm",
+      "portrait": "assets/portraits/batrider.webp"
+    },
+    {
+      "id": 38,
+      "key": "beastmaster",
+      "name": "Beastmaster",
+      "attribute": "all",
+      "image": "assets/heroes/beastmaster.webp",
+      "aliases": [
+        "bm"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/beastmaster.webm",
+      "portrait": "assets/portraits/beastmaster.webp"
+    },
+    {
+      "id": 4,
+      "key": "bloodseeker",
+      "name": "Bloodseeker",
+      "attribute": "agi",
+      "image": "assets/heroes/bloodseeker.webp",
+      "aliases": [
+        "bs"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/bloodseeker.webm",
+      "portrait": "assets/portraits/bloodseeker.webp"
+    },
+    {
+      "id": 62,
+      "key": "bounty_hunter",
+      "name": "Bounty Hunter",
+      "attribute": "agi",
+      "image": "assets/heroes/bounty_hunter.webp",
+      "aliases": [
+        "bh"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/bounty_hunter.webm",
+      "portrait": "assets/portraits/bounty_hunter.webp"
+    },
+    {
+      "id": 78,
+      "key": "brewmaster",
+      "name": "Brewmaster",
+      "attribute": "all",
+      "image": "assets/heroes/brewmaster.webp",
+      "aliases": [
+        "bm",
+        "Mangix"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/brewmaster.webm",
+      "portrait": "assets/portraits/brewmaster.webp"
+    },
+    {
+      "id": 99,
+      "key": "bristleback",
+      "name": "Bristleback",
+      "attribute": "str",
+      "image": "assets/heroes/bristleback.webp",
+      "aliases": [
+        "Rigwarl",
+        "bb"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/bristleback.webm",
+      "portrait": "assets/portraits/bristleback.webp"
+    },
+    {
+      "id": 61,
+      "key": "broodmother",
+      "name": "Broodmother",
+      "attribute": "agi",
+      "image": "assets/heroes/broodmother.webp",
+      "aliases": [
+        "bm",
+        "Arachnia",
+        "spider"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/broodmother.webm",
+      "portrait": "assets/portraits/broodmother.webp"
+    },
+    {
+      "id": 96,
+      "key": "centaur",
+      "name": "Centaur Warrunner",
+      "attribute": "str",
+      "image": "assets/heroes/centaur.webp",
+      "aliases": [
+        "centaur"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/centaur.webm",
+      "portrait": "assets/portraits/centaur.webp"
+    },
+    {
+      "id": 81,
+      "key": "chaos_knight",
+      "name": "Chaos Knight",
+      "attribute": "str",
+      "image": "assets/heroes/chaos_knight.webp",
+      "aliases": [
+        "ck"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/chaos_knight.webm",
+      "portrait": "assets/portraits/chaos_knight.webp"
+    },
+    {
+      "id": 66,
+      "key": "chen",
+      "name": "Chen",
+      "attribute": "int",
+      "image": "assets/heroes/chen.webp",
+      "aliases": [
+        "Holy Knight"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/chen.webm",
+      "portrait": "assets/portraits/chen.webp"
+    },
+    {
+      "id": 56,
+      "key": "clinkz",
+      "name": "Clinkz",
+      "attribute": "agi",
+      "image": "assets/heroes/clinkz.webp",
+      "aliases": [],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/clinkz.webm",
+      "portrait": "assets/portraits/clinkz.webp"
+    },
+    {
+      "id": 51,
+      "key": "rattletrap",
+      "name": "Clockwerk",
+      "attribute": "str",
+      "image": "assets/heroes/rattletrap.webp",
+      "aliases": [
+        "Rattletrap",
+        "cw"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/rattletrap.webm",
+      "portrait": "assets/portraits/rattletrap.webp"
+    },
+    {
+      "id": 5,
+      "key": "crystal_maiden",
+      "name": "Crystal Maiden",
+      "attribute": "int",
+      "image": "assets/heroes/crystal_maiden.webp",
+      "aliases": [
+        "cm",
+        "rylai",
+        "wolf"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/crystal_maiden.webm",
+      "portrait": "assets/portraits/crystal_maiden.webp"
+    },
+    {
+      "id": 55,
+      "key": "dark_seer",
+      "name": "Dark Seer",
+      "attribute": "int",
+      "image": "assets/heroes/dark_seer.webp",
+      "aliases": [
+        "ds",
+        "Ishkafel"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/dark_seer.webm",
+      "portrait": "assets/portraits/dark_seer.webp"
+    },
+    {
+      "id": 119,
+      "key": "dark_willow",
+      "name": "Dark Willow",
+      "attribute": "int",
+      "image": "assets/heroes/dark_willow.webp",
+      "aliases": [
+        "dw",
+        "Mireska"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/dark_willow.webm",
+      "portrait": "assets/portraits/dark_willow.webp"
+    },
+    {
+      "id": 135,
+      "key": "dawnbreaker",
+      "name": "Dawnbreaker",
+      "attribute": "str",
+      "image": "assets/heroes/dawnbreaker.webp",
+      "aliases": [
+        "Dawnbreaker",
+        "Valora"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/dawnbreaker.webm",
+      "portrait": "assets/portraits/dawnbreaker.webp"
+    },
+    {
+      "id": 50,
+      "key": "dazzle",
+      "name": "Dazzle",
+      "attribute": "all",
+      "image": "assets/heroes/dazzle.webp",
+      "aliases": [],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/dazzle.webm",
+      "portrait": "assets/portraits/dazzle.webp"
+    },
+    {
+      "id": 43,
+      "key": "death_prophet",
+      "name": "Death Prophet",
+      "attribute": "all",
+      "image": "assets/heroes/death_prophet.webp",
+      "aliases": [
+        "dp",
+        "Krobelus"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/death_prophet.webm",
+      "portrait": "assets/portraits/death_prophet.webp"
+    },
+    {
+      "id": 87,
+      "key": "disruptor",
+      "name": "Disruptor",
+      "attribute": "int",
+      "image": "assets/heroes/disruptor.webp",
+      "aliases": [
+        "disruptor"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/disruptor.webm",
+      "portrait": "assets/portraits/disruptor.webp"
+    },
+    {
+      "id": 69,
+      "key": "doom_bringer",
+      "name": "Doom",
+      "attribute": "str",
+      "image": "assets/heroes/doom_bringer.webp",
+      "aliases": [
+        "db"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/doom_bringer.webm",
+      "portrait": "assets/portraits/doom_bringer.webp"
+    },
+    {
+      "id": 49,
+      "key": "dragon_knight",
+      "name": "Dragon Knight",
+      "attribute": "str",
+      "image": "assets/heroes/dragon_knight.webp",
+      "aliases": [
+        "dk",
+        "davion",
+        "dragon's blood"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/dragon_knight.webm",
+      "portrait": "assets/portraits/dragon_knight.webp"
+    },
+    {
+      "id": 6,
+      "key": "drow_ranger",
+      "name": "Drow Ranger",
+      "attribute": "agi",
+      "image": "assets/heroes/drow_ranger.webp",
+      "aliases": [
+        "Traxex"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/drow_ranger.webm",
+      "portrait": "assets/portraits/drow_ranger.webp"
+    },
+    {
+      "id": 107,
+      "key": "earth_spirit",
+      "name": "Earth Spirit",
+      "attribute": "str",
+      "image": "assets/heroes/earth_spirit.webp",
+      "aliases": [
+        "es",
+        "Kaolin",
+        "Earth"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/earth_spirit.webm",
+      "portrait": "assets/portraits/earth_spirit.webp"
+    },
+    {
+      "id": 7,
+      "key": "earthshaker",
+      "name": "Earthshaker",
+      "attribute": "str",
+      "image": "assets/heroes/earthshaker.webp",
+      "aliases": [
+        "es",
+        "Raigor"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/earthshaker.webm",
+      "portrait": "assets/portraits/earthshaker.webp"
+    },
+    {
+      "id": 103,
+      "key": "elder_titan",
+      "name": "Elder Titan",
+      "attribute": "str",
+      "image": "assets/heroes/elder_titan.webp",
+      "aliases": [
+        "TC",
+        "Cairne",
+        "et"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/elder_titan.webm",
+      "portrait": "assets/portraits/elder_titan.webp"
+    },
+    {
+      "id": 106,
+      "key": "ember_spirit",
+      "name": "Ember Spirit",
+      "attribute": "agi",
+      "image": "assets/heroes/ember_spirit.webp",
+      "aliases": [
+        "Xin",
+        "Ember",
+        "es"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/ember_spirit.webm",
+      "portrait": "assets/portraits/ember_spirit.webp"
+    },
+    {
+      "id": 58,
+      "key": "enchantress",
+      "name": "Enchantress",
+      "attribute": "int",
+      "image": "assets/heroes/enchantress.webp",
+      "aliases": [
+        "Aiushtha"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/enchantress.webm",
+      "portrait": "assets/portraits/enchantress.webp"
+    },
+    {
+      "id": 33,
+      "key": "enigma",
+      "name": "Enigma",
+      "attribute": "all",
+      "image": "assets/heroes/enigma.webp",
+      "aliases": [],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/enigma.webm",
+      "portrait": "assets/portraits/enigma.webp"
+    },
+    {
+      "id": 41,
+      "key": "faceless_void",
+      "name": "Faceless Void",
+      "attribute": "agi",
+      "image": "assets/heroes/faceless_void.webp",
+      "aliases": [
+        "fv"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/faceless_void.webm",
+      "portrait": "assets/portraits/faceless_void.webp"
+    },
+    {
+      "id": 121,
+      "key": "grimstroke",
+      "name": "Grimstroke",
+      "attribute": "int",
+      "image": "assets/heroes/grimstroke.webp",
+      "aliases": [
+        "gs"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/grimstroke.webm",
+      "portrait": "assets/portraits/grimstroke.webp"
+    },
+    {
+      "id": 72,
+      "key": "gyrocopter",
+      "name": "Gyrocopter",
+      "attribute": "agi",
+      "image": "assets/heroes/gyrocopter.webp",
+      "aliases": [
+        "Aurel"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/gyrocopter.webm",
+      "portrait": "assets/portraits/gyrocopter.webp"
+    },
+    {
+      "id": 123,
+      "key": "hoodwink",
+      "name": "Hoodwink",
+      "attribute": "agi",
+      "image": "assets/heroes/hoodwink.webp",
+      "aliases": [
+        "squirrel",
+        "hw"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/hoodwink.webm",
+      "portrait": "assets/portraits/hoodwink.webp"
+    },
+    {
+      "id": 59,
+      "key": "huskar",
+      "name": "Huskar",
+      "attribute": "str",
+      "image": "assets/heroes/huskar.webp",
+      "aliases": [],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/huskar.webm",
+      "portrait": "assets/portraits/huskar.webp"
+    },
+    {
+      "id": 74,
+      "key": "invoker",
+      "name": "Invoker",
+      "attribute": "int",
+      "image": "assets/heroes/invoker.webp",
+      "aliases": [
+        "kid"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/invoker.webm",
+      "portrait": "assets/portraits/invoker.webp"
+    },
+    {
+      "id": 91,
+      "key": "wisp",
+      "name": "Io",
+      "attribute": "all",
+      "image": "assets/heroes/wisp.webp",
+      "aliases": [
+        "wisp"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/wisp.webm",
+      "portrait": "assets/portraits/wisp.webp"
+    },
+    {
+      "id": 64,
+      "key": "jakiro",
+      "name": "Jakiro",
+      "attribute": "int",
+      "image": "assets/heroes/jakiro.webp",
+      "aliases": [
+        "thd",
+        "twin headed dragon"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/jakiro.webm",
+      "portrait": "assets/portraits/jakiro.webp"
+    },
+    {
+      "id": 8,
+      "key": "juggernaut",
+      "name": "Juggernaut",
+      "attribute": "agi",
+      "image": "assets/heroes/juggernaut.webp",
+      "aliases": [
+        "Yurnero"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/juggernaut.webm",
+      "portrait": "assets/portraits/juggernaut.webp"
+    },
+    {
+      "id": 90,
+      "key": "keeper_of_the_light",
+      "name": "Keeper of the Light",
+      "attribute": "int",
+      "image": "assets/heroes/keeper_of_the_light.webp",
+      "aliases": [
+        "keeper",
+        "ezalor",
+        "kotl"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/keeper_of_the_light.webm",
+      "portrait": "assets/portraits/keeper_of_the_light.webp"
+    },
+    {
+      "id": 145,
+      "key": "kez",
+      "name": "Kez",
+      "attribute": "agi",
+      "image": "assets/heroes/kez.webp",
+      "aliases": [
+        "bird samurai",
+        "kestrel"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/kez.webm",
+      "portrait": "assets/portraits/kez.webp"
+    },
+    {
+      "id": 23,
+      "key": "kunkka",
+      "name": "Kunkka",
+      "attribute": "str",
+      "image": "assets/heroes/kunkka.webp",
+      "aliases": [
+        "Admiral"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/kunkka.webm",
+      "portrait": "assets/portraits/kunkka.webp"
+    },
+    {
+      "id": 155,
+      "key": "largo",
+      "name": "Largo",
+      "attribute": "str",
+      "image": "assets/heroes/largo.webp",
+      "aliases": [
+        "bard_frog"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/largo.webm",
+      "portrait": "assets/portraits/largo.webp"
+    },
+    {
+      "id": 104,
+      "key": "legion_commander",
+      "name": "Legion Commander",
+      "attribute": "str",
+      "image": "assets/heroes/legion_commander.webp",
+      "aliases": [
+        "Tresdin",
+        "Legion",
+        "lc"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/legion_commander.webm",
+      "portrait": "assets/portraits/legion_commander.webp"
+    },
+    {
+      "id": 52,
+      "key": "leshrac",
+      "name": "Leshrac",
+      "attribute": "int",
+      "image": "assets/heroes/leshrac.webp",
+      "aliases": [
+        "ts"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/leshrac.webm",
+      "portrait": "assets/portraits/leshrac.webp"
+    },
+    {
+      "id": 31,
+      "key": "lich",
+      "name": "Lich",
+      "attribute": "int",
+      "image": "assets/heroes/lich.webp",
+      "aliases": [
+        "Ethreain"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/lich.webm",
+      "portrait": "assets/portraits/lich.webp"
+    },
+    {
+      "id": 54,
+      "key": "life_stealer",
+      "name": "Lifestealer",
+      "attribute": "str",
+      "image": "assets/heroes/life_stealer.webp",
+      "aliases": [
+        "ls",
+        "Naix"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/life_stealer.webm",
+      "portrait": "assets/portraits/life_stealer.webp"
+    },
+    {
+      "id": 25,
+      "key": "lina",
+      "name": "Lina",
+      "attribute": "int",
+      "image": "assets/heroes/lina.webp",
+      "aliases": [
+        "slayer"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/lina.webm",
+      "portrait": "assets/portraits/lina.webp"
+    },
+    {
+      "id": 26,
+      "key": "lion",
+      "name": "Lion",
+      "attribute": "int",
+      "image": "assets/heroes/lion.webp",
+      "aliases": [
+        "Demon Witch"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/lion.webm",
+      "portrait": "assets/portraits/lion.webp"
+    },
+    {
+      "id": 80,
+      "key": "lone_druid",
+      "name": "Lone Druid",
+      "attribute": "agi",
+      "image": "assets/heroes/lone_druid.webp",
+      "aliases": [
+        "ld",
+        "bear",
+        "Sylla"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/lone_druid.webm",
+      "portrait": "assets/portraits/lone_druid.webp"
+    },
+    {
+      "id": 48,
+      "key": "luna",
+      "name": "Luna",
+      "attribute": "agi",
+      "image": "assets/heroes/luna.webp",
+      "aliases": [
+        "Moon Rider"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/luna.webm",
+      "portrait": "assets/portraits/luna.webp"
+    },
+    {
+      "id": 77,
+      "key": "lycan",
+      "name": "Lycan",
+      "attribute": "str",
+      "image": "assets/heroes/lycan.webp",
+      "aliases": [
+        "Banehallow",
+        "wolf"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/lycan.webm",
+      "portrait": "assets/portraits/lycan.webp"
+    },
+    {
+      "id": 97,
+      "key": "magnataur",
+      "name": "Magnus",
+      "attribute": "all",
+      "image": "assets/heroes/magnataur.webp",
+      "aliases": [
+        "magnataur",
+        "magnus"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/magnataur.webm",
+      "portrait": "assets/portraits/magnataur.webp"
+    },
+    {
+      "id": 136,
+      "key": "marci",
+      "name": "Marci",
+      "attribute": "all",
+      "image": "assets/heroes/marci.webp",
+      "aliases": [],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/marci.webm",
+      "portrait": "assets/portraits/marci.webp"
+    },
+    {
+      "id": 129,
+      "key": "mars",
+      "name": "Mars",
+      "attribute": "str",
+      "image": "assets/heroes/mars.webp",
+      "aliases": [
+        "mars"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/mars.webm",
+      "portrait": "assets/portraits/mars.webp"
+    },
+    {
+      "id": 94,
+      "key": "medusa",
+      "name": "Medusa",
+      "attribute": "agi",
+      "image": "assets/heroes/medusa.webp",
+      "aliases": [
+        "medusa",
+        "gorgon"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/medusa.webm",
+      "portrait": "assets/portraits/medusa.webp"
+    },
+    {
+      "id": 82,
+      "key": "meepo",
+      "name": "Meepo",
+      "attribute": "all",
+      "image": "assets/heroes/meepo.webp",
+      "aliases": [
+        "geomancer",
+        "meepwn"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/meepo.webm",
+      "portrait": "assets/portraits/meepo.webp"
+    },
+    {
+      "id": 9,
+      "key": "mirana",
+      "name": "Mirana",
+      "attribute": "agi",
+      "image": "assets/heroes/mirana.webp",
+      "aliases": [
+        "Princess",
+        "Moon",
+        "potm"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/mirana.webm",
+      "portrait": "assets/portraits/mirana.webp"
+    },
+    {
+      "id": 114,
+      "key": "monkey_king",
+      "name": "Monkey King",
+      "attribute": "agi",
+      "image": "assets/heroes/monkey_king.webp",
+      "aliases": [
+        "mk",
+        "Sun Wukong"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/monkey_king.webm",
+      "portrait": "assets/portraits/monkey_king.webp"
+    },
+    {
+      "id": 10,
+      "key": "morphling",
+      "name": "Morphling",
+      "attribute": "agi",
+      "image": "assets/heroes/morphling.webp",
+      "aliases": [],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/morphling.webm",
+      "portrait": "assets/portraits/morphling.webp"
+    },
+    {
+      "id": 138,
+      "key": "muerta",
+      "name": "Muerta",
+      "attribute": "int",
+      "image": "assets/heroes/muerta.webp",
+      "aliases": [],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/muerta.webm",
+      "portrait": "assets/portraits/muerta.webp"
+    },
+    {
+      "id": 89,
+      "key": "naga_siren",
+      "name": "Naga Siren",
+      "attribute": "agi",
+      "image": "assets/heroes/naga_siren.webp",
+      "aliases": [
+        "naga",
+        "Slithice"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/naga_siren.webm",
+      "portrait": "assets/portraits/naga_siren.webp"
+    },
+    {
+      "id": 53,
+      "key": "furion",
+      "name": "Nature's Prophet",
+      "attribute": "all",
+      "image": "assets/heroes/furion.webp",
+      "aliases": [
+        "np"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/furion.webm",
+      "portrait": "assets/portraits/furion.webp"
+    },
+    {
+      "id": 36,
+      "key": "necrolyte",
+      "name": "Necrophos",
+      "attribute": "int",
+      "image": "assets/heroes/necrolyte.webp",
+      "aliases": [
+        "Rotundjere"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/necrolyte.webm",
+      "portrait": "assets/portraits/necrolyte.webp"
+    },
+    {
+      "id": 60,
+      "key": "night_stalker",
+      "name": "Night Stalker",
+      "attribute": "str",
+      "image": "assets/heroes/night_stalker.webp",
+      "aliases": [
+        "ns",
+        "Balanar"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/night_stalker.webm",
+      "portrait": "assets/portraits/night_stalker.webp"
+    },
+    {
+      "id": 88,
+      "key": "nyx_assassin",
+      "name": "Nyx Assassin",
+      "attribute": "all",
+      "image": "assets/heroes/nyx_assassin.webp",
+      "aliases": [
+        "na"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/nyx_assassin.webm",
+      "portrait": "assets/portraits/nyx_assassin.webp"
+    },
+    {
+      "id": 84,
+      "key": "ogre_magi",
+      "name": "Ogre Magi",
+      "attribute": "str",
+      "image": "assets/heroes/ogre_magi.webp",
+      "aliases": [
+        "om"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/ogre_magi.webm",
+      "portrait": "assets/portraits/ogre_magi.webp"
+    },
+    {
+      "id": 57,
+      "key": "omniknight",
+      "name": "Omniknight",
+      "attribute": "str",
+      "image": "assets/heroes/omniknight.webp",
+      "aliases": [
+        "Purist Thunderwrath"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/omniknight.webm",
+      "portrait": "assets/portraits/omniknight.webp"
+    },
+    {
+      "id": 111,
+      "key": "oracle",
+      "name": "Oracle",
+      "attribute": "int",
+      "image": "assets/heroes/oracle.webp",
+      "aliases": [
+        "ora",
+        "Nerif"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/oracle.webm",
+      "portrait": "assets/portraits/oracle.webp"
+    },
+    {
+      "id": 76,
+      "key": "obsidian_destroyer",
+      "name": "Outworld Devourer",
+      "attribute": "int",
+      "image": "assets/heroes/obsidian_destroyer.webp",
+      "aliases": [
+        "od",
+        "Harbinger"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/obsidian_destroyer.webm",
+      "portrait": "assets/portraits/obsidian_destroyer.webp"
+    },
+    {
+      "id": 120,
+      "key": "pangolier",
+      "name": "Pangolier",
+      "attribute": "all",
+      "image": "assets/heroes/pangolier.webp",
+      "aliases": [
+        "ar"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/pangolier.webm",
+      "portrait": "assets/portraits/pangolier.webp"
+    },
+    {
+      "id": 44,
+      "key": "phantom_assassin",
+      "name": "Phantom Assassin",
+      "attribute": "agi",
+      "image": "assets/heroes/phantom_assassin.webp",
+      "aliases": [
+        "pa",
+        "mortred"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/phantom_assassin.webm",
+      "portrait": "assets/portraits/phantom_assassin.webp"
+    },
+    {
+      "id": 12,
+      "key": "phantom_lancer",
+      "name": "Phantom Lancer",
+      "attribute": "agi",
+      "image": "assets/heroes/phantom_lancer.webp",
+      "aliases": [
+        "pl",
+        "Azwraith"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/phantom_lancer.webm",
+      "portrait": "assets/portraits/phantom_lancer.webp"
+    },
+    {
+      "id": 110,
+      "key": "phoenix",
+      "name": "Phoenix",
+      "attribute": "str",
+      "image": "assets/heroes/phoenix.webp",
+      "aliases": [
+        "ph"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/phoenix.webm",
+      "portrait": "assets/portraits/phoenix.webp"
+    },
+    {
+      "id": 137,
+      "key": "primal_beast",
+      "name": "Primal Beast",
+      "attribute": "str",
+      "image": "assets/heroes/primal_beast.webp",
+      "aliases": [
+        "pb"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/primal_beast.webm",
+      "portrait": "assets/portraits/primal_beast.webp"
+    },
+    {
+      "id": 13,
+      "key": "puck",
+      "name": "Puck",
+      "attribute": "int",
+      "image": "assets/heroes/puck.webp",
+      "aliases": [
+        "Faerie Dragon",
+        "fd"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/puck.webm",
+      "portrait": "assets/portraits/puck.webp"
+    },
+    {
+      "id": 14,
+      "key": "pudge",
+      "name": "Pudge",
+      "attribute": "str",
+      "image": "assets/heroes/pudge.webp",
+      "aliases": [
+        "Toy Butcher"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/pudge.webm",
+      "portrait": "assets/portraits/pudge.webp"
+    },
+    {
+      "id": 45,
+      "key": "pugna",
+      "name": "Pugna",
+      "attribute": "int",
+      "image": "assets/heroes/pugna.webp",
+      "aliases": [],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/pugna.webm",
+      "portrait": "assets/portraits/pugna.webp"
+    },
+    {
+      "id": 39,
+      "key": "queenofpain",
+      "name": "Queen of Pain",
+      "attribute": "int",
+      "image": "assets/heroes/queenofpain.webp",
+      "aliases": [
+        "qop",
+        "Akasha"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/queenofpain.webm",
+      "portrait": "assets/portraits/queenofpain.webp"
+    },
+    {
+      "id": 15,
+      "key": "razor",
+      "name": "Razor",
+      "attribute": "agi",
+      "image": "assets/heroes/razor.webp",
+      "aliases": [
+        "Lightning Revenant"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/razor.webm",
+      "portrait": "assets/portraits/razor.webp"
+    },
+    {
+      "id": 32,
+      "key": "riki",
+      "name": "Riki",
+      "attribute": "agi",
+      "image": "assets/heroes/riki.webp",
+      "aliases": [
+        "Stealth Assassin",
+        "sa"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/riki.webm",
+      "portrait": "assets/portraits/riki.webp"
+    },
+    {
+      "id": 131,
+      "key": "ringmaster",
+      "name": "Ring Master",
+      "attribute": "int",
+      "image": "assets/heroes/ringmaster.webp",
+      "aliases": [
+        "rm",
+        "marionetto",
+        "cogliostro"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/ringmaster.webm",
+      "portrait": "assets/portraits/ringmaster.webp"
+    },
+    {
+      "id": 86,
+      "key": "rubick",
+      "name": "Rubick",
+      "attribute": "int",
+      "image": "assets/heroes/rubick.webp",
+      "aliases": [
+        "rubick"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/rubick.webm",
+      "portrait": "assets/portraits/rubick.webp"
+    },
+    {
+      "id": 16,
+      "key": "sand_king",
+      "name": "Sand King",
+      "attribute": "all",
+      "image": "assets/heroes/sand_king.webp",
+      "aliases": [
+        "sk",
+        "Crixalis"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/sand_king.webm",
+      "portrait": "assets/portraits/sand_king.webp"
+    },
+    {
+      "id": 79,
+      "key": "shadow_demon",
+      "name": "Shadow Demon",
+      "attribute": "int",
+      "image": "assets/heroes/shadow_demon.webp",
+      "aliases": [
+        "sd"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/shadow_demon.webm",
+      "portrait": "assets/portraits/shadow_demon.webp"
+    },
+    {
+      "id": 11,
+      "key": "nevermore",
+      "name": "Shadow Fiend",
+      "attribute": "agi",
+      "image": "assets/heroes/nevermore.webp",
+      "aliases": [
+        "sf",
+        "nevermore"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/nevermore.webm",
+      "portrait": "assets/portraits/nevermore.webp"
+    },
+    {
+      "id": 27,
+      "key": "shadow_shaman",
+      "name": "Shadow Shaman",
+      "attribute": "int",
+      "image": "assets/heroes/shadow_shaman.webp",
+      "aliases": [
+        "ss",
+        "Rhasta"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/shadow_shaman.webm",
+      "portrait": "assets/portraits/shadow_shaman.webp"
+    },
+    {
+      "id": 75,
+      "key": "silencer",
+      "name": "Silencer",
+      "attribute": "int",
+      "image": "assets/heroes/silencer.webp",
+      "aliases": [
+        "Nortrom"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/silencer.webm",
+      "portrait": "assets/portraits/silencer.webp"
+    },
+    {
+      "id": 101,
+      "key": "skywrath_mage",
+      "name": "Skywrath Mage",
+      "attribute": "int",
+      "image": "assets/heroes/skywrath_mage.webp",
+      "aliases": [
+        "dragonus",
+        "sm",
+        "Dragonus"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/skywrath_mage.webm",
+      "portrait": "assets/portraits/skywrath_mage.webp"
+    },
+    {
+      "id": 28,
+      "key": "slardar",
+      "name": "Slardar",
+      "attribute": "str",
+      "image": "assets/heroes/slardar.webp",
+      "aliases": [
+        "Slithereen Guard"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/slardar.webm",
+      "portrait": "assets/portraits/slardar.webp"
+    },
+    {
+      "id": 93,
+      "key": "slark",
+      "name": "Slark",
+      "attribute": "agi",
+      "image": "assets/heroes/slark.webp",
+      "aliases": [
+        "slark"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/slark.webm",
+      "portrait": "assets/portraits/slark.webp"
+    },
+    {
+      "id": 128,
+      "key": "snapfire",
+      "name": "Snapfire",
+      "attribute": "all",
+      "image": "assets/heroes/snapfire.webp",
+      "aliases": [
+        "snap",
+        "mortimer"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/snapfire.webm",
+      "portrait": "assets/portraits/snapfire.webp"
+    },
+    {
+      "id": 35,
+      "key": "sniper",
+      "name": "Sniper",
+      "attribute": "agi",
+      "image": "assets/heroes/sniper.webp",
+      "aliases": [
+        "Kardel Sharpeye"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/sniper.webm",
+      "portrait": "assets/portraits/sniper.webp"
+    },
+    {
+      "id": 67,
+      "key": "spectre",
+      "name": "Spectre",
+      "attribute": "agi",
+      "image": "assets/heroes/spectre.webp",
+      "aliases": [
+        "Mercurial"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/spectre.webm",
+      "portrait": "assets/portraits/spectre.webp"
+    },
+    {
+      "id": 71,
+      "key": "spirit_breaker",
+      "name": "Spirit Breaker",
+      "attribute": "str",
+      "image": "assets/heroes/spirit_breaker.webp",
+      "aliases": [
+        "sb",
+        "Barathrum"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/spirit_breaker.webm",
+      "portrait": "assets/portraits/spirit_breaker.webp"
+    },
+    {
+      "id": 17,
+      "key": "storm_spirit",
+      "name": "Storm Spirit",
+      "attribute": "int",
+      "image": "assets/heroes/storm_spirit.webp",
+      "aliases": [
+        "ss",
+        "raijin",
+        "thunderkeg"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/storm_spirit.webm",
+      "portrait": "assets/portraits/storm_spirit.webp"
+    },
+    {
+      "id": 18,
+      "key": "sven",
+      "name": "Sven",
+      "attribute": "str",
+      "image": "assets/heroes/sven.webp",
+      "aliases": [
+        "Rogue Knight"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/sven.webm",
+      "portrait": "assets/portraits/sven.webp"
+    },
+    {
+      "id": 105,
+      "key": "techies",
+      "name": "Techies",
+      "attribute": "all",
+      "image": "assets/heroes/techies.webp",
+      "aliases": [
+        "Squee",
+        "Spleen",
+        "Spoon"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/techies.webm",
+      "portrait": "assets/portraits/techies.webp"
+    },
+    {
+      "id": 46,
+      "key": "templar_assassin",
+      "name": "Templar Assassin",
+      "attribute": "agi",
+      "image": "assets/heroes/templar_assassin.webp",
+      "aliases": [
+        "ta",
+        "Lanaya"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/templar_assassin.webm",
+      "portrait": "assets/portraits/templar_assassin.webp"
+    },
+    {
+      "id": 109,
+      "key": "terrorblade",
+      "name": "Terrorblade",
+      "attribute": "agi",
+      "image": "assets/heroes/terrorblade.webp",
+      "aliases": [
+        "tb"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/terrorblade.webm",
+      "portrait": "assets/portraits/terrorblade.webp"
+    },
+    {
+      "id": 29,
+      "key": "tidehunter",
+      "name": "Tidehunter",
+      "attribute": "str",
+      "image": "assets/heroes/tidehunter.webp",
+      "aliases": [
+        "th",
+        "Leviathan"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/tidehunter.webm",
+      "portrait": "assets/portraits/tidehunter.webp"
+    },
+    {
+      "id": 98,
+      "key": "shredder",
+      "name": "Timbersaw",
+      "attribute": "str",
+      "image": "assets/heroes/shredder.webp",
+      "aliases": [
+        "Rizzrack",
+        "Shredder",
+        "Timbersaw"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/shredder.webm",
+      "portrait": "assets/portraits/shredder.webp"
+    },
+    {
+      "id": 34,
+      "key": "tinker",
+      "name": "Tinker",
+      "attribute": "int",
+      "image": "assets/heroes/tinker.webp",
+      "aliases": [
+        "Boush"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/tinker.webm",
+      "portrait": "assets/portraits/tinker.webp"
+    },
+    {
+      "id": 19,
+      "key": "tiny",
+      "name": "Tiny",
+      "attribute": "str",
+      "image": "assets/heroes/tiny.webp",
+      "aliases": [
+        "Stone Giant"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/tiny.webm",
+      "portrait": "assets/portraits/tiny.webp"
+    },
+    {
+      "id": 83,
+      "key": "treant",
+      "name": "Treant Protector",
+      "attribute": "str",
+      "image": "assets/heroes/treant.webp",
+      "aliases": [],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/treant.webm",
+      "portrait": "assets/portraits/treant.webp"
+    },
+    {
+      "id": 95,
+      "key": "troll_warlord",
+      "name": "Troll Warlord",
+      "attribute": "agi",
+      "image": "assets/heroes/troll_warlord.webp",
+      "aliases": [
+        "troll",
+        "jahrakal"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/troll_warlord.webm",
+      "portrait": "assets/portraits/troll_warlord.webp"
+    },
+    {
+      "id": 100,
+      "key": "tusk",
+      "name": "Tusk",
+      "attribute": "str",
+      "image": "assets/heroes/tusk.webp",
+      "aliases": [
+        "Tuskarr",
+        "Ymir"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/tusk.webm",
+      "portrait": "assets/portraits/tusk.webp"
+    },
+    {
+      "id": 108,
+      "key": "abyssal_underlord",
+      "name": "Underlord",
+      "attribute": "str",
+      "image": "assets/heroes/abyssal_underlord.webp",
+      "aliases": [
+        "PitLord",
+        "Azgalor",
+        "ul"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/abyssal_underlord.webm",
+      "portrait": "assets/portraits/abyssal_underlord.webp"
+    },
+    {
+      "id": 85,
+      "key": "undying",
+      "name": "Undying",
+      "attribute": "str",
+      "image": "assets/heroes/undying.webp",
+      "aliases": [
+        "Dirge"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/undying.webm",
+      "portrait": "assets/portraits/undying.webp"
+    },
+    {
+      "id": 70,
+      "key": "ursa",
+      "name": "Ursa",
+      "attribute": "agi",
+      "image": "assets/heroes/ursa.webp",
+      "aliases": [
+        "Ulfsaar"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/ursa.webm",
+      "portrait": "assets/portraits/ursa.webp"
+    },
+    {
+      "id": 20,
+      "key": "vengefulspirit",
+      "name": "Vengeful Spirit",
+      "attribute": "agi",
+      "image": "assets/heroes/vengefulspirit.webp",
+      "aliases": [
+        "vs",
+        "Shendelzare"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/vengefulspirit.webm",
+      "portrait": "assets/portraits/vengefulspirit.webp"
+    },
+    {
+      "id": 40,
+      "key": "venomancer",
+      "name": "Venomancer",
+      "attribute": "all",
+      "image": "assets/heroes/venomancer.webp",
+      "aliases": [
+        "Lesale"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/venomancer.webm",
+      "portrait": "assets/portraits/venomancer.webp"
+    },
+    {
+      "id": 47,
+      "key": "viper",
+      "name": "Viper",
+      "attribute": "agi",
+      "image": "assets/heroes/viper.webp",
+      "aliases": [
+        "Netherdrake"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/viper.webm",
+      "portrait": "assets/portraits/viper.webp"
+    },
+    {
+      "id": 92,
+      "key": "visage",
+      "name": "Visage",
+      "attribute": "all",
+      "image": "assets/heroes/visage.webp",
+      "aliases": [
+        "visage",
+        "Necrolic"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/visage.webm",
+      "portrait": "assets/portraits/visage.webp"
+    },
+    {
+      "id": 126,
+      "key": "void_spirit",
+      "name": "Void Spirit",
+      "attribute": "all",
+      "image": "assets/heroes/void_spirit.webp",
+      "aliases": [
+        "Void",
+        "VS",
+        "Inai"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/void_spirit.webm",
+      "portrait": "assets/portraits/void_spirit.webp"
+    },
+    {
+      "id": 37,
+      "key": "warlock",
+      "name": "Warlock",
+      "attribute": "int",
+      "image": "assets/heroes/warlock.webp",
+      "aliases": [
+        "wl",
+        "Demnok Lannik"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/warlock.webm",
+      "portrait": "assets/portraits/warlock.webp"
+    },
+    {
+      "id": 63,
+      "key": "weaver",
+      "name": "Weaver",
+      "attribute": "agi",
+      "image": "assets/heroes/weaver.webp",
+      "aliases": [
+        "nw",
+        "Skitskurr"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/weaver.webm",
+      "portrait": "assets/portraits/weaver.webp"
+    },
+    {
+      "id": 21,
+      "key": "windrunner",
+      "name": "Windranger",
+      "attribute": "all",
+      "image": "assets/heroes/windrunner.webp",
+      "aliases": [
+        "wr",
+        "Lyralei"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/windrunner.webm",
+      "portrait": "assets/portraits/windrunner.webp"
+    },
+    {
+      "id": 112,
+      "key": "winter_wyvern",
+      "name": "Winter Wyvern",
+      "attribute": "int",
+      "image": "assets/heroes/winter_wyvern.webp",
+      "aliases": [
+        "ww",
+        "Auroth"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/winter_wyvern.webm",
+      "portrait": "assets/portraits/winter_wyvern.webp"
+    },
+    {
+      "id": 30,
+      "key": "witch_doctor",
+      "name": "Witch Doctor",
+      "attribute": "int",
+      "image": "assets/heroes/witch_doctor.webp",
+      "aliases": [
+        "wd",
+        "Zharvakko"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/witch_doctor.webm",
+      "portrait": "assets/portraits/witch_doctor.webp"
+    },
+    {
+      "id": 42,
+      "key": "skeleton_king",
+      "name": "Wraith King",
+      "attribute": "str",
+      "image": "assets/heroes/skeleton_king.webp",
+      "aliases": [
+        "sk",
+        "snk",
+        "wk",
+        "skeleton",
+        "one true king",
+        "Ostarion"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/skeleton_king.webm",
+      "portrait": "assets/portraits/skeleton_king.webp"
+    },
+    {
+      "id": 22,
+      "key": "zuus",
+      "name": "Zeus",
+      "attribute": "int",
+      "image": "assets/heroes/zuus.webp",
+      "aliases": [
+        "Lord of Heaven"
+      ],
+      "large": "https://cdn.fastly.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/zuus.webm",
+      "portrait": "assets/portraits/zuus.webp"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "key": "blink",
+      "name": "Blink Dagger",
+      "ru": "Blink Dagger",
+      "cost": 2250,
+      "image": "assets/items/blink.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Blink\n Мгновенно перемещает к указанной точке на расстоянии до 1200.\n\nПредмет нельзя использовать, если в последние 3.0 сек. его владелец получал урон от вражеских героев или Рошана.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Blink",
+          "description": "Teleport to a target point up to 1200 units away. \n\nBlink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan."
+        }
+      ],
+      "stats": []
+    },
+    {
+      "id": 3,
+      "key": "broadsword",
+      "name": "Broadsword",
+      "ru": "Broadsword",
+      "cost": 1000,
+      "image": "assets/items/broadsword.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 15 Damage"
+      ]
+    },
+    {
+      "id": 5,
+      "key": "claymore",
+      "name": "Claymore",
+      "ru": "Claymore",
+      "cost": 1350,
+      "image": "assets/items/claymore.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 20 Damage"
+      ]
+    },
+    {
+      "id": 7,
+      "key": "javelin",
+      "name": "Javelin",
+      "ru": "Javelin",
+      "cost": 900,
+      "image": "assets/items/javelin.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Пассивное: Pierce\n Каждая атака может с вероятностью в 25% пройти сквозь уклонение и нанести 60 магического урона.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Pierce",
+          "description": "Grants each attack a 25% chance to pierce through evasion and deal 60 bonus magical damage."
+        }
+      ],
+      "stats": []
+    },
+    {
+      "id": 8,
+      "key": "mithril_hammer",
+      "name": "Mithril Hammer",
+      "ru": "Mithril Hammer",
+      "cost": 1600,
+      "image": "assets/items/mithril_hammer.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 24 Damage"
+      ]
+    },
+    {
+      "id": 247,
+      "key": "moon_shard",
+      "name": "Moon Shard",
+      "ru": "Moon Shard",
+      "cost": 4000,
+      "image": "assets/items/moon_shard.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Использование: Consume\n Поглощает предмет и навсегда увеличивает скорость атаки на 60, а радиус обзора ночью — на 200. Можно поглотить лишь один Moon Shard.\n\nПассивное: Shade Sight\nУвеличивает радиус обзора ночью.",
+      "abilities": [
+        {
+          "type": "use",
+          "name": "Consume",
+          "description": "Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision. Max 1 use."
+        },
+        {
+          "type": "passive",
+          "name": "Shade Sight",
+          "description": "Grants bonus night vision."
+        }
+      ],
+      "stats": [
+        "+ 140 Attack Speed",
+        "+ 400 Bonus Night Vision"
+      ]
+    },
+    {
+      "id": 24,
+      "key": "ultimate_orb",
+      "name": "Ultimate Orb",
+      "ru": "Ultimate Orb",
+      "cost": 2800,
+      "image": "assets/items/ultimate_orb.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 15 All Attributes"
+      ]
+    },
+    {
+      "id": 29,
+      "key": "boots",
+      "name": "Boots of Speed",
+      "ru": "Boots of Speed",
+      "cost": 500,
+      "image": "assets/items/boots.webp",
+      "categories": [
+        "boots"
+      ],
+      "available": true,
+      "description": "Бонусы к скорости передвижения от нескольких пар ботинок не складываются.",
+      "abilities": [],
+      "stats": [
+        "+ 45 Movement Speed"
+      ]
+    },
+    {
+      "id": 48,
+      "key": "travel_boots",
+      "name": "Boots of Travel",
+      "ru": "Boots of Travel",
+      "cost": 2500,
+      "image": "assets/items/travel_boots.webp",
+      "categories": [
+        "boots"
+      ],
+      "available": true,
+      "description": "Улучшение Town Portal Scroll\nУлучшает свиток телепортации: он позволяет телепортироваться к существам, перезаряжается быстрее и не расходует заряды.\nОсновные бонусы к скорости передвижения от нескольких пар ботинок не складываются.",
+      "abilities": [
+        {
+          "type": "upgrade",
+          "name": "Town Portal Scroll",
+          "description": "Upgrades your Town Portal Scroll, allowing it to target units, reduces cooldown and does not consume a charge on usage."
+        }
+      ],
+      "stats": [
+        "+ 90 Movement Speed",
+        "TOWN PORTAL SCROLL COOLDOWN: 40"
+      ]
+    },
+    {
+      "id": 220,
+      "key": "travel_boots_2",
+      "name": "Boots of Travel 2",
+      "ru": "Boots of Travel 2",
+      "cost": 4500,
+      "image": "assets/items/travel_boots_2.webp",
+      "categories": [
+        "boots"
+      ],
+      "available": true,
+      "description": "Улучшение Town Portal Scroll\nУлучшает свиток телепортации: он позволяет телепортироваться к существам и героям, перезаряжается и применяется быстрее и не расходует заряды.\nОсновные бонусы к скорости передвижения от нескольких пар ботинок не складываются.",
+      "abilities": [
+        {
+          "type": "upgrade",
+          "name": "Town Portal Scroll",
+          "description": "Upgrades your Town Portal Scroll, allowing it to target units and heroes, reduces cooldown, channel time and does not consume a charge on usage."
+        }
+      ],
+      "stats": [
+        "+ 110 Movement Speed",
+        "TOWN PORTAL SCROLL COOLDOWN: 40",
+        "TOWN PORTAL SCROLL CHANNEL TIME: 2"
+      ]
+    },
+    {
+      "id": 50,
+      "key": "phase_boots",
+      "name": "Phase Boots",
+      "ru": "Phase Boots",
+      "cost": 1450,
+      "image": "assets/items/phase_boots.webp",
+      "categories": [
+        "boots"
+      ],
+      "available": true,
+      "description": "Активное: Phase\n Увеличивает скорость передвижения на 20% для героев ближнего боя и на 10% для героев дальнего боя, а также позволяет проходить сквозь существ и поворачиваться быстрее. Действует 3.0 сек.\nБонусы к скорости передвижения от нескольких пар ботинок не складываются.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Phase",
+          "description": "Gives 20% increased movement speed on melee heroes, and 10% on ranged heroes, and lets you move through units and turn more quickly for 3 seconds."
+        }
+      ],
+      "stats": [
+        "+ 45 Move Speed (Ranged Heroes)",
+        "+ 55 Move Speed (Melee Heroes)",
+        "+ 15 Damage",
+        "+ 4 Armor"
+      ]
+    },
+    {
+      "id": 51,
+      "key": "demon_edge",
+      "name": "Demon Edge",
+      "ru": "Demon Edge",
+      "cost": 2200,
+      "image": "assets/items/demon_edge.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 40 Damage"
+      ]
+    },
+    {
+      "id": 52,
+      "key": "eagle",
+      "name": "Eaglesong",
+      "ru": "Eaglesong",
+      "cost": 2800,
+      "image": "assets/items/eagle.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 25 Agility"
+      ]
+    },
+    {
+      "id": 53,
+      "key": "reaver",
+      "name": "Reaver",
+      "ru": "Reaver",
+      "cost": 2800,
+      "image": "assets/items/reaver.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 25 Strength"
+      ]
+    },
+    {
+      "id": 54,
+      "key": "relic",
+      "name": "Sacred Relic",
+      "ru": "Sacred Relic",
+      "cost": 3400,
+      "image": "assets/items/relic.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 55 Damage"
+      ]
+    },
+    {
+      "id": 55,
+      "key": "hyperstone",
+      "name": "Hyperstone",
+      "ru": "Hyperstone",
+      "cost": 2000,
+      "image": "assets/items/hyperstone.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 60 Attack Speed"
+      ]
+    },
+    {
+      "id": 58,
+      "key": "mystic_staff",
+      "name": "Mystic Staff",
+      "ru": "Mystic Staff",
+      "cost": 2800,
+      "image": "assets/items/mystic_staff.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 25 Intelligence"
+      ]
+    },
+    {
+      "id": 63,
+      "key": "power_treads",
+      "name": "Power Treads",
+      "ru": "Power Treads",
+      "cost": 1400,
+      "image": "assets/items/power_treads.webp",
+      "categories": [
+        "boots"
+      ],
+      "available": true,
+      "description": "Активное: Switch Attribute\nМеняет атрибут, который получает бонус: +10 к силе, ловкости или интеллекту.\nБонусы к скорости передвижения от нескольких пар ботинок не складываются.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Switch Attribute",
+          "description": "Switches between +10 Strength, +10 Agility, or +10 Intelligence."
+        }
+      ],
+      "stats": [
+        "+ 45 Move Speed (Ranged Heroes)",
+        "+ 55 Move Speed (Melee Heroes)",
+        "+ 10 Selected Attribute",
+        "+ 25 Attack Speed"
+      ]
+    },
+    {
+      "id": 1107,
+      "key": "phylactery",
+      "name": "Phylactery",
+      "ru": "Phylactery",
+      "cost": 2600,
+      "image": "assets/items/phylactery.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Empower Spell\n Следующая направленная способность, применённая на врага, отдельно нанесёт ему ещё 130 урона и замедлит его на 40%. Длительность: 2 сек.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Empower Spell",
+          "description": "The next Unit Target spell you cast on an enemy deals a separate 130 bonus damage to the target and slows them by 40% for 2s."
+        }
+      ],
+      "stats": [
+        "+ 6 All Attributes",
+        "+ 5.5 Health Regeneration",
+        "+ 2.25 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 1808,
+      "key": "angels_demise",
+      "name": "Khanda",
+      "ru": "Khanda",
+      "cost": 5600,
+      "image": "assets/items/angels_demise.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Empower Spell\n Следующая способность, направленная на врага, отдельно нанесёт ему ещё 250 урона, замедлит его передвижение на 30% и отключит его пассивные способности. Длительность: 4 сек.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Empower Spell",
+          "description": "The next Unit Target spell you cast on an enemy deals a separate 250 additional damage, disables their passives, and slows their movement speed by 30% for 4s."
+        }
+      ],
+      "stats": [
+        "+ 450 Health",
+        "+ 450 Mana",
+        "+ 8 All Attributes",
+        "+ 7 Health Regeneration",
+        "+ 3 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 1955,
+      "key": "caduceus",
+      "name": "Caduceus",
+      "ru": "Caduceus",
+      "cost": 5400,
+      "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/caduceus.png",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Force\nТолкает выбранное существо в направлении его взгляда на расстояние в 600.\nПассивное: Empower Spell\nСледующая направленная способность, применённая на врага, отдельно нанесёт ему ещё 175 урона и замедлит его передвижение на 40%. Длительность: 2 сек.\n\nСледующая направленная способность, применённая на союзника, излечит ему 200 здоровья и ускорит его передвижение на 20%. Длительность: 2 сек.\n\nЦель заклинания Force всегда получает эффект Empower Spell, игнорируя его перезарядку.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Force",
+          "description": "Pushes any target unit 600 units in the direction it is facing, and applies one instance of Empower Spell to them."
+        },
+        {
+          "type": "passive",
+          "name": "Empower Spell",
+          "description": "The next Unit Target spell you cast on an enemy deals a separate 175 bonus damage to the target and slows them by 40% for 2s.\n\nThe next Unit Target spell you cast on an ally heals them for 200 and increases their movement speed by 20% for 2s."
+        }
+      ],
+      "stats": [
+        "+ 8 Strength",
+        "+ 8 Agility",
+        "+ 20 Intelligence",
+        "+ 175 Health",
+        "+ 6 Health Regeneration",
+        "+ 3 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 65,
+      "key": "hand_of_midas",
+      "name": "Hand of Midas",
+      "ru": "Hand of Midas",
+      "cost": 2200,
+      "image": "assets/items/hand_of_midas.webp",
+      "categories": [
+        "farm"
+      ],
+      "available": true,
+      "description": "Активное: Transmute\n Убивает выбранную цель (но не героя) и даёт за неё 160 золота. При применении на нейтрального крипа гарантирует получение безумрудов, если не все из них получены.\n\nНе действует на древних крипов.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Transmute",
+          "description": "Kills a non-hero target for 160 gold. Killing a neutral creep additionally grants a madstone bundle. \n\n Cannot be used on Ancient creeps."
+        }
+      ],
+      "stats": [
+        "+ 40 Attack Speed"
+      ]
+    },
+    {
+      "id": 534,
+      "key": "witch_blade",
+      "name": "Witch Blade",
+      "ru": "Witch Blade",
+      "cost": 2775,
+      "image": "assets/items/witch_blade.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Пассивное: Witch Blade\nСледующая атака отравит жертву на 4 сек., замедлив её на 25% и каждую секунду нанося ей урон, равный интеллекту владельца, помноженному на 0.75. Этой атакой невозможно промахнуться.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Witch Blade",
+          "description": "Causes your next attack to apply a poison for 4 seconds, slowing by 25% and dealing 0.75x your intelligence as damage every second. This attack has True Strike."
+        }
+      ],
+      "stats": [
+        "+ 40 Attack Speed",
+        "+ 12 Intelligence",
+        "+ 1.5 Mana Regeneration",
+        "+ 5 Armor",
+        "+ 300 Projectile Speed"
+      ]
+    },
+    {
+      "id": 81,
+      "key": "vladmir",
+      "name": "Vladmir's Offering",
+      "ru": "Vladmir's Offering",
+      "cost": 2200,
+      "image": "assets/items/vladmir.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Vladmir's Aura\nУвеличивает вампиризм союзников на 20%, их урон на 18%, броню на 1.0 и восстановление маны на 1.\n\nРадиус: 1200",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Vladmir's Aura",
+          "description": "Grants 20% lifesteal, 18% bonus damage, 1 mana regeneration, and 1 armor to nearby allies.\n\nRadius: 1200"
+        }
+      ],
+      "stats": [
+        "+ 2 Armor",
+        "+ 0.75 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 1944,
+      "key": "ristuls_devotion",
+      "name": "Ristul's Devotion",
+      "ru": "Ristul's Devotion",
+      "cost": 3800,
+      "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/ristuls_devotion.png",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Ristul's Aura\nУвеличивает урон союзников на 18%, их вампиризм на 20%, вампиризм заклинаниями на 18, броню на 2 и восстановление маны на 1.\n\nРадиус: 1200",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Ristul's Aura",
+          "description": "Grants 20% lifesteal, 18% spell lifesteal, 18% bonus damage, 1 mana regeneration, and 2 armor to nearby allies.\n\nRadius: 1200"
+        }
+      ],
+      "stats": [
+        "+ 8 Armor",
+        "+ 1 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 269,
+      "key": "holy_locket",
+      "name": "Holy Locket",
+      "ru": "Holy Locket",
+      "cost": 2250,
+      "image": "assets/items/holy_locket.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Energy Charge",
+          "description": "Target an allied unit to increase their incoming Heal Amplification by 15% for 4s and instantly restore 17 health and 15 mana per charge stored. \n\nAutomatically gains a charge every 10 seconds and whenever a visible enemy within 1200 range uses an ability."
+        },
+        {
+          "type": "passive",
+          "name": "Holy Blessing",
+          "description": "Amplifies heals you provide by 10%."
+        }
+      ],
+      "stats": [
+        "+ 7 All Attributes",
+        "COOLDOWN: 13"
+      ]
+    },
+    {
+      "id": 90,
+      "key": "pipe",
+      "name": "Pipe of Insight",
+      "ru": "Pipe of Insight",
+      "cost": 3725,
+      "image": "assets/items/pipe.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Barrier\nСоздаёт на владельце и окружающих его союзниках барьер, поглощающий 425 магического урона. Действует 8.0 сек.\n\nРадиус: 1200\n\nПассивное: Insight Aura\nУвеличивает сопротивление магии у союзников поблизости на 8%.\n\nРадиус: 1200",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Barrier",
+          "description": "Gives a magic damage barrier that absorbs 425 damage to all nearby allies. Lasts 8 seconds.\n\nRadius: 1200"
+        },
+        {
+          "type": "passive",
+          "name": "Insight Aura",
+          "description": "Gives allied units 8% magic resistance.\n\nRadius: 1200"
+        }
+      ],
+      "stats": [
+        "+ 14 Health Regeneration",
+        "+ 20% Magic Resistance"
+      ]
+    },
+    {
+      "id": 96,
+      "key": "sheepstick",
+      "name": "Scythe of Vyse",
+      "ru": "Scythe of Vyse",
+      "cost": 5200,
+      "image": "assets/items/sheepstick.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Hex\nПревращает цель в безобидную зверушку на 2.8 сек. Жертва не может атаковать, применять способности или использовать предметы, а её базовая скорость падает до 140.\nМгновенно уничтожает иллюзии.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Hex",
+          "description": "Turns a target unit into a harmless critter for 2.8 seconds. The target has a base movement speed of 140 and will be silenced, muted, and disarmed.\nInstantly destroys illusions."
+        }
+      ],
+      "stats": [
+        "+ 30 Intelligence",
+        "+ 8.5 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 98,
+      "key": "orchid",
+      "name": "Orchid Malevolence",
+      "ru": "Orchid Malevolence",
+      "cost": 3275,
+      "image": "assets/items/orchid.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Активное: Soul Burn\nЗапрещает выбранной цели использовать способности на 5 сек. По окончании эффекта жертве наносится магический урон в размере 30% от урона, полученного за время действия.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Soul Burn",
+          "description": "Silences the target unit for 5 seconds. At the end of the silence, 30% of the damage received while silenced is inflicted as bonus magical damage."
+        }
+      ],
+      "stats": [
+        "+ 35 Attack Speed",
+        "+ 20 Damage",
+        "+ 2.5 Mana Regeneration",
+        "+ 12 Intelligence"
+      ]
+    },
+    {
+      "id": 250,
+      "key": "bloodthorn",
+      "name": "Bloodthorn",
+      "ru": "Bloodthorn",
+      "cost": 6250,
+      "image": "assets/items/bloodthorn.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Активное: Soul Rend\n Запрещает цели использовать способности на 5 сек. По окончании эффекта жертве наносится магический урон в размере 60% от урона, полученного за время действия.\n\nВсе атаки героев дополнительно наносят цели 50 магического урона, а атаки существ, не являющихся героями, — 20. Этими атаками нельзя промахнуться. Владелец предмета и подконтрольные ему существа не могут промахнуться этими атаками.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Soul Rend",
+          "description": "Silences a target for 5 seconds. At the end of the silence, an additional 60% of all damage taken during the silence will be dealt to the target as magical damage.\n\nAll attacks on the silenced target will deal additional damage equal to 50 if the attacker is a hero, and 20, if the attacker is a creep. Provides True Strike for your attacks and attacks from your controlled units against the silenced target."
+        }
+      ],
+      "stats": [
+        "+ 25 Intelligence",
+        "+ 70 Attack Speed",
+        "+ 4 Mana Regeneration",
+        "+ 20 Damage"
+      ]
+    },
+    {
+      "id": 252,
+      "key": "echo_sabre",
+      "name": "Echo Sabre",
+      "ru": "Echo Sabre",
+      "cost": 2700,
+      "image": "assets/items/echo_sabre.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Пассивное: Echo Strike\n Позволяет владельцу ближнего боя совершить две атаки подряд, первая из которых на 0.8 сек. уменьшит скорость передвижения жертвы на 100%.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Echo Strike",
+          "description": "Causes melee attacks to attack twice in quick succession. The double attacks apply a 100% movement slow for 0.8 seconds on the first strike."
+        }
+      ],
+      "stats": [
+        "+ 20 Damage",
+        "+ 15 Strength",
+        "+ 1.75 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 100,
+      "key": "cyclone",
+      "name": "Eul's Scepter of Divinity",
+      "ru": "Eul's Scepter of Divinity",
+      "cost": 2600,
+      "image": "assets/items/cyclone.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Cyclone\n Поднимает выбранное существо в воздух, делая его неуязвимым на 2.5 сек. Можно использовать только на себя или противника. \n\nЕсли применить на врага, то по приземлении он получит 50 магического урона.\nТип развеивания: нормальное",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Cyclone",
+          "description": "Sweeps a target unit up into a cyclone, making them invulnerable for 2.5 seconds. Cyclone can only be cast on enemy units or yourself.\n\nEnemy units take 50 magical damage upon landing.\nDispel Type: Basic Dispel"
+        }
+      ],
+      "stats": [
+        "+ 10 Intelligence",
+        "+ 2.5 Mana Regeneration",
+        "+ 20 Movement Speed"
+      ]
+    },
+    {
+      "id": 232,
+      "key": "aether_lens",
+      "name": "Aether Lens",
+      "ru": "Aether Lens",
+      "cost": 2100,
+      "image": "assets/items/aether_lens.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 300 Mana",
+        "+ 2.5 Mana Regeneration",
+        "+ 200 Cast Range"
+      ]
+    },
+    {
+      "id": 102,
+      "key": "force_staff",
+      "name": "Force Staff",
+      "ru": "Force Staff",
+      "cost": 2200,
+      "image": "assets/items/force_staff.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Force\nТолкает выбранное существо в направлении его взгляда на расстояние в 600.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Force",
+          "description": "Pushes any target unit 600 units in the direction it is facing."
+        }
+      ],
+      "stats": [
+        "+ 10 Intelligence",
+        "+ 175 Health"
+      ]
+    },
+    {
+      "id": 263,
+      "key": "hurricane_pike",
+      "name": "Hurricane Pike",
+      "ru": "Hurricane Pike",
+      "cost": 4550,
+      "image": "assets/items/hurricane_pike.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Hurricane Thrust\n Отталкивает вражескую цель и владельца друг от друга на расстояние в 425. Если владелец сражается в дальнем бою, то после этого он следующие 5 секунд может совершить до 5 атак по цели без ограничения на расстояние. Скорость таких атак увеличена на 100. \n\nПри использовании на себя или союзников толкает цель на расстояние в 600.\nДальность применения на врагов: 425.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Hurricane Thrust",
+          "description": "Pushes you and target enemy 425 units away from each other, and for 5 seconds, allows you to make 5 attacks against the target without range restrictions and with +100 attack speed.\n\nCan be cast on self or allies to push the target 600 units in the direction it is facing.\nEnemy Range: 425"
+        }
+      ],
+      "stats": [
+        "+ 15 Intelligence",
+        "+ 200 Health",
+        "+ 20 Agility",
+        "+ 15 Strength",
+        "+ 130 Attack Range (Ranged Only)"
+      ]
+    },
+    {
+      "id": 104,
+      "key": "dagon",
+      "name": "Dagon",
+      "ru": "Dagon",
+      "cost": 3000,
+      "image": "assets/items/dagon.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Energy Burst\n Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу. Предмет можно улучшить.\n\nУрон: 400 / 500 / 600 / 700 / 800\n Расход маны: 120 / 140 / 160 / 180 / 200",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Energy Burst",
+          "description": "Emits a powerful burst of magical damage upon a targeted enemy unit. Upgradable.\n\nDamage: 400\n Mana Cost: 120"
+        }
+      ],
+      "stats": [
+        "+ 6 / 7 / 8 / 9 / 10 All Attributes",
+        "+ 200 / 210 / 220 / 230 / 240 Health",
+        "+ 350 / 375 / 400 / 425 / 450 Mana",
+        "+ 60 / 90 / 120 / 150 / 180 Cast Range"
+      ]
+    },
+    {
+      "id": 108,
+      "key": "ultimate_scepter",
+      "name": "Aghanim's Scepter",
+      "ru": "Aghanim's Scepter",
+      "cost": 4200,
+      "image": "assets/items/ultimate_scepter.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Ability Upgrade\nУлучшает ульт и некоторые способности.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Ability Upgrade",
+          "description": "Upgrades the ultimate, and some abilities, of all heroes."
+        }
+      ],
+      "stats": [
+        "+ 10 All Attributes",
+        "+ 175 Health",
+        "+ 175 Mana"
+      ]
+    },
+    {
+      "id": 271,
+      "key": "ultimate_scepter_2",
+      "name": "Aghanim's Blessing",
+      "ru": "Aghanim's Blessing",
+      "cost": 5800,
+      "image": "assets/items/ultimate_scepter_2.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Ability Upgrade\nУлучшает ульт и некоторые способности.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Ability Upgrade",
+          "description": "Upgrades the ultimate, and some abilities, of all heroes."
+        }
+      ],
+      "stats": []
+    },
+    {
+      "id": 110,
+      "key": "refresher",
+      "name": "Refresher Orb",
+      "ru": "Refresher Orb",
+      "cost": 5000,
+      "image": "assets/items/refresher.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Reset Cooldowns\nСбрасывает перезарядку всех способностей. Имеет общую перезарядку с предметом Refresher Shard. Перезарядка этого предмета происходит, только когда он находится в основном инвентаре героя.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Reset Cooldowns",
+          "description": "Resets the cooldowns of all your abilities. Shares a cooldown with Refresher Shard. This item's cooldown only progresses in your hero's main inventory."
+        }
+      ],
+      "stats": [
+        "+ 14 Health Regeneration",
+        "+ 7.0 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 112,
+      "key": "assault",
+      "name": "Assault Cuirass",
+      "ru": "Assault Cuirass",
+      "cost": 5125,
+      "image": "assets/items/assault.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Assault Aura\n Увеличивает броню союзных построек и существ на 5, а их скорость атаки — на 30. Снижает броню врагов на -5.\n\nРадиус: 1200",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Assault Aura",
+          "description": "Grants 30 attack speed and 5 armor to nearby allied units and structures, and decreases nearby enemy unit and structure armor by -5.\n\nRadius: 1200"
+        }
+      ],
+      "stats": [
+        "+ 30 Attack Speed",
+        "+ 10 Armor"
+      ]
+    },
+    {
+      "id": 114,
+      "key": "heart",
+      "name": "Heart of Tarrasque",
+      "ru": "Heart of Tarrasque",
+      "cost": 5300,
+      "image": "assets/items/heart.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Behemoth's Blood\nВосстановление здоровья увеличивается на 1.5% от недостающего здоровья.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Behemoth's Blood",
+          "description": "Your health regeneration is increased by 1.5% of your missing health."
+        }
+      ],
+      "stats": [
+        "+ 40 Strength",
+        "+ 1% Max Health Regen"
+      ]
+    },
+    {
+      "id": 116,
+      "key": "black_king_bar",
+      "name": "Black King Bar",
+      "ru": "Black King Bar",
+      "cost": 4050,
+      "image": "assets/items/black_king_bar.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Avatar\n Применяет на владельца нормальное развеивание. Даёт +60% к сопротивлению магии и невосприимчивость к отражённому и чистому урону. Защищает владельца от действия отрицательных эффектов.\n\nДлительность: 9 / 8 / 7 сек.\nТип развеивания: нормальное",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Avatar",
+          "description": "Applies a basic dispel. Grants 60% magic resistance and immunity to reflected and pure damage. For the duration of the effect, any negative effect from enemy spells has no effect. \n\nDuration: 9s \nDispel Type: Basic Dispel"
+        }
+      ],
+      "stats": [
+        "+ 10 Strength",
+        "+ 24 Damage"
+      ]
+    },
+    {
+      "id": 119,
+      "key": "shivas_guard",
+      "name": "Shiva's Guard",
+      "ru": "Shiva's Guard",
+      "cost": 4500,
+      "image": "assets/items/shivas_guard.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Arctic Blast\n Выпускает морозную волну, которая наносит противникам 225 магического урона и на 4.0 сек. снижает их скорость передвижения на -30%.\n\nРадиус: 840\n\nПассивное: Freezing Aura\nСнижает скорость атаки противников на -40.\n\nРадиус: 1200",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Arctic Blast",
+          "description": "Emits a freezing wave that deals 225 magical damage to enemies and slows their movement by -30% for 4 seconds.\n\nRadius: 840"
+        },
+        {
+          "type": "passive",
+          "name": "Freezing Aura",
+          "description": "Reduces the attack speed of all enemies by -40. \n\nRadius: 1200"
+        }
+      ],
+      "stats": [
+        "+ 17 Armor",
+        "+ 60 Area of Effect"
+      ]
+    },
+    {
+      "id": 121,
+      "key": "bloodstone",
+      "name": "Bloodstone",
+      "ru": "Bloodstone",
+      "cost": 4700,
+      "image": "assets/items/bloodstone.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Bloodpact\n Увеличивает вампиризм заклинаниями от этого предмета до 70%. Длительность: 5 сек. \n\nПассивное: Spell Weakness Aura\n Враги в радиусе 1200 получают на 8% больше урона от заклинаний.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Bloodpact",
+          "description": "Increases Bloodstone's Spell Lifesteal to 70%. Lasts 5 seconds."
+        },
+        {
+          "type": "passive",
+          "name": "Spell Weakness Aura",
+          "description": "Enemy units take 8% increased damage from spells. \n\nRadius: 1200"
+        }
+      ],
+      "stats": [
+        "+ 625 Health",
+        "+ 450 Mana",
+        "+ 15 Intelligence",
+        "+ 20% Spell Lifesteal"
+      ]
+    },
+    {
+      "id": 123,
+      "key": "sphere",
+      "name": "Linken's Sphere",
+      "ru": "Linken's Sphere",
+      "cost": 4800,
+      "image": "assets/items/sphere.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Spellblock\n Блокирует одно направленное заклинание каждые 14.0 сек. Некоторые заклинания не блокируются.\n\nАктивное: Transfer Spellblock\n Временно отключает пассивное заклинание предмета, и накладывает его на выбранного союзника на 14.0 сек.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Spellblock",
+          "description": "Blocks most targeted spells once every 14 seconds."
+        },
+        {
+          "type": "active",
+          "name": "Transfer Spellblock",
+          "description": "Temporarily removes Spellblock from the item's owner and transfers it to an allied unit for 14 seconds."
+        }
+      ],
+      "stats": [
+        "+ 17 All Attributes",
+        "+ 6.5 Health Regeneration",
+        "+ 4.25 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 226,
+      "key": "lotus_orb",
+      "name": "Lotus Orb",
+      "ru": "Lotus Orb",
+      "cost": 3850,
+      "image": "assets/items/lotus_orb.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Echo Shell\n Создаёт вокруг цели щит, отражающий большинство направленных заклинаний обратно во врага. Действует 5 сек.\n\nНе блокирует эффекты вражеских заклинаний.\nТип развеивания: нормальное",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Echo Shell",
+          "description": "Applies a shield to the target unit for 5 seconds which re-casts most targeted spells back to their caster.\n\nThe shielded unit will still take damage from the spell.\nDispel Type: Basic Dispel"
+        }
+      ],
+      "stats": [
+        "+ 10 Armor",
+        "+ 6.5 Health Regeneration",
+        "+ 4.0 Mana Regeneration",
+        "+ 250 Mana"
+      ]
+    },
+    {
+      "id": 223,
+      "key": "meteor_hammer",
+      "name": "Meteor Hammer",
+      "ru": "Meteor Hammer",
+      "cost": 2750,
+      "image": "assets/items/meteor_hammer.webp",
+      "categories": [
+        "farm"
+      ],
+      "available": true,
+      "description": "Активное: Meteor Hammer\n ПРЕРЫВАЕМАЯ — в течение 2 сек. призывает метеорит, который через .5 сек. бьёт по области радиусом 400. Удар наносит врагам 150 урона и оглушает их на 0.75 сек., а также на 6 сек. поджигает их, отчего они получают ещё 60 урона каждую секунду.\n\nДействует на постройки, но наносит им 75% урона.\n\nПодожжённые враги, не являющиеся постройками, также замедляются на 15%.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Meteor Hammer",
+          "description": "CHANNELED - After a 2s channel, summons a meteor after 0.5s that strikes a 400 AoE, stunning enemies for 0.75s and dealing 150 impact damage. Continues to deal 60 damage per second for 6s.\n\nNon-building units are also slowed by 15% for 6s.\n\nDeals 75% damage to buildings."
+        }
+      ],
+      "stats": [
+        "+ 6 Strength",
+        "+ 6 Agility",
+        "+ 22 Intelligence",
+        "+ 6% Spell Amplification",
+        "+ 20% Mana Regen Amplification"
+      ]
+    },
+    {
+      "id": 1946,
+      "key": "starforge",
+      "name": "Starforge",
+      "ru": "Starforge",
+      "cost": 6000,
+      "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/starforge.png",
+      "categories": [
+        "damage",
+        "farm"
+      ],
+      "available": true,
+      "description": "Активное: Meteor Hammer\n ПРЕРЫВАЕМАЯ — в течение 2 сек. призывает метеорит, который через .5 сек. бьёт по области радиусом 400. Удар наносит врагам 150 урона и оглушает их на 0.75 сек., а также на 6 сек. поджигает их, отчего они получают ещё 60 урона каждую секунду.\n\nДействует на постройки, но наносит им 75% урона.\n\nВрагам, не являющиеся постройками, удар наносит дополнительный урон в размере 15.0% от их максимального здоровья, а поджог замедляет их на 15%.\n\nПассивное: Celestial Flare\nПо окончании наложенного владельцем эффекта, выводящего врагов из строя, жертвы загораются на 3.0 сек., отчего получают 60 урона каждую секунду и передвигаются на 15% медленнее.\nЭтот эффект активируется как от способностей, так и от предметов, и складывается с горением от заклинания Meteor Hammer.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Meteor Hammer",
+          "description": "CHANNELED - After a 2s channel, summons a meteor after 0.5s that strikes a 400 AoE, stunning enemies for 0.75s and dealing 150 impact damage. Continues to deal 60 damage per second for 6s.\n\nNon-building units take an additional 15% max health impact damage and are slowed by 15% for 6s.\n\nDeals 75% damage to buildings."
+        },
+        {
+          "type": "passive",
+          "name": "Celestial Flare",
+          "description": "After any of your disables ends on an enemy unit, they burn for 60 damage a second and move 15% slower for 3s.\nCelestial Flare can trigger from any of your abilities or items.\nCelestial Flare stacks with Meteor Hammer's Burn."
+        }
+      ],
+      "stats": [
+        "+ 24 Strength",
+        "+ 24 Agility",
+        "+ 40 Intelligence",
+        "+ 6% Spell Amplification",
+        "+ 20% Mana Regen Amplification"
+      ]
+    },
+    {
+      "id": 225,
+      "key": "nullifier",
+      "name": "Nullifier",
+      "ru": "Nullifier",
+      "cost": 4350,
+      "image": "assets/items/nullifier.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Активное: Nullify\nПодавляет цель: замедляет её, непрерывно развеивает с неё положительные эффекты и снижает дальность отталкиваний, применяемых на неё союзниками. Длительность: 4.0 сек.\n\nТип развеивания: нормальное",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Nullify",
+          "description": "Dispels the target and applies a debuff for 4 seconds. Continuously dispels and slows the target, and the target is less susceptible to forced movement effects applied by their allies.\n\nDispel Type: Basic Dispel"
+        }
+      ],
+      "stats": [
+        "+ 75 Damage",
+        "+ 10 Armor",
+        "MOVEMENT SLOW: 10%",
+        "FORCED MOVEMENT REDUCTION: 60%"
+      ]
+    },
+    {
+      "id": 256,
+      "key": "aeon_disk",
+      "name": "Aeon Disk",
+      "ru": "Aeon Disk",
+      "cost": 3000,
+      "image": "assets/items/aeon_disk.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Combo Breaker\n Если здоровье владельца упадёт ниже 70%, он получит магический щит, который сильным очищением развеет большинство эффектов, а также на 2.5 сек. увеличит сопротивление эффектам на 75% и не даст наносить или получать урон. Срабатывает только от урона игроков. Перезарядка увеличивается после каждого срабатывания.\n\nТип развеивания: сильное",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Combo Breaker",
+          "description": "When you take damage and your health falls below 70%, a strong dispel is applied and you gain a 2.5 second buff that provides +75% Status Resistance and causes all damage you deal and are dealt to be reduced to zero. Only triggers on player based damage. Cooldown increases every time it triggers.Dispel Type: Strong Dispel"
+        }
+      ],
+      "stats": [
+        "+ 250 Health",
+        "+ 300 Mana",
+        "COOLDOWN: 105.0 / 125.0 / 145.0 / 165.0"
+      ]
+    },
+    {
+      "id": 259,
+      "key": "kaya",
+      "name": "Kaya",
+      "ru": "Kaya",
+      "cost": 2000,
+      "image": "assets/items/kaya.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 16 Intelligence",
+        "+ 6% Spell Amplification",
+        "+ 20% Mana Regen Amplification"
+      ]
+    },
+    {
+      "id": 267,
+      "key": "spirit_vessel",
+      "name": "Spirit Vessel",
+      "ru": "Spirit Vessel",
+      "cost": 2725,
+      "image": "assets/items/spirit_vessel.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Soul Release\nЕсли применить на противника, то он каждую секунду будет терять 4% от своего текущего здоровья, а его пополнение здоровья будет уменьшено на 70%. Помимо этого, заклинание наносит 25 урона в секунду. \n\nЕсли применить на союзника, увеличит его восстановление здоровья на 40 в секунду. \n\nДействует 8.0 сек.\n\nПолучает заряды каждый раз, когда умирает вражеский герой в радиусе 1500 или сам владелец.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Soul Release",
+          "description": "When used against enemies, it reduces health by 4% of current health per second, and reduces Health Restoration by 70%. Deals 25 damage per second. \n\nWhen used on allies, it provides 40 health regeneration per second. \n\nLasts 8 seconds.\n\nGains charges every time an enemy hero dies within 1500 units or the user dies."
+        }
+      ],
+      "stats": [
+        "+ 1.75 Mana Regeneration",
+        "+ 10 All Attributes",
+        "+ 2 Armor"
+      ]
+    },
+    {
+      "id": 242,
+      "key": "crimson_guard",
+      "name": "Crimson Guard",
+      "ru": "Crimson Guard",
+      "cost": 3725,
+      "image": "assets/items/crimson_guard.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Guard\n На 7 сек. даёт героям и постройкам поблизости шанс в 100% заблокировать урон от каждой атаки в размере 70 + 2.0% от максимального здоровья владельца.\n\nРадиус: 1200\n\nПассивное: Damage Block\n С вероятностью в 60% блокирует 75 урона, если владелец сражается в ближнем бою, или 50 урона, если в дальнем.\n\nПассивное: Buckler Aura\n Увеличивает броню союзных существ, управляемых игроками, на 2.\n\nРадиус: 1200",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Guard",
+          "description": "For 7 seconds, grant nearby allied heroes and buildings a 100% chance to block damage equal to 70 plus 2% of the caster's max health value from each incoming attack.\n\nRadius: 1200"
+        },
+        {
+          "type": "passive",
+          "name": "Damage Block",
+          "description": "Grants a 60% chance to block 75 damage from incoming attacks on melee heroes, and 50 damage on ranged"
+        },
+        {
+          "type": "passive",
+          "name": "Buckler Aura",
+          "description": "Grants 2 armor to allied player units.\n\nRadius: 1200"
+        }
+      ],
+      "stats": [
+        "+ 250 Health",
+        "+ 9 Health Regeneration",
+        "+ 5 Armor"
+      ]
+    },
+    {
+      "id": 127,
+      "key": "blade_mail",
+      "name": "Blade Mail",
+      "ru": "Blade Mail",
+      "cost": 2350,
+      "image": "assets/items/blade_mail.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Damage Return\nУвеличивает долю возвращаемого урона на 85% и делает так, что владелец отражает любой получаемый урон. Длится 5.5 сек.\n\nПассивное: Damage Return\nВозвращает 10 + 15% урона от каждой атаки атакующим вас существам.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Damage Return",
+          "description": "For 5.5 seconds, return all incoming damage, increasing the percentage by 85%."
+        },
+        {
+          "type": "passive",
+          "name": "Damage Return",
+          "description": "Everytime you are attacked, you return 10 damage plus 15% of the attack damage dealt to you."
+        }
+      ],
+      "stats": [
+        "+ 15 Damage",
+        "+ 7 Armor"
+      ]
+    },
+    {
+      "id": 129,
+      "key": "soul_booster",
+      "name": "Soul Booster",
+      "ru": "Soul Booster",
+      "cost": 3000,
+      "image": "assets/items/soul_booster.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 425 Health",
+        "+ 425 Mana"
+      ]
+    },
+    {
+      "id": 1854,
+      "key": "consecrated_wraps",
+      "name": "Consecrated Wraps",
+      "ru": "Consecrated Wraps",
+      "cost": 2600,
+      "image": "assets/items/consecrated_wraps.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Hallowed",
+          "description": "Gain a charge every 4s, up to a maximum of 3 charges. Upon gaining a charge, your movement speed is increased by 15% for 5s.\n\nWhenever you take damage from a player-controlled source or Roshan, consume all charges to gain an all damage barrier for 5s that absorbs 120 damage per charge (360 max)."
+        }
+      ],
+      "stats": [
+        "+ 12% Magic Resistance",
+        "+ 5 All Attributes",
+        "+ 250 Health"
+      ]
+    },
+    {
+      "id": 1856,
+      "key": "crellas_crozier",
+      "name": "Crella's Crozier",
+      "ru": "Crella's Crozier",
+      "cost": 4800,
+      "image": "assets/items/crellas_crozier.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Rite of Rumusque\n Придаёт владельцу бесплотный облик, который полностью защищает от физического урона, но не позволяет атаковать и увеличивает получаемый магический урон на -30%. Действует 4.0 сек.\n\nКаждую секунду крадёт 6% скорости передвижения у вражеских героев в радиусе 900 на 2.0 сек.\n\nПассивное: Putrefaction Aura\nУменьшает пополнение здоровья врагов поблизости на 30%. Под действием Rite of Rumusque эффект увеличивается до 90%, а всё потерянное врагами пополнение здоровья каждую секунду перенаправляется владельцу.\n\nРадиус: 900",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Rite of Rumusque",
+          "description": "You enter ghost form for 4 seconds, becoming immune to physical damage, but are unable to attack and -30% more vulnerable to magic damage.\n\nSteal 6% movement speed from enemy heroes in 900 range every second. Movement speed steal lasts 2s.\n\nPutrefaction Aura's effect is increased to 90%. All of the lost Health Restoration is redirected to you every second."
+        },
+        {
+          "type": "passive",
+          "name": "Putrefaction Aura",
+          "description": "Reduces nearby enemy heroes' Health Restoration by 30%.\n\nRadius: 900"
+        }
+      ],
+      "stats": [
+        "+ 6 All Attributes",
+        "+ 450 Health",
+        "+ 450 Mana"
+      ]
+    },
+    {
+      "id": 133,
+      "key": "rapier",
+      "name": "Divine Rapier",
+      "ru": "Divine Rapier",
+      "cost": 5600,
+      "image": "assets/items/rapier.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Переключаемое: Transmute\n Переключает предмет между двумя режимами: один даёт +25% к урону от заклинаний, а второй увеличивает бонус к урону от атак ещё на 250.\n\nПассивное: Everlasting\n Предмет выпадает при смерти и не может быть уничтожен. \n\nЕсли выпавший предмет поднимет союзник владельца, то Divine Rapier потеряет свои свойства, пока его не вернут бывшему владельцу. Если предмет подберёт враг, то после его смерти бонусы от Divine Rapier сможет получить кто угодно. Курьер не может подобрать этот предмет, если он выпал при смерти.",
+      "abilities": [
+        {
+          "type": "toggle",
+          "name": "Transmute",
+          "description": "Toggle to gain either 25% bonus spell amplification or 250 bonus attack damage."
+        },
+        {
+          "type": "passive",
+          "name": "Everlasting",
+          "description": "Dropped on death, and cannot be destroyed. \n\nBecomes unusable if picked up by an ally of its owner until it is returned to its owner. It is immediately usable by anybody if an enemy of the owner picks it up and is killed. A dropped Rapier cannot be picked up by a courier."
+        }
+      ],
+      "stats": [
+        "+ 100 Damage"
+      ]
+    },
+    {
+      "id": 135,
+      "key": "monkey_king_bar",
+      "name": "Monkey King Bar",
+      "ru": "Monkey King Bar",
+      "cost": 5000,
+      "image": "assets/items/monkey_king_bar.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Пассивное: Pierce\n Каждая атака может с вероятностью в 80% пройти сквозь уклонение и нанести 70 дополнительного магического урона. Иллюзии наносят только 30 урона.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Pierce",
+          "description": "Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage if the attacker is a hero or 30 if the attacker is an illusion."
+        }
+      ],
+      "stats": [
+        "+ 55 Damage",
+        "+ 50 Attack Speed"
+      ]
+    },
+    {
+      "id": 137,
+      "key": "radiance",
+      "name": "Radiance",
+      "ru": "Radiance",
+      "cost": 4700,
+      "image": "assets/items/radiance.webp",
+      "categories": [
+        "damage",
+        "farm"
+      ],
+      "available": true,
+      "description": "Переключаемое: Burn\n Если включена, каждую секунду наносит наносит противникам вокруг 60 магического урона. На иллюзиях наносит 35 магического урона в секунду.\n\nРадиус: 650",
+      "abilities": [
+        {
+          "type": "toggle",
+          "name": "Burn",
+          "description": "When active, scorches enemies for 60 magical damage per second. Illusions deal 35 magical damage per second.\n\nRadius: 650"
+        }
+      ],
+      "stats": [
+        "+ 55 Damage",
+        "+ 25% Evasion"
+      ]
+    },
+    {
+      "id": 139,
+      "key": "butterfly",
+      "name": "Butterfly",
+      "ru": "Butterfly",
+      "cost": 5000,
+      "image": "assets/items/butterfly.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 30 Agility",
+        "+ 30% Evasion",
+        "+ 30 Attack Speed",
+        "+ 30 Damage"
+      ]
+    },
+    {
+      "id": 141,
+      "key": "greater_crit",
+      "name": "Daedalus",
+      "ru": "Daedalus",
+      "cost": 5200,
+      "image": "assets/items/greater_crit.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Пассивное: Critical Strike\n Каждая атака может с вероятностью в 30% нанести 225% урона.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Critical Strike",
+          "description": "Grants each attack a 30% chance to deal 225% damage."
+        }
+      ],
+      "stats": [
+        "+ 88 Damage"
+      ]
+    },
+    {
+      "id": 143,
+      "key": "basher",
+      "name": "Skull Basher",
+      "ru": "Skull Basher",
+      "cost": 2875,
+      "image": "assets/items/basher.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Пассивное: Bash\n Каждая атака может оглушить цель на 1.2 сек. и нанести 100 физического урона. Вероятность зависит от типа атаки владельца: 25% в ближнем бою, 10% — в дальнем.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Bash",
+          "description": "Grants melee heroes a 25% chance on hit to stun the target for 1.2 seconds and deal 100 bonus physical damage. Bash chance for ranged heroes is 10%."
+        }
+      ],
+      "stats": [
+        "+ 30 Damage",
+        "+ 10 Strength"
+      ]
+    },
+    {
+      "id": 145,
+      "key": "bfury",
+      "name": "Battle Fury",
+      "ru": "Battle Fury",
+      "cost": 3900,
+      "image": "assets/items/bfury.webp",
+      "categories": [
+        "damage",
+        "farm"
+      ],
+      "available": true,
+      "description": "Активное: Chop Tree\n Срубает выбранное дерево.\n\nПассивное: Quell\n Увеличивает урон от атак по существам, не являющимися героями, на 10 для героев ближнего боя и на 5 — для дальнего. \n\nПассивное: Cleave\n Атаки героя прорубают жертву, нанося врагам в радиусе 650 вокруг неё физический урон (только в ближнем бою).\n\n• Урон героям: 60%\n• Урон крипам: 40%",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Chop Tree",
+          "description": "Destroy a target tree."
+        },
+        {
+          "type": "passive",
+          "name": "Quell",
+          "description": "Increases attack damage against non-hero units by 10 for melee heroes, and 5 for ranged."
+        },
+        {
+          "type": "passive",
+          "name": "Cleave",
+          "description": "Deals 60% of attack damage as physical damage in a cone up to 650 around the target. Deals 40% against creeps. (Melee Only)"
+        }
+      ],
+      "stats": [
+        "+ 50 Damage",
+        "+ 7.5 Health Regeneration",
+        "+ 2.75 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 147,
+      "key": "manta",
+      "name": "Manta Style",
+      "ru": "Manta Style",
+      "cost": 4550,
+      "image": "assets/items/manta.webp",
+      "categories": [
+        "damage",
+        "farm"
+      ],
+      "available": true,
+      "description": "Активное: Mirror Image\n Создаёт 2 иллюзии вашего героя, которые существуют 18 сек.\n\nИллюзии получают 300% урона и имеют 35% действенности предметов, а наносимый ими урон зависит от типа атаки: иллюзии ближнего боя наносят 33% урона, а иллюзии дальнего боя — 25%. \n\nТип развеивания: нормальное",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Mirror Image",
+          "description": "Creates 2 images of your hero that last 18 seconds. \n\nMelee images deal 33% damage, while Ranged images deal 25%. Illusions take 300% damage and have 35% Item Potency. \n\nDispel Type: Basic Dispel"
+        }
+      ],
+      "stats": [
+        "+ 10 Strength",
+        "+ 26 Agility",
+        "+ 10 Intelligence",
+        "+ 15 Attack Speed",
+        "+ 6% Movement Speed"
+      ]
+    },
+    {
+      "id": 149,
+      "key": "lesser_crit",
+      "name": "Crystalys",
+      "ru": "Crystalys",
+      "cost": 2000,
+      "image": "assets/items/lesser_crit.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Пассивное: Critical Strike\n Каждая атака может с вероятностью в 30% нанести 160% урона.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Critical Strike",
+          "description": "Grants each attack a 30% chance to deal 160% damage."
+        }
+      ],
+      "stats": [
+        "+ 32 Damage"
+      ]
+    },
+    {
+      "id": 236,
+      "key": "dragon_lance",
+      "name": "Dragon Lance",
+      "ru": "Dragon Lance",
+      "cost": 2000,
+      "image": "assets/items/dragon_lance.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 15 Agility",
+        "+ 10 Strength",
+        "+ 130 Attack Range (Ranged Only)",
+        "+ 25 Attack Range (Melee Only)"
+      ]
+    },
+    {
+      "id": 151,
+      "key": "armlet",
+      "name": "Armlet of Mordiggian",
+      "ru": "Armlet of Mordiggian",
+      "cost": 2500,
+      "image": "assets/items/armlet.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Переключаемое: Unholy Strength\nЕсли включено, отнимает у владельца 45 здоровья в секунду, но даёт ему +35 к урону, +25 к силе и +4 к броне.\n\nУмереть нельзя ни от потери здоровья из-за заклинания, ни от спада бонуса к силе после его выключения.",
+      "abilities": [
+        {
+          "type": "toggle",
+          "name": "Unholy Strength",
+          "description": "When active, Unholy Strength grants +35 damage, +25 Strength and +4 armor, but drains 45 health per second.\n\n You cannot die from the health drain when Unholy Strength is activated, nor from the strength loss when Unholy Strength is deactivated."
+        }
+      ],
+      "stats": [
+        "+ 15 Damage",
+        "+ 25 Attack Speed",
+        "+ 6 Armor",
+        "+ 5 Health Regeneration"
+      ]
+    },
+    {
+      "id": 152,
+      "key": "invis_sword",
+      "name": "Shadow Blade",
+      "ru": "Shadow Blade",
+      "cost": 3250,
+      "image": "assets/items/invis_sword.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Активное: Shadow Walk\nДелает героя невидимым на 17.0 сек. или до момента, когда он совершит атаку или применит способность. Также увеличивает скорость передвижения на 16% и позволяет проходить сквозь существ. \n\nАтака, прерывающая невидимость, дополнительно нанесёт 175 физического урона.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Shadow Walk",
+          "description": "Makes you invisible for 17 seconds, or until you attack or cast a spell. While Shadow Walk is active, you move 16% faster and can move through units. \n\nIf attacking to end the invisibility, you gain 175 bonus physical damage on that attack."
+        }
+      ],
+      "stats": [
+        "+ 25 Damage",
+        "+ 35 Attack Speed"
+      ]
+    },
+    {
+      "id": 249,
+      "key": "silver_edge",
+      "name": "Silver Edge",
+      "ru": "Silver Edge",
+      "cost": 5700,
+      "image": "assets/items/silver_edge.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Активное: Shadow Walk\nДелает героя невидимым на 17.0 сек. или до момента, когда он совершит атаку или применит способность. Также увеличивает скорость передвижения на 18% и позволяет проходить сквозь существ. \n\nАтака, прервавшая невидимость, нанесёт 300 дополнительного урона, отключит пассивные способности жертвы и снизит её максимальную скорость передвижения до 200. Длительность: 5 сек.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Shadow Walk",
+          "description": "Makes you invisible for 17 seconds, or until you attack or cast a spell. While invisible, you move 18% faster and can move through units. \n\nAttacking to end the invisibility will deal 300 bonus physical damage, disable their passive abilities for 5 seconds, and cap their movement speed to 200."
+        }
+      ],
+      "stats": [
+        "+ 70 Damage",
+        "+ 35 Attack Speed"
+      ]
+    },
+    {
+      "id": 154,
+      "key": "sange_and_yasha",
+      "name": "Sange and Yasha",
+      "ru": "Sange and Yasha",
+      "cost": 4000,
+      "image": "assets/items/sange_and_yasha.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 16 Strength",
+        "+ 16 Agility",
+        "+ 16% Status Resistance",
+        "+ 20 Attack Speed",
+        "+ 10% Movement Speed",
+        "+ 20% Health Restoration",
+        "+ 30% Slow Resistance"
+      ]
+    },
+    {
+      "id": 273,
+      "key": "kaya_and_sange",
+      "name": "Kaya and Sange",
+      "ru": "Kaya and Sange",
+      "cost": 4000,
+      "image": "assets/items/kaya_and_sange.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 16 Strength",
+        "+ 16 Intelligence",
+        "+ 25% Slow Resistance",
+        "+ 25% Mana Regen Amplification",
+        "+ 10% Spell Amplification",
+        "+ 20% Health Restoration",
+        "+ 25% Mana Cost/Mana Loss Reduction"
+      ]
+    },
+    {
+      "id": 277,
+      "key": "yasha_and_kaya",
+      "name": "Yasha and Kaya",
+      "ru": "Yasha and Kaya",
+      "cost": 4000,
+      "image": "assets/items/yasha_and_kaya.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 16 Agility",
+        "+ 16 Intelligence",
+        "+ 20 Attack Speed",
+        "+ 25% Mana Regen Amplification",
+        "+ 10% Movement Speed",
+        "+ 10% Spell Amplification",
+        "+ 25% Cast Speed Bonus"
+      ]
+    },
+    {
+      "id": 156,
+      "key": "satanic",
+      "name": "Satanic",
+      "ru": "Satanic",
+      "cost": 5050,
+      "image": "assets/items/satanic.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Активное: Unholy Rage\n Увеличивает эффект вампиризма до 175% на 6.0 сек.\n\nТип развеивания: нормальное \n\nПассивное: Lifesteal\nИзлечивает владельца на долю от физического урона, который наносят его атаки.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Unholy Rage",
+          "description": "Increases Lifesteal percentage to 175% for 6 seconds. \n\nDispel Type: Basic Dispel"
+        },
+        {
+          "type": "passive",
+          "name": "Lifesteal",
+          "description": "Heals the attacker for a percentage of physical damage dealt."
+        }
+      ],
+      "stats": [
+        "+ 25 Strength",
+        "+ 25 Damage",
+        "+ 25% Lifesteal"
+      ]
+    },
+    {
+      "id": 158,
+      "key": "mjollnir",
+      "name": "Mjollnir",
+      "ru": "Mjollnir",
+      "cost": 5500,
+      "image": "assets/items/mjollnir.webp",
+      "categories": [
+        "damage",
+        "farm"
+      ],
+      "available": true,
+      "description": "Активное: Static Charge\n На 12.0 сек. окружает выбранное существо заряженным щитом, который с вероятностью в 20% может нанести 225 магического урона атакующему врагу и 4 другим.\n\nПассивное: Chain Lightning\n Каждая атака с вероятностью в 25% может создать разряд цепной молнии, которая 12 раз перескочит между случайными врагами в радиусе 650, нанося каждому по 180 магического урона. От атаки с цепной молнией нельзя уклониться.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Static Charge",
+          "description": "Places a charged shield on a target unit for 12 seconds which has a 20% chance to release a 225 magical damage shocking bolt at a nearby attacker and 4 additional enemies."
+        },
+        {
+          "type": "passive",
+          "name": "Chain Lightning",
+          "description": "Grants a 25% chance on attack to release a bolt of electricity that leaps between 12 targets within a 650 radius, dealing 180 magical damage to each. Lightning proc pierces evasion."
+        }
+      ],
+      "stats": [
+        "+ 25 Damage",
+        "+ 90 Attack Speed"
+      ]
+    },
+    {
+      "id": 160,
+      "key": "skadi",
+      "name": "Eye of Skadi",
+      "ru": "Eye of Skadi",
+      "cost": 5900,
+      "image": "assets/items/skadi.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Cold Attack\n Добавляет к атакам владельца замедляющий эффект, действующий 3.0 сек. Скорость атаки жертвы снижается на -25%, а замедление передвижения зависит от её типа атаки: у существ ближнего боя оно составляет -20%, а у существ дальнего боя — -40%. Также уменьшает пополнение здоровья жертв на 50%.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Cold Attack",
+          "description": "Attacks lower enemy movement by -20% if they are melee and -40% if they are ranged. Attacks also lower enemy attack speed by -25% and Health Restoration by 50%. Lasts for 3 seconds."
+        }
+      ],
+      "stats": [
+        "+ 35 All Attributes"
+      ]
+    },
+    {
+      "id": 162,
+      "key": "sange",
+      "name": "Sange",
+      "ru": "Sange",
+      "cost": 2000,
+      "image": "assets/items/sange.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 16 Strength",
+        "+ 25% Slow Resistance",
+        "+ 16% Health Restoration"
+      ]
+    },
+    {
+      "id": 164,
+      "key": "helm_of_the_dominator",
+      "name": "Helm of the Dominator",
+      "ru": "Helm of the Dominator",
+      "cost": 2550,
+      "image": "assets/items/helm_of_the_dominator.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Dominate\n Даёт контроль над нейтральным крипом, не являющимся древним, и увеличивает его скорость передвижения до 370, а запас здоровья — до 1000. Также даёт крипу +25 к базовому урону от атак, +4 к броне, +12 к восстановлению здоровья и +4 к восстановлению маны.\n\nЕсли максимальное здоровье существа больше 1000, оно не изменится. Взятие крипа под контроль даёт золото и опыт в размере 50% от награды за его убийство, после чего она становится равна 100 золота, и не позволяет ему умирать от заклинаний, которые мгновенно убивают крипов.\n\nЭто заклинание нельзя применить, если в последние 3 сек. подконтрольный крип получал урон от вражеских героев или Рошана.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Dominate",
+          "description": "Takes control of one neutral, non-ancient target unit and sets its movement speed to 370 and max health to a minimum of 1000. Also provides the unit with +25 base attack damage, +12 health regen, +4 mana regen and +4 armor. \n\nDominated units with a max health of greater than 1000 retain their original max health. Grants the caster 50% of the gold and experience bounty of the dominated creep. Dominated unit's bounty is set to 100 gold and it can no longer be killed by abilities that instantly kill creeps otherwise.\n\nThe Helm cannot be used for 3 seconds after the dominated creep takes damage from an enemy hero or Roshan."
+        }
+      ],
+      "stats": [
+        "+ 6 All Attributes",
+        "+ 6 Armor",
+        "+ 6 Health Regeneration"
+      ]
+    },
+    {
+      "id": 166,
+      "key": "maelstrom",
+      "name": "Maelstrom",
+      "ru": "Maelstrom",
+      "cost": 2950,
+      "image": "assets/items/maelstrom.webp",
+      "categories": [
+        "damage",
+        "farm"
+      ],
+      "available": true,
+      "description": "Пассивное: Chain Lightning\n Каждая атака с вероятностью в 25% может создать разряд цепной молнии, которая 4 раза перескочит между случайными врагами в радиусе 650, нанося каждому по 110 магического урона. От атаки с цепной молнией нельзя уклониться.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Chain Lightning",
+          "description": "Grants a 25% chance on attack to release a bolt of electricity that leaps between 4 targets within a 650 radius, dealing 110 magical damage to each. Lightning proc pierces evasion."
+        }
+      ],
+      "stats": [
+        "+ 25 Damage",
+        "+ 25 Attack Speed"
+      ]
+    },
+    {
+      "id": 1466,
+      "key": "gungir",
+      "name": "Gleipnir",
+      "ru": "Gleipnir",
+      "cost": 4650,
+      "image": "assets/items/gungir.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Eternal Chains\nНакладывает оцепенение на всех врагов в выбранной области радиусом 400. Длительность: 2.0 сек",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Eternal Chains",
+          "description": "Roots all enemies in the target area for 2s.\n\nRadius: 400"
+        }
+      ],
+      "stats": [
+        "+ 450 Health",
+        "+ 200 Mana",
+        "+ 20 Intelligence",
+        "+ 60 Area of Effect"
+      ]
+    },
+    {
+      "id": 168,
+      "key": "desolator",
+      "name": "Desolator",
+      "ru": "Desolator",
+      "cost": 3500,
+      "image": "assets/items/desolator.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Пассивное: Corruption\n Атаки уменьшают броню цели на -6. Эффект длится 7.0 сек.\n\nПассивное: Soul Stealer\n Когда умирает герой, броня которого была уменьшена этим предметом, бонус к урону увеличивается на 2. Максимум: 30 урона.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Corruption",
+          "description": "Your attacks reduce the target's armor by -6 for 7 seconds."
+        },
+        {
+          "type": "passive",
+          "name": "Soul Stealer",
+          "description": "Desolator gains +2 damage every time an enemy hero dies while affected by Corruption, to a maximum of 30."
+        }
+      ],
+      "stats": [
+        "+ 55 Damage"
+      ]
+    },
+    {
+      "id": 170,
+      "key": "yasha",
+      "name": "Yasha",
+      "ru": "Yasha",
+      "cost": 2000,
+      "image": "assets/items/yasha.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 16 Agility",
+        "+ 15 Attack Speed",
+        "+ 6% Movement Speed"
+      ]
+    },
+    {
+      "id": 172,
+      "key": "mask_of_madness",
+      "name": "Mask of Madness",
+      "ru": "Mask of Madness",
+      "cost": 1800,
+      "image": "assets/items/mask_of_madness.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Активное: Berserk\n Даёт владельцу +100 к скорости атаки, +6%/12% к скорости передвижения (в дальнем/ближнем бою) и +15%/30% к сопротивлению замедлениям (в дальнем/ближнем бою), но уменьшает броню на 7 и запрещает применять способности. Действует 6.0 сек.\n\nПассивное: Lifesteal\nИзлечивает владельца на долю от физического урона, который наносят его атаки.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Berserk",
+          "description": "Gives 100 attack speed, 6% / 12% movement speed (ranged/melee), and 15%/30% slow resistance (ranged/melee), but reduces your armor by 7 and silences you. Lasts 6 seconds."
+        },
+        {
+          "type": "passive",
+          "name": "Lifesteal",
+          "description": "Heals the attacker for a percentage of physical damage dealt."
+        }
+      ],
+      "stats": [
+        "+ 15 Damage",
+        "+ 10 Attack Speed",
+        "+ 22% Lifesteal"
+      ]
+    },
+    {
+      "id": 174,
+      "key": "diffusal_blade",
+      "name": "Diffusal Blade",
+      "ru": "Diffusal Blade",
+      "cost": 2500,
+      "image": "assets/items/diffusal_blade.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Активное: Inhibit\n Замедляет противника на 4.0 сек.\n\nПассивное: Manabreak\n Каждая атака сжигает 40 маны врага и наносит ему 1 физического урона за единицу сожжённой маны.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Inhibit",
+          "description": "Targets an enemy, slowing it for 4 seconds."
+        },
+        {
+          "type": "passive",
+          "name": "Manabreak",
+          "description": "Each attack burns 40 mana from the target, and deals 1 physical damage per burned mana."
+        }
+      ],
+      "stats": [
+        "+ 15 Agility",
+        "+ 10 Intelligence"
+      ]
+    },
+    {
+      "id": 1097,
+      "key": "disperser",
+      "name": "Disperser",
+      "ru": "Disperser",
+      "cost": 6100,
+      "image": "assets/items/disperser.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Активное: Suppress\n Применяет на цель и на владельца развеивание. Если целью был враг, также замедляет его передвижение на 4.0 сек., а если союзник — ускоряет на 4.0 сек. и даёт +40% к сопротивлению замедлениям. Бонусы для союзника накладываются и на самого владельца.\n\nИ замедление, и ускорение составляют 100% в момент применения, а по мере действия постепенно снижаются до нуля.\nТип развеивания: нормальное\n\nПассивное: Manabreak\n Каждая атака сжигает 40 маны врага и наносит ему 1.0 физического урона за единицу сожжённой маны.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Suppress",
+          "description": "Dispels both the wearer and the target. Enemy targets are slowed for 4 seconds. Allied targets gain bonus movespeed and 40% slow resistance for 4 seconds. Caster is always granted the ally benefit on cast.\n\nBoth movement speed reduction and increase start at 100% and gradually decrease to 0% over the course of the buff duration.\nDispel Type: Basic Dispel"
+        },
+        {
+          "type": "passive",
+          "name": "Manabreak",
+          "description": "Each attack burns 40 mana from the target, and deals 1 physical damage per burned mana."
+        }
+      ],
+      "stats": [
+        "+ 40 Agility",
+        "+ 10 Intelligence"
+      ]
+    },
+    {
+      "id": 176,
+      "key": "ethereal_blade",
+      "name": "Ethereal Blade",
+      "ru": "Ethereal Blade",
+      "cost": 5200,
+      "image": "assets/items/ethereal_blade.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Ether Blast\n Придаёт цели бесплотный облик, который полностью защищает от физического урона, но не позволяет атаковать и увеличивает получаемый магический урон на -30%.\n\nЕсли целью выбран противник, он также замедляется на -80% и получает магический урон в размере 1.0 * сумма ваших атрибутов + 50.\nДлительность: 4.0 сек.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Ether Blast",
+          "description": "Converts the target unit to ethereal form, rendering them immune to physical damage, but unable to attack and -30% more vulnerable to magic damage.\n\n Enemy targets are also slowed by -80%, and take 1x the sum of all your attributes + 50 as magical damage.\nDuration: 4 seconds"
+        }
+      ],
+      "stats": [
+        "+ 25 All Attributes"
+      ]
+    },
+    {
+      "id": 180,
+      "key": "arcane_boots",
+      "name": "Arcane Boots",
+      "ru": "Arcane Boots",
+      "cost": 1500,
+      "image": "assets/items/arcane_boots.webp",
+      "categories": [
+        "boots"
+      ],
+      "available": true,
+      "description": "Активное: Replenish\nВосстанавливает 150 маны всем союзникам вокруг.\n\nРадиус: 1200\n\nПассивное: Basilius Aura\n Увеличивает восстановление маны союзников на 1.\n\nРадиус: 1200\nБонусы к скорости передвижения от нескольких пар ботинок не складываются.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Replenish",
+          "description": "Restores 150 mana to all nearby allies.\n\nRadius: 1200"
+        },
+        {
+          "type": "passive",
+          "name": "Basilius Aura",
+          "description": "Grants 1 mana regeneration to allies. \n\nRadius: 1200"
+        }
+      ],
+      "stats": [
+        "+ 50 Movement Speed",
+        "+ 0.25 Mana Regeneration",
+        "+ 150 Mana"
+      ]
+    },
+    {
+      "id": 235,
+      "key": "octarine_core",
+      "name": "Octarine Core",
+      "ru": "Octarine Core",
+      "cost": 5100,
+      "image": "assets/items/octarine_core.webp",
+      "categories": [],
+      "available": true,
+      "description": "",
+      "abilities": [],
+      "stats": [
+        "+ 450 Health",
+        "+ 450 Mana",
+        "+ 20% Cooldown Reduction",
+        "+ 6 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 598,
+      "key": "mage_slayer",
+      "name": "Mage Slayer",
+      "ru": "Mage Slayer",
+      "cost": 3100,
+      "image": "assets/items/mage_slayer.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Mage Slayer\nАтакуемые враги получают 35 физического урона в секунду и наносят на 40% меньше урона заклинаниями. Действует 3 сек.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Mage Slayer",
+          "description": "Places a debuff when you attack enemies, dealing 35 physical damage per second and causing them to do 40% less spell damage for 3 seconds."
+        }
+      ],
+      "stats": [
+        "+ 18% Magic Resistance",
+        "+ 5.5 Health Regeneration",
+        "+ 2.5 Mana Regeneration",
+        "+ 12 Damage"
+      ]
+    },
+    {
+      "id": 931,
+      "key": "boots_of_bearing",
+      "name": "Boots of Bearing",
+      "ru": "Boots of Bearing",
+      "cost": 4225,
+      "image": "assets/items/boots_of_bearing.webp",
+      "categories": [
+        "boots"
+      ],
+      "available": true,
+      "description": "Активное: Endurance\n Увеличивает союзникам вокруг скорость атаки на 50 и скорость передвижения на 15%. Действует 6 сек. В первые 1.5 сек. союзников нельзя замедлить.\n\nРадиус: 1200\n\nПассивное: Swiftness Aura\nУвеличивает скорость передвижения союзников вокруг на 15, а их восстановление здоровья — на 2.5.\n\nРадиус: 1200\nБонусы к скорости передвижения от нескольких пар ботинок не складываются.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Endurance",
+          "description": "Gives +50 attack speed and +15% movement speed to nearby allies for 6 seconds. For the first 1.5 seconds allies are immune to slows.\n\n Radius: 1200"
+        },
+        {
+          "type": "passive",
+          "name": "Swiftness Aura",
+          "description": "Grants 15 movement speed and 2.5 health regeneration to allies. \n\nRadius: 1200"
+        }
+      ],
+      "stats": [
+        "+ 8 Strength",
+        "+ 65 Movement Speed",
+        "+ 18 Health Regeneration"
+      ]
+    },
+    {
+      "id": 229,
+      "key": "solar_crest",
+      "name": "Solar Crest",
+      "ru": "Solar Crest",
+      "cost": 2575,
+      "image": "assets/items/solar_crest.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Shine\n Даёт выбранному союзнику физический барьер на 350 здоровья, +5 к броне, +60 к скорости атаки и +15% к скорости передвижения.\n\nПри применении на себя даёт полный барьер и 50% от остальных бонусов.\n\nДлительность: 7 сек.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Shine",
+          "description": "When cast on an ally, grants them 5 armor, 60 attack speed, 15% movement speed and a 350 physical damage barrier. \n\nBonus armor, movement and attack speed have 50% effectiveness when cast on self. \n\nDuration: 7"
+        }
+      ],
+      "stats": [
+        "+ 7 Armor",
+        "+ 25 Movement Speed",
+        "+ 200 Mana",
+        "+ 200 Health"
+      ]
+    },
+    {
+      "id": 1806,
+      "key": "devastator",
+      "name": "Parasma",
+      "ru": "Parasma",
+      "cost": 5975,
+      "image": "assets/items/devastator.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Пассивное: Witch Blade\n Следующая атака отравит жертву на 4 сек. Яд замедляет её на 25% и каждую секунду наносит урон, равный интеллекту владельца, помноженному на 0.85. Этой атакой невозможно промахнуться, и она наносит постройкам только 40% урона.\n\nПассивное: Magic Corruption\n Атаки на 4 сек. снижают сопротивление магии жертвы на 15%.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Witch Blade",
+          "description": "Causes your next attack to apply a poison for 4 seconds, slowing by 25% and dealing 0.85x your intelligence as damage every second. This attack has True Strike and can affect buildings. Deals 40% damage to buildings."
+        },
+        {
+          "type": "passive",
+          "name": "Magic Corruption",
+          "description": "Your attacks reduce the enemy's Magic resistance by 15% for 4 seconds."
+        }
+      ],
+      "stats": [
+        "+ 40 Intelligence",
+        "+ 40 Attack Speed",
+        "+ 7 Armor",
+        "+ 1.5 Mana Regeneration",
+        "+ 300 Projectile Speed"
+      ]
+    },
+    {
+      "id": 231,
+      "key": "guardian_greaves",
+      "name": "Guardian Greaves",
+      "ru": "Guardian Greaves",
+      "cost": 4350,
+      "image": "assets/items/guardian_greaves.webp",
+      "categories": [
+        "boots"
+      ],
+      "available": true,
+      "description": "Активное: Mend\nВосстанавливает 325 здоровья и 200 маны всем союзникам вокруг, а также снимает с владельца большинство отрицательных эффектов.\n\nРадиус: 1200\nТип развеивания: нормальное\n\nПассивное: Guardian Aura\n Увеличивает союзникам восстановление здоровья на 2.5, а восстановление маны — на 1.5.\n\nРадиус: 1200 \nБонусы к скорости передвижения от нескольких пар ботинок не складываются.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Mend",
+          "description": "Restores 325 health and 200 mana to nearby allies, and removes most negative effects from the caster.\n\nRadius: 1200\nDispel Type: Basic Dispel"
+        },
+        {
+          "type": "passive",
+          "name": "Guardian Aura",
+          "description": "Grants 2.5 health regeneration and 1.5 mana regeneration to allied units.\n\nRadius: 1200"
+        }
+      ],
+      "stats": [
+        "+ 55 Movement Speed",
+        "+ 5 Armor",
+        "+ 150 Mana",
+        "+ 1.0 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 206,
+      "key": "rod_of_atos",
+      "name": "Rod of Atos",
+      "ru": "Rod of Atos",
+      "cost": 2250,
+      "image": "assets/items/rod_of_atos.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Cripple\n На 2.0 сек. накладывает на цель оцепенение.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Cripple",
+          "description": "Roots the target for 2 seconds."
+        }
+      ],
+      "stats": [
+        "+ 15 Intelligence",
+        "+ 275 Health"
+      ]
+    },
+    {
+      "id": 208,
+      "key": "abyssal_blade",
+      "name": "Abyssal Blade",
+      "ru": "Abyssal Blade",
+      "cost": 6150,
+      "image": "assets/items/abyssal_blade.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Активное: Overwhelm\n Оглушает выбранного противника на 1.6 сек. \n\nПроходит сквозь невосприимчивость к эффектам.\n\nПассивное: Bash\n Каждая атака может оглушить цель на 1.2 сек. и нанести 120 дополнительного физического урона. Вероятность зависит от типа атаки владельца: 25% в ближнем бою, 10% — в дальнем.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Overwhelm",
+          "description": "Stuns a target enemy unit for 1.6 seconds. \n\nPierces Debuff Immunity."
+        },
+        {
+          "type": "passive",
+          "name": "Bash",
+          "description": "Grants melee heroes a 25% chance on hit to stun the target for 1.2 seconds and deal 120 bonus physical damage. Bash chance for ranged heroes is 10%."
+        }
+      ],
+      "stats": [
+        "+ 35 Damage",
+        "+ 30 Strength",
+        "+ 15 Agility",
+        "+ 25 Attack Range (Melee Only)"
+      ]
+    },
+    {
+      "id": 210,
+      "key": "heavens_halberd",
+      "name": "Heaven's Halberd",
+      "ru": "Heaven's Halberd",
+      "cost": 2400,
+      "image": "assets/items/heavens_halberd.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Disarm\nЛишает существо сил, отчего оно 3.0 сек. не может атаковать.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Disarm",
+          "description": "Prevents a target from attacking for 3 seconds."
+        }
+      ],
+      "stats": [
+        "+ 12 Strength",
+        "+ 4.5 Armor",
+        "+ 4.5 Health Regeneration"
+      ]
+    },
+    {
+      "id": 1948,
+      "key": "skypiercer",
+      "name": "Skypiercer",
+      "ru": "Skypiercer",
+      "cost": 6000,
+      "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/skypiercer.png",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Disarm\nЛишает существо сил, отчего оно не может атаковать 3.0 сек.\n\nПассивное: Riposte\n Если в радиусе 500 от владельца есть вражеский герой, заклинание Disarm перезаряжается на 125% быстрее.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Disarm",
+          "description": "Prevents a target from attacking for 3 seconds."
+        },
+        {
+          "type": "passive",
+          "name": "Riposte",
+          "description": "Whenever you are within 500 range of an enemy hero, Disarm gains 125% cooldown acceleration."
+        }
+      ],
+      "stats": [
+        "+ 35 Strength",
+        "+ 5 Armor",
+        "+ 5 Health Regeneration",
+        "+ 25% Slow Resistance",
+        "+ 20% Health Restoration",
+        "+ 25% Evasion"
+      ]
+    },
+    {
+      "id": 214,
+      "key": "tranquil_boots",
+      "name": "Tranquil Boots",
+      "ru": "Tranquil Boots",
+      "cost": 900,
+      "image": "assets/items/tranquil_boots.webp",
+      "categories": [
+        "boots"
+      ],
+      "available": true,
+      "description": "Пассивное: Respite\n Если владелец атаковал героя или стал целью атаки любого существа, то предмет 13 сек. будет восстанавливать только 2 здоровья в секунду, а бонус к скорости передвижения уменьшится до 40.\nБонусы к скорости передвижения от нескольких пар ботинок не складываются.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Respite",
+          "description": "Whenever you attack a hero or are attacked by any unit, the health regen bonus is reduced to 2 and the movement speed bonus is reduced to 40 for 13 seconds."
+        }
+      ],
+      "stats": [
+        "+ 65 Movement Speed",
+        "+ 14 Health Regeneration"
+      ]
+    },
+    {
+      "id": 254,
+      "key": "glimmer_cape",
+      "name": "Glimmer Cape",
+      "ru": "Glimmer Cape",
+      "cost": 2150,
+      "image": "assets/items/glimmer_cape.webp",
+      "categories": [],
+      "available": true,
+      "description": "Активное: Glimmer\n После задержки в 0.5 сек. даёт владельцу или выбранному союзнику невидимость, +20 к скорости передвижения и барьер, поглощающий до 375 магического урона. Действует 5 сек.\n\nНе останавливает прерываемые способности.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Glimmer",
+          "description": "After a 0.5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.\n\nCan be cast while channeling."
+        }
+      ],
+      "stats": [
+        "+ 20% Magic Resistance"
+      ]
+    },
+    {
+      "id": 939,
+      "key": "harpoon",
+      "name": "Harpoon",
+      "ru": "Harpoon",
+      "cost": 4700,
+      "image": "assets/items/harpoon.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "description": "Активное: Draw Forth\n Выстреливает в выбранного врага гарпун, который тянет владельца и цель друг к другу на расстояние до 35% от изначального. Если владелец сражается в ближнем бою, притягивает его и цель на расстояние атаки. Также можно применить на дерево, чтобы притянуться к нему вплотную.\n\nПассивное: Echo Strike\n Позволяет владельцу ближнего боя совершить две атаки подряд, первая из которых на 1.0 сек. уменьшит скорость передвижения жертвы на 100%. Перезарядка: 5 сек.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Draw Forth",
+          "description": "When targeting an enemy, fire a harpoon at them, that pulls you and the target closer together, up to 35% of the distance between you and your target. If the caster is melee, the hero and target are always pulled to within melee distance of each other. Targeting a tree always pulls you all the way to that tree."
+        },
+        {
+          "type": "passive",
+          "name": "Echo Strike",
+          "description": "Causes melee attacks to attack twice in quick succession. The double attacks apply a 100% movement slow for 1 seconds on the first strike. Echo Strike cooldown: 5s"
+        }
+      ],
+      "stats": [
+        "+ 25 Damage",
+        "+ 30 Strength",
+        "+ 15 Agility",
+        "+ 25 Attack Range (Melee Only)",
+        "+ 2.5 Mana Regeneration"
+      ]
+    },
+    {
+      "id": 1076,
+      "key": "specialists_array",
+      "name": "Specialist's Array",
+      "ru": "Specialist's Array",
+      "cost": 2550,
+      "image": "assets/items/specialists_array.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Splitshot\nС вероятностью в 30% каждая атака дальнего боя может поразить ещё до 2 целей в радиусе атаки + 150. Дополнительные цели должны находиться в 120-градусном конусе перед владельцем, получают 20 базового урона + 75% урона от атак, и на них не срабатывают эффекты атаки. Основная цель получает 20 базового урона + 100% урона от атак.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Splitshot",
+          "description": "Ranged attacks have a 30% chance to fire additional projectiles at up to 2 nearby enemies with 150 extra range and within a 120 degree angle in front of the attacker. The additional projectiles deal 20 + 75% damage of a normal attack and do not trigger on hit effects. The primary attack deals 20 + 100% damage of a normal attack."
+        }
+      ],
+      "stats": [
+        "+ 15 Agility",
+        "+ 20 Damage"
+      ]
+    },
+    {
+      "id": 1858,
+      "key": "hydras_breath",
+      "name": "Hydra's Breath",
+      "ru": "Hydra's Breath",
+      "cost": 5900,
+      "image": "assets/items/hydras_breath.webp",
+      "categories": [],
+      "available": true,
+      "description": "Пассивное: Miasma\nАтаки отравляют врагов, каждую секунду нанося им магический урон в размере 2.5% от их максимального здоровья на протяжении 3 сек.\n\nПассивное: Polycephaly\nС вероятностью в 30% каждая атака дальнего боя может поразить ещё до 3 целей в радиусе атаки + 150. Дополнительные цели должны находиться в 120-градусном конусе перед владельцем, получают 20 базового урона + 75% урона от атак, и на них не срабатывают эффекты атаки, кроме Miasma. Основная цель получает 20 базового урона + 100% урона от атак.",
+      "abilities": [
+        {
+          "type": "passive",
+          "name": "Miasma",
+          "description": "Attacks poison enemies, dealing 2.5% of the target's Max HP as Magical Damage per second for 3 seconds."
+        },
+        {
+          "type": "passive",
+          "name": "Polycephaly",
+          "description": "Ranged attacks have a 30% chance to fire additional projectiles at up to 3 nearby enemies with 150 extra range and within a 120 degree angle in front of the attacker. The additional projectiles deal 20 + 75% damage of a normal attack and do not trigger on hit effects except for Miasma. The primary attack deals 20 + 100% damage of a normal attack."
+        }
+      ],
+      "stats": [
+        "+ 15 Strength",
+        "+ 30 Agility",
+        "+ 25 Damage",
+        "+ 150 Attack Range (Ranged Only)"
+      ]
+    },
+    {
+      "id": 1953,
+      "key": "berserkers_sabatons",
+      "name": "Sabatons of Mordiggian",
+      "ru": "Sabatons of Mordiggian",
+      "cost": 5950,
+      "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/berserkers_sabatons.png",
+      "categories": [
+        "boots"
+      ],
+      "available": true,
+      "description": "Переключаемое: Mordiggian's Oath\n Если включено, отнимает у владельца 45 здоровья в секунду, но даёт ему +40 к урону, +30 к силе и +5 к броне, а также увеличивает его скорость передвижения (на 20%/10% для героев ближнего/дальнего боя), позволяет проходить сквозь существ и повышает скорость поворота. Помимо этого, даёт 40% сопротивления замедлениям, которое уменьшается с текущим здоровьем владельца.\n\nУмереть нельзя ни от потери здоровья из-за заклинания, ни от спада бонуса к силе после его выключения. Бонусы к скорости передвижения от нескольких пар ботинок не складываются.",
+      "abilities": [
+        {
+          "type": "toggle",
+          "name": "Mordiggian's Oath",
+          "description": "While active, grants +40 damage, +30 Strength, and +5 armor, and lets you move through units and turn more quickly with 20% increased movement speed on melee heroes and 10% on ranged heroes. Also grants up to 40% slow resistance, scaling down with your current health percentage. Drains 45 health per second."
+        }
+      ],
+      "stats": [
+        "+ 45 Move Speed (Ranged Heroes)",
+        "+ 55 Move Speed (Melee Heroes)",
+        "+ 40 Damage",
+        "+ 30 Attack Speed",
+        "+ 10 Armor",
+        "+ 5 Health Regeneration"
+      ]
+    }
+  ]
+}
