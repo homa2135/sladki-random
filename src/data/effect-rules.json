@@ -1,0 +1,37 @@
+{
+  "yasha_movement": {
+    "basis": "tooltip",
+    "members": ["yasha", "manta", "sange_and_yasha", "yasha_and_kaya"],
+    "reason": "Бонус скорости передвижения от производных Yasha не суммируется."
+  },
+  "dagon_cast_range": {
+    "basis": "tooltip",
+    "members": ["aether_lens", "dagon", "dagon_2", "dagon_3", "dagon_4", "dagon_5"],
+    "reason": "Дальность применения от Aether Lens и Dagon не суммируется."
+  },
+  "chasm_area": {
+    "basis": "tooltip",
+    "members": ["gungir", "shivas_guard"],
+    "reason": "Бонус радиуса от улучшений Chasm Stone действует один раз."
+  },
+  "lance_melee_range": {
+    "basis": "tooltip",
+    "members": ["dragon_lance", "abyssal_blade", "harpoon"],
+    "reason": "У этих производных Dragon Lance перекрывается прибавка к дальности атак в ближнем бою."
+  },
+  "lance_ranged_range": {
+    "basis": "tooltip",
+    "members": ["dragon_lance", "hurricane_pike", "hydras_breath"],
+    "reason": "У этих производных Dragon Lance перекрывается прибавка к дальности атак в дальнем бою."
+  },
+  "sange_passives": {
+    "basis": "project",
+    "members": ["sange", "sange_and_yasha", "kaya_and_sange", "skypiercer"],
+    "reason": "Проект выбирает один источник пакета Sange с сопротивлением замедлению и усилением восстановления здоровья. Обычная сила сама по себе совместима."
+  },
+  "kaya_passives": {
+    "basis": "project",
+    "members": ["kaya", "kaya_and_sange", "yasha_and_kaya", "meteor_hammer", "starforge"],
+    "reason": "Проект выбирает один источник пакета Kaya с усилением заклинаний и регенерации маны. Обычный интеллект сам по себе совместим."
+  }
+}

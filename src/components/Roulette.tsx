@@ -5,7 +5,7 @@ import { Icon } from './Icon'
 import { Art } from './Art'
 
 export type RoleRoll = { strip: Role[]; duration: number; key: number }
-export type ItemRoll = { strips: Item[][]; durations: number[]; stopped: number; key: number }
+export type ItemRoll = { winner: Item[]; strips: Item[][]; durations: number[]; stopped: number; key: number }
 const easing: [number, number, number, number] = [.35, .02, .12, 1]
 
 function ReelTrack({ className, start, end, duration, onFinish, children }: {
@@ -57,7 +57,7 @@ export function ItemDetails({ item, close }: { item: Item; close: () => void }) 
       <Art src={item.image} eager /><div><strong>{displayItem(item)}</strong>{item.ru !== item.name && <span>{item.name}</span>}</div>
       <button className="icon-button" aria-label="Закрыть подсказку" onClick={close}><Icon name="close" /></button>
     </div>
-    <div className="item-details-meta"><span>{item.categories.map(category => ({ boots: 'Ботинки', damage: 'Урон', farm: 'Фарм' })[category]).join(' / ') || 'Случайный предмет'}</span><span className="gold"><Icon name="coin" />{gold(item.cost)}</span></div>
+    <div className="item-details-meta"><span>{item.categories.map(category => ({ boots: 'Ботинки', damage: 'Урон', farm: 'Фарм', utility: 'Универсальный' })[category]).join(' / ') || 'Случайный предмет'}</span><span className="gold"><Icon name="coin" />{gold(item.cost)}</span></div>
     {!!item.stats.length && <ul>{item.stats.map((stat, index) => <li key={index}>{stat}</li>)}</ul>}
     {item.description ? <p>{item.description}</p> : item.abilities.map((ability, index) => <p key={index}>
       <strong>{ability.type === 'active' ? 'Активная способность' : ability.type === 'passive' ? 'Пассивная способность' : 'Свойство'}{ability.name && ` · ${ability.name}`}</strong>{ability.description}

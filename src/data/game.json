@@ -1,6 +1,6 @@
 {
-  "patch": "7.42",
-  "patchDate": "2026-11-18T21:28:07.019Z",
+  "patch": "7.42a",
+  "patchDate": "2026-11-24",
   "heroes": [
     {
       "id": 102,
@@ -1596,8 +1596,19 @@
       "ru": "Blink Dagger",
       "cost": 2250,
       "image": "assets/items/blink.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:blink"
+      ],
       "description": "Активное: Blink\n Мгновенно перемещает к указанной точке на расстоянии до 1200.\n\nПредмет нельзя использовать, если в последние 3.0 сек. его владелец получал урон от вражеских героев или Рошана.",
       "abilities": [
         {
@@ -1606,139 +1617,129 @@
           "description": "Teleport to a target point up to 1200 units away. \n\nBlink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan."
         }
       ],
-      "stats": []
-    },
-    {
-      "id": 3,
-      "key": "broadsword",
-      "name": "Broadsword",
-      "ru": "Broadsword",
-      "cost": 1000,
-      "image": "assets/items/broadsword.webp",
-      "categories": [
-        "damage"
-      ],
-      "available": true,
-      "description": "",
-      "abilities": [],
-      "stats": [
-        "+ 15 Damage"
+      "stats": [],
+      "incompatible": [
+        "arcane_blink",
+        "overwhelming_blink",
+        "swift_blink"
       ]
     },
     {
-      "id": 5,
-      "key": "claymore",
-      "name": "Claymore",
-      "ru": "Claymore",
-      "cost": 1350,
-      "image": "assets/items/claymore.webp",
+      "id": 600,
+      "key": "overwhelming_blink",
+      "name": "Overwhelming Blink",
+      "ru": "Overwhelming Blink",
+      "cost": 6800,
+      "image": "assets/items/overwhelming_blink.webp",
       "categories": [
-        "damage"
+        "damage",
+        "farm"
       ],
       "available": true,
-      "description": "",
-      "abilities": [],
-      "stats": [
-        "+ 20 Damage"
-      ]
-    },
-    {
-      "id": 7,
-      "key": "javelin",
-      "name": "Javelin",
-      "ru": "Javelin",
-      "cost": 900,
-      "image": "assets/items/javelin.webp",
-      "categories": [
-        "damage"
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [
+        "blink"
       ],
-      "available": true,
-      "description": "Пассивное: Pierce\n Каждая атака может с вероятностью в 25% пройти сквозь уклонение и нанести 60 магического урона.",
+      "effectGroups": [
+        "cooldown:blink"
+      ],
+      "description": "Активное: Overwhelming Blink\n Мгновенно перемещает к указанной точке на расстоянии до 1200.\n\nПосле перемещения мгновенно наносит всем врагам в радиусе 800 урон, равный 100 + 50% от силы владельца, и постепенно наносит им урон, равный 100% силы владельца. Также замедляет передвижение врагов на 35%, а атаку — на 70. Замедление действует 4.5 сек.\n\nПредмет нельзя использовать, если в последние 3.0 сек. его владелец получал урон от вражеских героев или Рошана.",
       "abilities": [
         {
-          "type": "passive",
-          "name": "Pierce",
-          "description": "Grants each attack a 25% chance to pierce through evasion and deal 60 bonus magical damage."
-        }
-      ],
-      "stats": []
-    },
-    {
-      "id": 8,
-      "key": "mithril_hammer",
-      "name": "Mithril Hammer",
-      "ru": "Mithril Hammer",
-      "cost": 1600,
-      "image": "assets/items/mithril_hammer.webp",
-      "categories": [
-        "damage"
-      ],
-      "available": true,
-      "description": "",
-      "abilities": [],
-      "stats": [
-        "+ 24 Damage"
-      ]
-    },
-    {
-      "id": 247,
-      "key": "moon_shard",
-      "name": "Moon Shard",
-      "ru": "Moon Shard",
-      "cost": 4000,
-      "image": "assets/items/moon_shard.webp",
-      "categories": [
-        "damage"
-      ],
-      "available": true,
-      "description": "Использование: Consume\n Поглощает предмет и навсегда увеличивает скорость атаки на 60, а радиус обзора ночью — на 200. Можно поглотить лишь один Moon Shard.\n\nПассивное: Shade Sight\nУвеличивает радиус обзора ночью.",
-      "abilities": [
-        {
-          "type": "use",
-          "name": "Consume",
-          "description": "Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision. Max 1 use."
-        },
-        {
-          "type": "passive",
-          "name": "Shade Sight",
-          "description": "Grants bonus night vision."
+          "type": "active",
+          "name": "Overwhelming Blink",
+          "description": "Teleport to a target point up to 1200 units away.\n\nAfter teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 35% movement speed slow and 70 attack speed slow for 4.5 seconds. \n\nOverwhelming Blink cannot be used for 3 seconds after taking damage from an enemy hero or Roshan."
         }
       ],
       "stats": [
-        "+ 140 Attack Speed",
-        "+ 400 Bonus Night Vision"
+        "+ 25 Strength"
+      ],
+      "incompatible": [
+        "arcane_blink",
+        "blink",
+        "swift_blink"
       ]
     },
     {
-      "id": 24,
-      "key": "ultimate_orb",
-      "name": "Ultimate Orb",
-      "ru": "Ultimate Orb",
-      "cost": 2800,
-      "image": "assets/items/ultimate_orb.webp",
-      "categories": [],
-      "available": true,
-      "description": "",
-      "abilities": [],
-      "stats": [
-        "+ 15 All Attributes"
-      ]
-    },
-    {
-      "id": 29,
-      "key": "boots",
-      "name": "Boots of Speed",
-      "ru": "Boots of Speed",
-      "cost": 500,
-      "image": "assets/items/boots.webp",
+      "id": 603,
+      "key": "swift_blink",
+      "name": "Swift Blink",
+      "ru": "Swift Blink",
+      "cost": 6800,
+      "image": "assets/items/swift_blink.webp",
       "categories": [
-        "boots"
+        "damage"
       ],
       "available": true,
-      "description": "Бонусы к скорости передвижения от нескольких пар ботинок не складываются.",
-      "abilities": [],
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [
+        "blink"
+      ],
+      "effectGroups": [
+        "cooldown:blink"
+      ],
+      "description": "Активное: Swift Blink\n Мгновенно перемещает к указанной точке на расстоянии до 1200.\n\nПосле перемещения владелец на 6 сек. получает +40% к скорости передвижения, +35 к ловкости и может проходить сквозь существ.\n\nПредмет нельзя использовать, если последние 3.0 сек. его владелец получал урон от вражеских героев или Рошана.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Swift Blink",
+          "description": "Teleport to a target point up to 1200 units away.\n\nAfter teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds. \n\nSwift Blink cannot be used for 3 seconds after taking damage from an enemy hero or Roshan."
+        }
+      ],
       "stats": [
-        "+ 45 Movement Speed"
+        "+ 25 Agility"
+      ],
+      "incompatible": [
+        "arcane_blink",
+        "blink",
+        "overwhelming_blink"
+      ]
+    },
+    {
+      "id": 604,
+      "key": "arcane_blink",
+      "name": "Arcane Blink",
+      "ru": "Arcane Blink",
+      "cost": 6800,
+      "image": "assets/items/arcane_blink.webp",
+      "categories": [
+        "utility"
+      ],
+      "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [
+        "blink"
+      ],
+      "effectGroups": [
+        "cooldown:blink"
+      ],
+      "description": "Активное: Arcane Blink\n Мгновенно перемещает к указанной точке на расстоянии до 1400.\n\nПеремещение восстанавливает владельцу 250 здоровья и 100 маны.\n\nПредмет нельзя использовать, если в последние 3.0 сек. его владелец получал урон от вражеских героев или Рошана.",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Arcane Blink",
+          "description": "Teleport to a target point up to 1400 units away. \n\nAfter teleportation, you restore 250 health and 100 mana.\n\nArcane Blink cannot be used for 3 seconds after taking damage from an enemy hero or Roshan."
+        }
+      ],
+      "stats": [
+        "+ 25 Intelligence"
+      ],
+      "incompatible": [
+        "blink",
+        "overwhelming_blink",
+        "swift_blink"
       ]
     },
     {
@@ -1752,6 +1753,15 @@
         "boots"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "boots"
+      ],
       "description": "Улучшение Town Portal Scroll\nУлучшает свиток телепортации: он позволяет телепортироваться к существам, перезаряжается быстрее и не расходует заряды.\nОсновные бонусы к скорости передвижения от нескольких пар ботинок не складываются.",
       "abilities": [
         {
@@ -1763,6 +1773,16 @@
       "stats": [
         "+ 90 Movement Speed",
         "TOWN PORTAL SCROLL COOLDOWN: 40"
+      ],
+      "incompatible": [
+        "arcane_boots",
+        "berserkers_sabatons",
+        "boots_of_bearing",
+        "guardian_greaves",
+        "phase_boots",
+        "power_treads",
+        "tranquil_boots",
+        "travel_boots_2"
       ]
     },
     {
@@ -1776,6 +1796,17 @@
         "boots"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [
+        "travel_boots"
+      ],
+      "effectGroups": [
+        "boots"
+      ],
       "description": "Улучшение Town Portal Scroll\nУлучшает свиток телепортации: он позволяет телепортироваться к существам и героям, перезаряжается и применяется быстрее и не расходует заряды.\nОсновные бонусы к скорости передвижения от нескольких пар ботинок не складываются.",
       "abilities": [
         {
@@ -1788,6 +1819,16 @@
         "+ 110 Movement Speed",
         "TOWN PORTAL SCROLL COOLDOWN: 40",
         "TOWN PORTAL SCROLL CHANNEL TIME: 2"
+      ],
+      "incompatible": [
+        "arcane_boots",
+        "berserkers_sabatons",
+        "boots_of_bearing",
+        "guardian_greaves",
+        "phase_boots",
+        "power_treads",
+        "tranquil_boots",
+        "travel_boots"
       ]
     },
     {
@@ -1801,6 +1842,15 @@
         "boots"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "boots"
+      ],
       "description": "Активное: Phase\n Увеличивает скорость передвижения на 20% для героев ближнего боя и на 10% для героев дальнего боя, а также позволяет проходить сквозь существ и поворачиваться быстрее. Действует 3.0 сек.\nБонусы к скорости передвижения от нескольких пар ботинок не складываются.",
       "abilities": [
         {
@@ -1814,100 +1864,16 @@
         "+ 55 Move Speed (Melee Heroes)",
         "+ 15 Damage",
         "+ 4 Armor"
-      ]
-    },
-    {
-      "id": 51,
-      "key": "demon_edge",
-      "name": "Demon Edge",
-      "ru": "Demon Edge",
-      "cost": 2200,
-      "image": "assets/items/demon_edge.webp",
-      "categories": [
-        "damage"
       ],
-      "available": true,
-      "description": "",
-      "abilities": [],
-      "stats": [
-        "+ 40 Damage"
-      ]
-    },
-    {
-      "id": 52,
-      "key": "eagle",
-      "name": "Eaglesong",
-      "ru": "Eaglesong",
-      "cost": 2800,
-      "image": "assets/items/eagle.webp",
-      "categories": [],
-      "available": true,
-      "description": "",
-      "abilities": [],
-      "stats": [
-        "+ 25 Agility"
-      ]
-    },
-    {
-      "id": 53,
-      "key": "reaver",
-      "name": "Reaver",
-      "ru": "Reaver",
-      "cost": 2800,
-      "image": "assets/items/reaver.webp",
-      "categories": [],
-      "available": true,
-      "description": "",
-      "abilities": [],
-      "stats": [
-        "+ 25 Strength"
-      ]
-    },
-    {
-      "id": 54,
-      "key": "relic",
-      "name": "Sacred Relic",
-      "ru": "Sacred Relic",
-      "cost": 3400,
-      "image": "assets/items/relic.webp",
-      "categories": [
-        "damage"
-      ],
-      "available": true,
-      "description": "",
-      "abilities": [],
-      "stats": [
-        "+ 55 Damage"
-      ]
-    },
-    {
-      "id": 55,
-      "key": "hyperstone",
-      "name": "Hyperstone",
-      "ru": "Hyperstone",
-      "cost": 2000,
-      "image": "assets/items/hyperstone.webp",
-      "categories": [],
-      "available": true,
-      "description": "",
-      "abilities": [],
-      "stats": [
-        "+ 60 Attack Speed"
-      ]
-    },
-    {
-      "id": 58,
-      "key": "mystic_staff",
-      "name": "Mystic Staff",
-      "ru": "Mystic Staff",
-      "cost": 2800,
-      "image": "assets/items/mystic_staff.webp",
-      "categories": [],
-      "available": true,
-      "description": "",
-      "abilities": [],
-      "stats": [
-        "+ 25 Intelligence"
+      "incompatible": [
+        "arcane_boots",
+        "berserkers_sabatons",
+        "boots_of_bearing",
+        "guardian_greaves",
+        "power_treads",
+        "tranquil_boots",
+        "travel_boots",
+        "travel_boots_2"
       ]
     },
     {
@@ -1921,6 +1887,15 @@
         "boots"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "boots"
+      ],
       "description": "Активное: Switch Attribute\nМеняет атрибут, который получает бонус: +10 к силе, ловкости или интеллекту.\nБонусы к скорости передвижения от нескольких пар ботинок не складываются.",
       "abilities": [
         {
@@ -1934,6 +1909,16 @@
         "+ 55 Move Speed (Melee Heroes)",
         "+ 10 Selected Attribute",
         "+ 25 Attack Speed"
+      ],
+      "incompatible": [
+        "arcane_boots",
+        "berserkers_sabatons",
+        "boots_of_bearing",
+        "guardian_greaves",
+        "phase_boots",
+        "tranquil_boots",
+        "travel_boots",
+        "travel_boots_2"
       ]
     },
     {
@@ -1943,8 +1928,19 @@
       "ru": "Phylactery",
       "cost": 2600,
       "image": "assets/items/phylactery.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:phylactery"
+      ],
       "description": "Пассивное: Empower Spell\n Следующая направленная способность, применённая на врага, отдельно нанесёт ему ещё 130 урона и замедлит его на 40%. Длительность: 2 сек.",
       "abilities": [
         {
@@ -1957,31 +1953,9 @@
         "+ 6 All Attributes",
         "+ 5.5 Health Regeneration",
         "+ 2.25 Mana Regeneration"
-      ]
-    },
-    {
-      "id": 1808,
-      "key": "angels_demise",
-      "name": "Khanda",
-      "ru": "Khanda",
-      "cost": 5600,
-      "image": "assets/items/angels_demise.webp",
-      "categories": [],
-      "available": true,
-      "description": "Пассивное: Empower Spell\n Следующая способность, направленная на врага, отдельно нанесёт ему ещё 250 урона, замедлит его передвижение на 30% и отключит его пассивные способности. Длительность: 4 сек.",
-      "abilities": [
-        {
-          "type": "passive",
-          "name": "Empower Spell",
-          "description": "The next Unit Target spell you cast on an enemy deals a separate 250 additional damage, disables their passives, and slows their movement speed by 30% for 4s."
-        }
       ],
-      "stats": [
-        "+ 450 Health",
-        "+ 450 Mana",
-        "+ 8 All Attributes",
-        "+ 7 Health Regeneration",
-        "+ 3 Mana Regeneration"
+      "incompatible": [
+        "caduceus"
       ]
     },
     {
@@ -1991,8 +1965,22 @@
       "ru": "Caduceus",
       "cost": 5400,
       "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/caduceus.png",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "force_staff",
+        "phylactery"
+      ],
+      "effectGroups": [
+        "cooldown:force"
+      ],
       "description": "Активное: Force\nТолкает выбранное существо в направлении его взгляда на расстояние в 600.\nПассивное: Empower Spell\nСледующая направленная способность, применённая на врага, отдельно нанесёт ему ещё 175 урона и замедлит его передвижение на 40%. Длительность: 2 сек.\n\nСледующая направленная способность, применённая на союзника, излечит ему 200 здоровья и ускорит его передвижение на 20%. Длительность: 2 сек.\n\nЦель заклинания Force всегда получает эффект Empower Spell, игнорируя его перезарядку.",
       "abilities": [
         {
@@ -2013,6 +2001,11 @@
         "+ 175 Health",
         "+ 6 Health Regeneration",
         "+ 3 Mana Regeneration"
+      ],
+      "incompatible": [
+        "force_staff",
+        "hurricane_pike",
+        "phylactery"
       ]
     },
     {
@@ -2026,6 +2019,13 @@
         "farm"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Transmute\n Убивает выбранную цель (но не героя) и даёт за неё 160 золота. При применении на нейтрального крипа гарантирует получение безумрудов, если не все из них получены.\n\nНе действует на древних крипов.",
       "abilities": [
         {
@@ -2036,7 +2036,8 @@
       ],
       "stats": [
         "+ 40 Attack Speed"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 534,
@@ -2049,6 +2050,13 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Witch Blade\nСледующая атака отравит жертву на 4 сек., замедлив её на 25% и каждую секунду нанося ей урон, равный интеллекту владельца, помноженному на 0.75. Этой атакой невозможно промахнуться.",
       "abilities": [
         {
@@ -2063,6 +2071,9 @@
         "+ 1.5 Mana Regeneration",
         "+ 5 Armor",
         "+ 300 Projectile Speed"
+      ],
+      "incompatible": [
+        "devastator"
       ]
     },
     {
@@ -2072,8 +2083,17 @@
       "ru": "Vladmir's Offering",
       "cost": 2200,
       "image": "assets/items/vladmir.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Vladmir's Aura\nУвеличивает вампиризм союзников на 20%, их урон на 18%, броню на 1.0 и восстановление маны на 1.\n\nРадиус: 1200",
       "abilities": [
         {
@@ -2085,6 +2105,9 @@
       "stats": [
         "+ 2 Armor",
         "+ 0.75 Mana Regeneration"
+      ],
+      "incompatible": [
+        "ristuls_devotion"
       ]
     },
     {
@@ -2094,8 +2117,19 @@
       "ru": "Ristul's Devotion",
       "cost": 3800,
       "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/ristuls_devotion.png",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "vladmir"
+      ],
+      "effectGroups": [],
       "description": "Пассивное: Ristul's Aura\nУвеличивает урон союзников на 18%, их вампиризм на 20%, вампиризм заклинаниями на 18, броню на 2 и восстановление маны на 1.\n\nРадиус: 1200",
       "abilities": [
         {
@@ -2107,6 +2141,9 @@
       "stats": [
         "+ 8 Armor",
         "+ 1 Mana Regeneration"
+      ],
+      "incompatible": [
+        "vladmir"
       ]
     },
     {
@@ -2116,8 +2153,19 @@
       "ru": "Holy Locket",
       "cost": 2250,
       "image": "assets/items/holy_locket.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:magicwand"
+      ],
       "description": "",
       "abilities": [
         {
@@ -2134,7 +2182,8 @@
       "stats": [
         "+ 7 All Attributes",
         "COOLDOWN: 13"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 90,
@@ -2143,8 +2192,17 @@
       "ru": "Pipe of Insight",
       "cost": 3725,
       "image": "assets/items/pipe.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Barrier\nСоздаёт на владельце и окружающих его союзниках барьер, поглощающий 425 магического урона. Действует 8.0 сек.\n\nРадиус: 1200\n\nПассивное: Insight Aura\nУвеличивает сопротивление магии у союзников поблизости на 8%.\n\nРадиус: 1200",
       "abilities": [
         {
@@ -2161,7 +2219,8 @@
       "stats": [
         "+ 14 Health Regeneration",
         "+ 20% Magic Resistance"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 96,
@@ -2170,8 +2229,17 @@
       "ru": "Scythe of Vyse",
       "cost": 5200,
       "image": "assets/items/sheepstick.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Hex\nПревращает цель в безобидную зверушку на 2.8 сек. Жертва не может атаковать, применять способности или использовать предметы, а её базовая скорость падает до 140.\nМгновенно уничтожает иллюзии.",
       "abilities": [
         {
@@ -2183,7 +2251,8 @@
       "stats": [
         "+ 30 Intelligence",
         "+ 8.5 Mana Regeneration"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 98,
@@ -2196,6 +2265,15 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:orchid"
+      ],
       "description": "Активное: Soul Burn\nЗапрещает выбранной цели использовать способности на 5 сек. По окончании эффекта жертве наносится магический урон в размере 30% от урона, полученного за время действия.",
       "abilities": [
         {
@@ -2209,6 +2287,9 @@
         "+ 20 Damage",
         "+ 2.5 Mana Regeneration",
         "+ 12 Intelligence"
+      ],
+      "incompatible": [
+        "bloodthorn"
       ]
     },
     {
@@ -2222,6 +2303,17 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [
+        "orchid"
+      ],
+      "effectGroups": [
+        "cooldown:orchid"
+      ],
       "description": "Активное: Soul Rend\n Запрещает цели использовать способности на 5 сек. По окончании эффекта жертве наносится магический урон в размере 60% от урона, полученного за время действия.\n\nВсе атаки героев дополнительно наносят цели 50 магического урона, а атаки существ, не являющихся героями, — 20. Этими атаками нельзя промахнуться. Владелец предмета и подконтрольные ему существа не могут промахнуться этими атаками.",
       "abilities": [
         {
@@ -2235,6 +2327,9 @@
         "+ 70 Attack Speed",
         "+ 4 Mana Regeneration",
         "+ 20 Damage"
+      ],
+      "incompatible": [
+        "orchid"
       ]
     },
     {
@@ -2248,6 +2343,16 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "combine:harpoon:0",
+        "cooldown:echo_sabre"
+      ],
       "description": "Пассивное: Echo Strike\n Позволяет владельцу ближнего боя совершить две атаки подряд, первая из которых на 0.8 сек. уменьшит скорость передвижения жертвы на 100%.",
       "abilities": [
         {
@@ -2260,6 +2365,10 @@
         "+ 20 Damage",
         "+ 15 Strength",
         "+ 1.75 Mana Regeneration"
+      ],
+      "incompatible": [
+        "dragon_lance",
+        "harpoon"
       ]
     },
     {
@@ -2269,8 +2378,19 @@
       "ru": "Eul's Scepter of Divinity",
       "cost": 2600,
       "image": "assets/items/cyclone.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:cyclone"
+      ],
       "description": "Активное: Cyclone\n Поднимает выбранное существо в воздух, делая его неуязвимым на 2.5 сек. Можно использовать только на себя или противника. \n\nЕсли применить на врага, то по приземлении он получит 50 магического урона.\nТип развеивания: нормальное",
       "abilities": [
         {
@@ -2283,7 +2403,8 @@
         "+ 10 Intelligence",
         "+ 2.5 Mana Regeneration",
         "+ 20 Movement Speed"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 232,
@@ -2292,14 +2413,32 @@
       "ru": "Aether Lens",
       "cost": 2100,
       "image": "assets/items/aether_lens.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "dagon_cast_range"
+      ],
       "description": "",
       "abilities": [],
       "stats": [
         "+ 300 Mana",
         "+ 2.5 Mana Regeneration",
         "+ 200 Cast Range"
+      ],
+      "incompatible": [
+        "dagon",
+        "dagon_2",
+        "dagon_3",
+        "dagon_4",
+        "dagon_5"
       ]
     },
     {
@@ -2309,8 +2448,19 @@
       "ru": "Force Staff",
       "cost": 2200,
       "image": "assets/items/force_staff.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:force"
+      ],
       "description": "Активное: Force\nТолкает выбранное существо в направлении его взгляда на расстояние в 600.",
       "abilities": [
         {
@@ -2322,6 +2472,10 @@
       "stats": [
         "+ 10 Intelligence",
         "+ 175 Health"
+      ],
+      "incompatible": [
+        "caduceus",
+        "hurricane_pike"
       ]
     },
     {
@@ -2331,8 +2485,23 @@
       "ru": "Hurricane Pike",
       "cost": 4550,
       "image": "assets/items/hurricane_pike.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "dragon_lance",
+        "force_staff"
+      ],
+      "effectGroups": [
+        "lance_ranged_range",
+        "cooldown:force"
+      ],
       "description": "Активное: Hurricane Thrust\n Отталкивает вражескую цель и владельца друг от друга на расстояние в 425. Если владелец сражается в дальнем бою, то после этого он следующие 5 секунд может совершить до 5 атак по цели без ограничения на расстояние. Скорость таких атак увеличена на 100. \n\nПри использовании на себя или союзников толкает цель на расстояние в 600.\nДальность применения на врагов: 425.",
       "abilities": [
         {
@@ -2347,6 +2516,12 @@
         "+ 20 Agility",
         "+ 15 Strength",
         "+ 130 Attack Range (Ranged Only)"
+      ],
+      "incompatible": [
+        "caduceus",
+        "dragon_lance",
+        "force_staff",
+        "hydras_breath"
       ]
     },
     {
@@ -2356,9 +2531,21 @@
       "ru": "Dagon",
       "cost": 3000,
       "image": "assets/items/dagon.webp",
-      "categories": [],
+      "categories": [
+        "damage"
+      ],
       "available": true,
-      "description": "Активное: Energy Burst\n Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу. Предмет можно улучшить.\n\nУрон: 400 / 500 / 600 / 700 / 800\n Расход маны: 120 / 140 / 160 / 180 / 200",
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "dagon_cast_range",
+        "cooldown:dagon"
+      ],
+      "description": "Активное: Energy Burst\n Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу. Предмет можно улучшить.\n\nУрон: 400\n Расход маны: 120",
       "abilities": [
         {
           "type": "active",
@@ -2367,10 +2554,203 @@
         }
       ],
       "stats": [
-        "+ 6 / 7 / 8 / 9 / 10 All Attributes",
-        "+ 200 / 210 / 220 / 230 / 240 Health",
-        "+ 350 / 375 / 400 / 425 / 450 Mana",
-        "+ 60 / 90 / 120 / 150 / 180 Cast Range"
+        "+ 6 All Attributes",
+        "+ 200 Health",
+        "+ 350 Mana",
+        "+ 60 Cast Range"
+      ],
+      "incompatible": [
+        "aether_lens",
+        "dagon_2",
+        "dagon_3",
+        "dagon_4",
+        "dagon_5"
+      ]
+    },
+    {
+      "id": 201,
+      "key": "dagon_2",
+      "name": "Dagon",
+      "ru": "Dagon (2-й уровень)",
+      "cost": 4100,
+      "image": "assets/items/dagon_2.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "dagon"
+      ],
+      "effectGroups": [
+        "dagon_cast_range",
+        "cooldown:dagon"
+      ],
+      "description": "Активное: Energy Burst\n Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу. Предмет можно улучшить.\n\nУрон: 500\n Расход маны: 140",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Energy Burst",
+          "description": "Emits a powerful burst of magical damage upon a targeted enemy unit. Upgradable.\n\nDamage: 400\n Mana Cost: 120"
+        }
+      ],
+      "stats": [
+        "+ 7 All Attributes",
+        "+ 210 Health",
+        "+ 375 Mana",
+        "+ 90 Cast Range"
+      ],
+      "incompatible": [
+        "aether_lens",
+        "dagon",
+        "dagon_3",
+        "dagon_4",
+        "dagon_5"
+      ]
+    },
+    {
+      "id": 202,
+      "key": "dagon_3",
+      "name": "Dagon",
+      "ru": "Dagon (3-й уровень)",
+      "cost": 5200,
+      "image": "assets/items/dagon_3.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "dagon",
+        "dagon_2"
+      ],
+      "effectGroups": [
+        "dagon_cast_range",
+        "cooldown:dagon"
+      ],
+      "description": "Активное: Energy Burst\n Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу. Предмет можно улучшить.\n\nУрон: 600\n Расход маны: 160",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Energy Burst",
+          "description": "Emits a powerful burst of magical damage upon a targeted enemy unit. Upgradable.\n\nDamage: 400\n Mana Cost: 120"
+        }
+      ],
+      "stats": [
+        "+ 8 All Attributes",
+        "+ 220 Health",
+        "+ 400 Mana",
+        "+ 120 Cast Range"
+      ],
+      "incompatible": [
+        "aether_lens",
+        "dagon",
+        "dagon_2",
+        "dagon_4",
+        "dagon_5"
+      ]
+    },
+    {
+      "id": 203,
+      "key": "dagon_4",
+      "name": "Dagon",
+      "ru": "Dagon (4-й уровень)",
+      "cost": 6300,
+      "image": "assets/items/dagon_4.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [
+        "dagon",
+        "dagon_2",
+        "dagon_3"
+      ],
+      "effectGroups": [
+        "dagon_cast_range",
+        "cooldown:dagon"
+      ],
+      "description": "Активное: Energy Burst\n Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу. Предмет можно улучшить.\n\nУрон: 700\n Расход маны: 180",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Energy Burst",
+          "description": "Emits a powerful burst of magical damage upon a targeted enemy unit. Upgradable.\n\nDamage: 400\n Mana Cost: 120"
+        }
+      ],
+      "stats": [
+        "+ 9 All Attributes",
+        "+ 230 Health",
+        "+ 425 Mana",
+        "+ 150 Cast Range"
+      ],
+      "incompatible": [
+        "aether_lens",
+        "dagon",
+        "dagon_2",
+        "dagon_3",
+        "dagon_5"
+      ]
+    },
+    {
+      "id": 204,
+      "key": "dagon_5",
+      "name": "Dagon",
+      "ru": "Dagon (5-й уровень)",
+      "cost": 7400,
+      "image": "assets/items/dagon_5.webp",
+      "categories": [
+        "damage"
+      ],
+      "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [
+        "dagon",
+        "dagon_2",
+        "dagon_3",
+        "dagon_4"
+      ],
+      "effectGroups": [
+        "dagon_cast_range",
+        "cooldown:dagon"
+      ],
+      "description": "Активное: Energy Burst\n Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу.\n\nУрон: 800\n Расход маны: 200",
+      "abilities": [
+        {
+          "type": "active",
+          "name": "Energy Burst",
+          "description": "Emits a powerful burst of magical damage upon a targeted enemy unit. \n\nDamage: 400\n Mana Cost: 120"
+        }
+      ],
+      "stats": [
+        "+ 10 All Attributes",
+        "+ 240 Health",
+        "+ 450 Mana",
+        "+ 180 Cast Range"
+      ],
+      "incompatible": [
+        "aether_lens",
+        "dagon",
+        "dagon_2",
+        "dagon_3",
+        "dagon_4"
       ]
     },
     {
@@ -2380,8 +2760,17 @@
       "ru": "Aghanim's Scepter",
       "cost": 4200,
       "image": "assets/items/ultimate_scepter.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Ability Upgrade\nУлучшает ульт и некоторые способности.",
       "abilities": [
         {
@@ -2394,26 +2783,8 @@
         "+ 10 All Attributes",
         "+ 175 Health",
         "+ 175 Mana"
-      ]
-    },
-    {
-      "id": 271,
-      "key": "ultimate_scepter_2",
-      "name": "Aghanim's Blessing",
-      "ru": "Aghanim's Blessing",
-      "cost": 5800,
-      "image": "assets/items/ultimate_scepter_2.webp",
-      "categories": [],
-      "available": true,
-      "description": "Пассивное: Ability Upgrade\nУлучшает ульт и некоторые способности.",
-      "abilities": [
-        {
-          "type": "passive",
-          "name": "Ability Upgrade",
-          "description": "Upgrades the ultimate, and some abilities, of all heroes."
-        }
       ],
-      "stats": []
+      "incompatible": []
     },
     {
       "id": 110,
@@ -2422,8 +2793,17 @@
       "ru": "Refresher Orb",
       "cost": 5000,
       "image": "assets/items/refresher.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Reset Cooldowns\nСбрасывает перезарядку всех способностей. Имеет общую перезарядку с предметом Refresher Shard. Перезарядка этого предмета происходит, только когда он находится в основном инвентаре героя.",
       "abilities": [
         {
@@ -2435,7 +2815,8 @@
       "stats": [
         "+ 14 Health Regeneration",
         "+ 7.0 Mana Regeneration"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 112,
@@ -2444,8 +2825,17 @@
       "ru": "Assault Cuirass",
       "cost": 5125,
       "image": "assets/items/assault.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Assault Aura\n Увеличивает броню союзных построек и существ на 5, а их скорость атаки — на 30. Снижает броню врагов на -5.\n\nРадиус: 1200",
       "abilities": [
         {
@@ -2457,7 +2847,8 @@
       "stats": [
         "+ 30 Attack Speed",
         "+ 10 Armor"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 114,
@@ -2466,8 +2857,17 @@
       "ru": "Heart of Tarrasque",
       "cost": 5300,
       "image": "assets/items/heart.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Behemoth's Blood\nВосстановление здоровья увеличивается на 1.5% от недостающего здоровья.",
       "abilities": [
         {
@@ -2479,7 +2879,8 @@
       "stats": [
         "+ 40 Strength",
         "+ 1% Max Health Regen"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 116,
@@ -2488,8 +2889,17 @@
       "ru": "Black King Bar",
       "cost": 4050,
       "image": "assets/items/black_king_bar.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Avatar\n Применяет на владельца нормальное развеивание. Даёт +60% к сопротивлению магии и невосприимчивость к отражённому и чистому урону. Защищает владельца от действия отрицательных эффектов.\n\nДлительность: 9 / 8 / 7 сек.\nТип развеивания: нормальное",
       "abilities": [
         {
@@ -2501,7 +2911,8 @@
       "stats": [
         "+ 10 Strength",
         "+ 24 Damage"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 119,
@@ -2510,8 +2921,19 @@
       "ru": "Shiva's Guard",
       "cost": 4500,
       "image": "assets/items/shivas_guard.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "chasm_area"
+      ],
       "description": "Активное: Arctic Blast\n Выпускает морозную волну, которая наносит противникам 225 магического урона и на 4.0 сек. снижает их скорость передвижения на -30%.\n\nРадиус: 840\n\nПассивное: Freezing Aura\nСнижает скорость атаки противников на -40.\n\nРадиус: 1200",
       "abilities": [
         {
@@ -2528,6 +2950,9 @@
       "stats": [
         "+ 17 Armor",
         "+ 60 Area of Effect"
+      ],
+      "incompatible": [
+        "gungir"
       ]
     },
     {
@@ -2537,8 +2962,17 @@
       "ru": "Bloodstone",
       "cost": 4700,
       "image": "assets/items/bloodstone.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Bloodpact\n Увеличивает вампиризм заклинаниями от этого предмета до 70%. Длительность: 5 сек. \n\nПассивное: Spell Weakness Aura\n Враги в радиусе 1200 получают на 8% больше урона от заклинаний.",
       "abilities": [
         {
@@ -2557,7 +2991,8 @@
         "+ 450 Mana",
         "+ 15 Intelligence",
         "+ 20% Spell Lifesteal"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 123,
@@ -2566,8 +3001,17 @@
       "ru": "Linken's Sphere",
       "cost": 4800,
       "image": "assets/items/sphere.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Spellblock\n Блокирует одно направленное заклинание каждые 14.0 сек. Некоторые заклинания не блокируются.\n\nАктивное: Transfer Spellblock\n Временно отключает пассивное заклинание предмета, и накладывает его на выбранного союзника на 14.0 сек.",
       "abilities": [
         {
@@ -2585,7 +3029,8 @@
         "+ 17 All Attributes",
         "+ 6.5 Health Regeneration",
         "+ 4.25 Mana Regeneration"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 226,
@@ -2594,8 +3039,17 @@
       "ru": "Lotus Orb",
       "cost": 3850,
       "image": "assets/items/lotus_orb.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Echo Shell\n Создаёт вокруг цели щит, отражающий большинство направленных заклинаний обратно во врага. Действует 5 сек.\n\nНе блокирует эффекты вражеских заклинаний.\nТип развеивания: нормальное",
       "abilities": [
         {
@@ -2609,7 +3063,8 @@
         "+ 6.5 Health Regeneration",
         "+ 4.0 Mana Regeneration",
         "+ 250 Mana"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 223,
@@ -2622,6 +3077,18 @@
         "farm"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "kaya"
+      ],
+      "effectGroups": [
+        "kaya_passives",
+        "cooldown:meteor"
+      ],
       "description": "Активное: Meteor Hammer\n ПРЕРЫВАЕМАЯ — в течение 2 сек. призывает метеорит, который через .5 сек. бьёт по области радиусом 400. Удар наносит врагам 150 урона и оглушает их на 0.75 сек., а также на 6 сек. поджигает их, отчего они получают ещё 60 урона каждую секунду.\n\nДействует на постройки, но наносит им 75% урона.\n\nПодожжённые враги, не являющиеся постройками, также замедляются на 15%.",
       "abilities": [
         {
@@ -2636,6 +3103,12 @@
         "+ 22 Intelligence",
         "+ 6% Spell Amplification",
         "+ 20% Mana Regen Amplification"
+      ],
+      "incompatible": [
+        "kaya",
+        "kaya_and_sange",
+        "starforge",
+        "yasha_and_kaya"
       ]
     },
     {
@@ -2650,6 +3123,19 @@
         "farm"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "kaya",
+        "meteor_hammer"
+      ],
+      "effectGroups": [
+        "kaya_passives",
+        "cooldown:meteor"
+      ],
       "description": "Активное: Meteor Hammer\n ПРЕРЫВАЕМАЯ — в течение 2 сек. призывает метеорит, который через .5 сек. бьёт по области радиусом 400. Удар наносит врагам 150 урона и оглушает их на 0.75 сек., а также на 6 сек. поджигает их, отчего они получают ещё 60 урона каждую секунду.\n\nДействует на постройки, но наносит им 75% урона.\n\nВрагам, не являющиеся постройками, удар наносит дополнительный урон в размере 15.0% от их максимального здоровья, а поджог замедляет их на 15%.\n\nПассивное: Celestial Flare\nПо окончании наложенного владельцем эффекта, выводящего врагов из строя, жертвы загораются на 3.0 сек., отчего получают 60 урона каждую секунду и передвигаются на 15% медленнее.\nЭтот эффект активируется как от способностей, так и от предметов, и складывается с горением от заклинания Meteor Hammer.",
       "abilities": [
         {
@@ -2669,6 +3155,12 @@
         "+ 40 Intelligence",
         "+ 6% Spell Amplification",
         "+ 20% Mana Regen Amplification"
+      ],
+      "incompatible": [
+        "kaya",
+        "kaya_and_sange",
+        "meteor_hammer",
+        "yasha_and_kaya"
       ]
     },
     {
@@ -2682,6 +3174,13 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Nullify\nПодавляет цель: замедляет её, непрерывно развеивает с неё положительные эффекты и снижает дальность отталкиваний, применяемых на неё союзниками. Длительность: 4.0 сек.\n\nТип развеивания: нормальное",
       "abilities": [
         {
@@ -2695,7 +3194,8 @@
         "+ 10 Armor",
         "MOVEMENT SLOW: 10%",
         "FORCED MOVEMENT REDUCTION: 60%"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 256,
@@ -2704,8 +3204,17 @@
       "ru": "Aeon Disk",
       "cost": 3000,
       "image": "assets/items/aeon_disk.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Combo Breaker\n Если здоровье владельца упадёт ниже 70%, он получит магический щит, который сильным очищением развеет большинство эффектов, а также на 2.5 сек. увеличит сопротивление эффектам на 75% и не даст наносить или получать урон. Срабатывает только от урона игроков. Перезарядка увеличивается после каждого срабатывания.\n\nТип развеивания: сильное",
       "abilities": [
         {
@@ -2718,7 +3227,8 @@
         "+ 250 Health",
         "+ 300 Mana",
         "COOLDOWN: 105.0 / 125.0 / 145.0 / 165.0"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 259,
@@ -2727,14 +3237,35 @@
       "ru": "Kaya",
       "cost": 2000,
       "image": "assets/items/kaya.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "kaya_passives",
+        "combine:kaya_and_sange:0",
+        "combine:yasha_and_kaya:0"
+      ],
       "description": "",
       "abilities": [],
       "stats": [
         "+ 16 Intelligence",
         "+ 6% Spell Amplification",
         "+ 20% Mana Regen Amplification"
+      ],
+      "incompatible": [
+        "kaya_and_sange",
+        "meteor_hammer",
+        "sange",
+        "starforge",
+        "yasha",
+        "yasha_and_kaya"
       ]
     },
     {
@@ -2744,8 +3275,19 @@
       "ru": "Spirit Vessel",
       "cost": 2725,
       "image": "assets/items/spirit_vessel.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:urn"
+      ],
       "description": "Активное: Soul Release\nЕсли применить на противника, то он каждую секунду будет терять 4% от своего текущего здоровья, а его пополнение здоровья будет уменьшено на 70%. Помимо этого, заклинание наносит 25 урона в секунду. \n\nЕсли применить на союзника, увеличит его восстановление здоровья на 40 в секунду. \n\nДействует 8.0 сек.\n\nПолучает заряды каждый раз, когда умирает вражеский герой в радиусе 1500 или сам владелец.",
       "abilities": [
         {
@@ -2758,7 +3300,8 @@
         "+ 1.75 Mana Regeneration",
         "+ 10 All Attributes",
         "+ 2 Armor"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 242,
@@ -2767,8 +3310,17 @@
       "ru": "Crimson Guard",
       "cost": 3725,
       "image": "assets/items/crimson_guard.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Guard\n На 7 сек. даёт героям и постройкам поблизости шанс в 100% заблокировать урон от каждой атаки в размере 70 + 2.0% от максимального здоровья владельца.\n\nРадиус: 1200\n\nПассивное: Damage Block\n С вероятностью в 60% блокирует 75 урона, если владелец сражается в ближнем бою, или 50 урона, если в дальнем.\n\nПассивное: Buckler Aura\n Увеличивает броню союзных существ, управляемых игроками, на 2.\n\nРадиус: 1200",
       "abilities": [
         {
@@ -2791,7 +3343,8 @@
         "+ 250 Health",
         "+ 9 Health Regeneration",
         "+ 5 Armor"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 127,
@@ -2800,8 +3353,17 @@
       "ru": "Blade Mail",
       "cost": 2350,
       "image": "assets/items/blade_mail.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Damage Return\nУвеличивает долю возвращаемого урона на 85% и делает так, что владелец отражает любой получаемый урон. Длится 5.5 сек.\n\nПассивное: Damage Return\nВозвращает 10 + 15% урона от каждой атаки атакующим вас существам.",
       "abilities": [
         {
@@ -2818,23 +3380,8 @@
       "stats": [
         "+ 15 Damage",
         "+ 7 Armor"
-      ]
-    },
-    {
-      "id": 129,
-      "key": "soul_booster",
-      "name": "Soul Booster",
-      "ru": "Soul Booster",
-      "cost": 3000,
-      "image": "assets/items/soul_booster.webp",
-      "categories": [],
-      "available": true,
-      "description": "",
-      "abilities": [],
-      "stats": [
-        "+ 425 Health",
-        "+ 425 Mana"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 1854,
@@ -2843,8 +3390,17 @@
       "ru": "Consecrated Wraps",
       "cost": 2600,
       "image": "assets/items/consecrated_wraps.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "",
       "abilities": [
         {
@@ -2857,7 +3413,8 @@
         "+ 12% Magic Resistance",
         "+ 5 All Attributes",
         "+ 250 Health"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 1856,
@@ -2866,8 +3423,19 @@
       "ru": "Crella's Crozier",
       "cost": 4800,
       "image": "assets/items/crellas_crozier.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:ethereal"
+      ],
       "description": "Активное: Rite of Rumusque\n Придаёт владельцу бесплотный облик, который полностью защищает от физического урона, но не позволяет атаковать и увеличивает получаемый магический урон на -30%. Действует 4.0 сек.\n\nКаждую секунду крадёт 6% скорости передвижения у вражеских героев в радиусе 900 на 2.0 сек.\n\nПассивное: Putrefaction Aura\nУменьшает пополнение здоровья врагов поблизости на 30%. Под действием Rite of Rumusque эффект увеличивается до 90%, а всё потерянное врагами пополнение здоровья каждую секунду перенаправляется владельцу.\n\nРадиус: 900",
       "abilities": [
         {
@@ -2885,6 +3453,9 @@
         "+ 6 All Attributes",
         "+ 450 Health",
         "+ 450 Mana"
+      ],
+      "incompatible": [
+        "ethereal_blade"
       ]
     },
     {
@@ -2898,6 +3469,13 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Переключаемое: Transmute\n Переключает предмет между двумя режимами: один даёт +25% к урону от заклинаний, а второй увеличивает бонус к урону от атак ещё на 250.\n\nПассивное: Everlasting\n Предмет выпадает при смерти и не может быть уничтожен. \n\nЕсли выпавший предмет поднимет союзник владельца, то Divine Rapier потеряет свои свойства, пока его не вернут бывшему владельцу. Если предмет подберёт враг, то после его смерти бонусы от Divine Rapier сможет получить кто угодно. Курьер не может подобрать этот предмет, если он выпал при смерти.",
       "abilities": [
         {
@@ -2913,7 +3491,8 @@
       ],
       "stats": [
         "+ 100 Damage"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 135,
@@ -2926,6 +3505,13 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Pierce\n Каждая атака может с вероятностью в 80% пройти сквозь уклонение и нанести 70 дополнительного магического урона. Иллюзии наносят только 30 урона.",
       "abilities": [
         {
@@ -2937,7 +3523,8 @@
       "stats": [
         "+ 55 Damage",
         "+ 50 Attack Speed"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 137,
@@ -2951,6 +3538,13 @@
         "farm"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Переключаемое: Burn\n Если включена, каждую секунду наносит наносит противникам вокруг 60 магического урона. На иллюзиях наносит 35 магического урона в секунду.\n\nРадиус: 650",
       "abilities": [
         {
@@ -2962,7 +3556,8 @@
       "stats": [
         "+ 55 Damage",
         "+ 25% Evasion"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 139,
@@ -2975,6 +3570,13 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "",
       "abilities": [],
       "stats": [
@@ -2982,7 +3584,8 @@
         "+ 30% Evasion",
         "+ 30 Attack Speed",
         "+ 30 Damage"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 141,
@@ -2995,6 +3598,15 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "lesser_crit"
+      ],
+      "effectGroups": [],
       "description": "Пассивное: Critical Strike\n Каждая атака может с вероятностью в 30% нанести 225% урона.",
       "abilities": [
         {
@@ -3005,6 +3617,9 @@
       ],
       "stats": [
         "+ 88 Damage"
+      ],
+      "incompatible": [
+        "lesser_crit"
       ]
     },
     {
@@ -3018,6 +3633,13 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Bash\n Каждая атака может оглушить цель на 1.2 сек. и нанести 100 физического урона. Вероятность зависит от типа атаки владельца: 25% в ближнем бою, 10% — в дальнем.",
       "abilities": [
         {
@@ -3029,6 +3651,9 @@
       "stats": [
         "+ 30 Damage",
         "+ 10 Strength"
+      ],
+      "incompatible": [
+        "abyssal_blade"
       ]
     },
     {
@@ -3043,6 +3668,13 @@
         "farm"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Chop Tree\n Срубает выбранное дерево.\n\nПассивное: Quell\n Увеличивает урон от атак по существам, не являющимися героями, на 10 для героев ближнего боя и на 5 — для дальнего. \n\nПассивное: Cleave\n Атаки героя прорубают жертву, нанося врагам в радиусе 650 вокруг неё физический урон (только в ближнем бою).\n\n• Урон героям: 60%\n• Урон крипам: 40%",
       "abilities": [
         {
@@ -3065,7 +3697,8 @@
         "+ 50 Damage",
         "+ 7.5 Health Regeneration",
         "+ 2.75 Mana Regeneration"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 147,
@@ -3079,6 +3712,17 @@
         "farm"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "yasha"
+      ],
+      "effectGroups": [
+        "yasha_movement"
+      ],
       "description": "Активное: Mirror Image\n Создаёт 2 иллюзии вашего героя, которые существуют 18 сек.\n\nИллюзии получают 300% урона и имеют 35% действенности предметов, а наносимый ими урон зависит от типа атаки: иллюзии ближнего боя наносят 33% урона, а иллюзии дальнего боя — 25%. \n\nТип развеивания: нормальное",
       "abilities": [
         {
@@ -3093,6 +3737,11 @@
         "+ 10 Intelligence",
         "+ 15 Attack Speed",
         "+ 6% Movement Speed"
+      ],
+      "incompatible": [
+        "sange_and_yasha",
+        "yasha",
+        "yasha_and_kaya"
       ]
     },
     {
@@ -3106,6 +3755,13 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Critical Strike\n Каждая атака может с вероятностью в 30% нанести 160% урона.",
       "abilities": [
         {
@@ -3116,6 +3772,9 @@
       ],
       "stats": [
         "+ 32 Damage"
+      ],
+      "incompatible": [
+        "greater_crit"
       ]
     },
     {
@@ -3125,8 +3784,21 @@
       "ru": "Dragon Lance",
       "cost": 2000,
       "image": "assets/items/dragon_lance.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "lance_melee_range",
+        "lance_ranged_range",
+        "combine:harpoon:0"
+      ],
       "description": "",
       "abilities": [],
       "stats": [
@@ -3134,6 +3806,13 @@
         "+ 10 Strength",
         "+ 130 Attack Range (Ranged Only)",
         "+ 25 Attack Range (Melee Only)"
+      ],
+      "incompatible": [
+        "abyssal_blade",
+        "echo_sabre",
+        "harpoon",
+        "hurricane_pike",
+        "hydras_breath"
       ]
     },
     {
@@ -3147,6 +3826,13 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Переключаемое: Unholy Strength\nЕсли включено, отнимает у владельца 45 здоровья в секунду, но даёт ему +35 к урону, +25 к силе и +4 к броне.\n\nУмереть нельзя ни от потери здоровья из-за заклинания, ни от спада бонуса к силе после его выключения.",
       "abilities": [
         {
@@ -3160,6 +3846,9 @@
         "+ 25 Attack Speed",
         "+ 6 Armor",
         "+ 5 Health Regeneration"
+      ],
+      "incompatible": [
+        "berserkers_sabatons"
       ]
     },
     {
@@ -3173,6 +3862,15 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:shadow_blade"
+      ],
       "description": "Активное: Shadow Walk\nДелает героя невидимым на 17.0 сек. или до момента, когда он совершит атаку или применит способность. Также увеличивает скорость передвижения на 16% и позволяет проходить сквозь существ. \n\nАтака, прерывающая невидимость, дополнительно нанесёт 175 физического урона.",
       "abilities": [
         {
@@ -3184,6 +3882,9 @@
       "stats": [
         "+ 25 Damage",
         "+ 35 Attack Speed"
+      ],
+      "incompatible": [
+        "silver_edge"
       ]
     },
     {
@@ -3197,6 +3898,17 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "invis_sword"
+      ],
+      "effectGroups": [
+        "cooldown:shadow_blade"
+      ],
       "description": "Активное: Shadow Walk\nДелает героя невидимым на 17.0 сек. или до момента, когда он совершит атаку или применит способность. Также увеличивает скорость передвижения на 18% и позволяет проходить сквозь существ. \n\nАтака, прервавшая невидимость, нанесёт 300 дополнительного урона, отключит пассивные способности жертвы и снизит её максимальную скорость передвижения до 200. Длительность: 5 сек.",
       "abilities": [
         {
@@ -3208,6 +3920,9 @@
       "stats": [
         "+ 70 Damage",
         "+ 35 Attack Speed"
+      ],
+      "incompatible": [
+        "invis_sword"
       ]
     },
     {
@@ -3217,8 +3932,23 @@
       "ru": "Sange and Yasha",
       "cost": 4000,
       "image": "assets/items/sange_and_yasha.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "sange",
+        "yasha"
+      ],
+      "effectGroups": [
+        "yasha_movement",
+        "sange_passives"
+      ],
       "description": "",
       "abilities": [],
       "stats": [
@@ -3229,6 +3959,14 @@
         "+ 10% Movement Speed",
         "+ 20% Health Restoration",
         "+ 30% Slow Resistance"
+      ],
+      "incompatible": [
+        "kaya_and_sange",
+        "manta",
+        "sange",
+        "skypiercer",
+        "yasha",
+        "yasha_and_kaya"
       ]
     },
     {
@@ -3238,8 +3976,23 @@
       "ru": "Kaya and Sange",
       "cost": 4000,
       "image": "assets/items/kaya_and_sange.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "kaya",
+        "sange"
+      ],
+      "effectGroups": [
+        "sange_passives",
+        "kaya_passives"
+      ],
       "description": "",
       "abilities": [],
       "stats": [
@@ -3250,6 +4003,15 @@
         "+ 10% Spell Amplification",
         "+ 20% Health Restoration",
         "+ 25% Mana Cost/Mana Loss Reduction"
+      ],
+      "incompatible": [
+        "kaya",
+        "meteor_hammer",
+        "sange",
+        "sange_and_yasha",
+        "skypiercer",
+        "starforge",
+        "yasha_and_kaya"
       ]
     },
     {
@@ -3259,8 +4021,23 @@
       "ru": "Yasha and Kaya",
       "cost": 4000,
       "image": "assets/items/yasha_and_kaya.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "kaya",
+        "yasha"
+      ],
+      "effectGroups": [
+        "yasha_movement",
+        "kaya_passives"
+      ],
       "description": "",
       "abilities": [],
       "stats": [
@@ -3271,6 +4048,15 @@
         "+ 10% Movement Speed",
         "+ 10% Spell Amplification",
         "+ 25% Cast Speed Bonus"
+      ],
+      "incompatible": [
+        "kaya",
+        "kaya_and_sange",
+        "manta",
+        "meteor_hammer",
+        "sange_and_yasha",
+        "starforge",
+        "yasha"
       ]
     },
     {
@@ -3284,6 +4070,13 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Unholy Rage\n Увеличивает эффект вампиризма до 175% на 6.0 сек.\n\nТип развеивания: нормальное \n\nПассивное: Lifesteal\nИзлечивает владельца на долю от физического урона, который наносят его атаки.",
       "abilities": [
         {
@@ -3301,7 +4094,8 @@
         "+ 25 Strength",
         "+ 25 Damage",
         "+ 25% Lifesteal"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 158,
@@ -3315,6 +4109,15 @@
         "farm"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "maelstrom"
+      ],
+      "effectGroups": [],
       "description": "Активное: Static Charge\n На 12.0 сек. окружает выбранное существо заряженным щитом, который с вероятностью в 20% может нанести 225 магического урона атакующему врагу и 4 другим.\n\nПассивное: Chain Lightning\n Каждая атака с вероятностью в 25% может создать разряд цепной молнии, которая 12 раз перескочит между случайными врагами в радиусе 650, нанося каждому по 180 магического урона. От атаки с цепной молнией нельзя уклониться.",
       "abilities": [
         {
@@ -3331,6 +4134,9 @@
       "stats": [
         "+ 25 Damage",
         "+ 90 Attack Speed"
+      ],
+      "incompatible": [
+        "maelstrom"
       ]
     },
     {
@@ -3340,8 +4146,17 @@
       "ru": "Eye of Skadi",
       "cost": 5900,
       "image": "assets/items/skadi.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Cold Attack\n Добавляет к атакам владельца замедляющий эффект, действующий 3.0 сек. Скорость атаки жертвы снижается на -25%, а замедление передвижения зависит от её типа атаки: у существ ближнего боя оно составляет -20%, а у существ дальнего боя — -40%. Также уменьшает пополнение здоровья жертв на 50%.",
       "abilities": [
         {
@@ -3352,7 +4167,8 @@
       ],
       "stats": [
         "+ 35 All Attributes"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 162,
@@ -3361,14 +4177,34 @@
       "ru": "Sange",
       "cost": 2000,
       "image": "assets/items/sange.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "sange_passives",
+        "combine:sange_and_yasha:0",
+        "combine:kaya_and_sange:0"
+      ],
       "description": "",
       "abilities": [],
       "stats": [
         "+ 16 Strength",
         "+ 25% Slow Resistance",
         "+ 16% Health Restoration"
+      ],
+      "incompatible": [
+        "kaya",
+        "kaya_and_sange",
+        "sange_and_yasha",
+        "skypiercer",
+        "yasha"
       ]
     },
     {
@@ -3378,8 +4214,17 @@
       "ru": "Helm of the Dominator",
       "cost": 2550,
       "image": "assets/items/helm_of_the_dominator.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Dominate\n Даёт контроль над нейтральным крипом, не являющимся древним, и увеличивает его скорость передвижения до 370, а запас здоровья — до 1000. Также даёт крипу +25 к базовому урону от атак, +4 к броне, +12 к восстановлению здоровья и +4 к восстановлению маны.\n\nЕсли максимальное здоровье существа больше 1000, оно не изменится. Взятие крипа под контроль даёт золото и опыт в размере 50% от награды за его убийство, после чего она становится равна 100 золота, и не позволяет ему умирать от заклинаний, которые мгновенно убивают крипов.\n\nЭто заклинание нельзя применить, если в последние 3 сек. подконтрольный крип получал урон от вражеских героев или Рошана.",
       "abilities": [
         {
@@ -3392,7 +4237,8 @@
         "+ 6 All Attributes",
         "+ 6 Armor",
         "+ 6 Health Regeneration"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 166,
@@ -3406,6 +4252,13 @@
         "farm"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Chain Lightning\n Каждая атака с вероятностью в 25% может создать разряд цепной молнии, которая 4 раза перескочит между случайными врагами в радиусе 650, нанося каждому по 110 магического урона. От атаки с цепной молнией нельзя уклониться.",
       "abilities": [
         {
@@ -3417,6 +4270,9 @@
       "stats": [
         "+ 25 Damage",
         "+ 25 Attack Speed"
+      ],
+      "incompatible": [
+        "mjollnir"
       ]
     },
     {
@@ -3426,8 +4282,22 @@
       "ru": "Gleipnir",
       "cost": 4650,
       "image": "assets/items/gungir.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "rod_of_atos"
+      ],
+      "effectGroups": [
+        "chasm_area",
+        "cooldown:atos"
+      ],
       "description": "Активное: Eternal Chains\nНакладывает оцепенение на всех врагов в выбранной области радиусом 400. Длительность: 2.0 сек",
       "abilities": [
         {
@@ -3441,6 +4311,10 @@
         "+ 200 Mana",
         "+ 20 Intelligence",
         "+ 60 Area of Effect"
+      ],
+      "incompatible": [
+        "rod_of_atos",
+        "shivas_guard"
       ]
     },
     {
@@ -3454,6 +4328,13 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Corruption\n Атаки уменьшают броню цели на -6. Эффект длится 7.0 сек.\n\nПассивное: Soul Stealer\n Когда умирает герой, броня которого была уменьшена этим предметом, бонус к урону увеличивается на 2. Максимум: 30 урона.",
       "abilities": [
         {
@@ -3469,7 +4350,8 @@
       ],
       "stats": [
         "+ 55 Damage"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 170,
@@ -3478,14 +4360,34 @@
       "ru": "Yasha",
       "cost": 2000,
       "image": "assets/items/yasha.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "yasha_movement",
+        "combine:sange_and_yasha:0",
+        "combine:yasha_and_kaya:0"
+      ],
       "description": "",
       "abilities": [],
       "stats": [
         "+ 16 Agility",
         "+ 15 Attack Speed",
         "+ 6% Movement Speed"
+      ],
+      "incompatible": [
+        "kaya",
+        "manta",
+        "sange",
+        "sange_and_yasha",
+        "yasha_and_kaya"
       ]
     },
     {
@@ -3499,6 +4401,13 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Berserk\n Даёт владельцу +100 к скорости атаки, +6%/12% к скорости передвижения (в дальнем/ближнем бою) и +15%/30% к сопротивлению замедлениям (в дальнем/ближнем бою), но уменьшает броню на 7 и запрещает применять способности. Действует 6.0 сек.\n\nПассивное: Lifesteal\nИзлечивает владельца на долю от физического урона, который наносят его атаки.",
       "abilities": [
         {
@@ -3516,7 +4425,8 @@
         "+ 15 Damage",
         "+ 10 Attack Speed",
         "+ 22% Lifesteal"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 174,
@@ -3529,6 +4439,15 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:diffusal"
+      ],
       "description": "Активное: Inhibit\n Замедляет противника на 4.0 сек.\n\nПассивное: Manabreak\n Каждая атака сжигает 40 маны врага и наносит ему 1 физического урона за единицу сожжённой маны.",
       "abilities": [
         {
@@ -3545,6 +4464,9 @@
       "stats": [
         "+ 15 Agility",
         "+ 10 Intelligence"
+      ],
+      "incompatible": [
+        "disperser"
       ]
     },
     {
@@ -3558,6 +4480,17 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [
+        "diffusal_blade"
+      ],
+      "effectGroups": [
+        "cooldown:diffusal"
+      ],
       "description": "Активное: Suppress\n Применяет на цель и на владельца развеивание. Если целью был враг, также замедляет его передвижение на 4.0 сек., а если союзник — ускоряет на 4.0 сек. и даёт +40% к сопротивлению замедлениям. Бонусы для союзника накладываются и на самого владельца.\n\nИ замедление, и ускорение составляют 100% в момент применения, а по мере действия постепенно снижаются до нуля.\nТип развеивания: нормальное\n\nПассивное: Manabreak\n Каждая атака сжигает 40 маны врага и наносит ему 1.0 физического урона за единицу сожжённой маны.",
       "abilities": [
         {
@@ -3574,6 +4507,9 @@
       "stats": [
         "+ 40 Agility",
         "+ 10 Intelligence"
+      ],
+      "incompatible": [
+        "diffusal_blade"
       ]
     },
     {
@@ -3583,8 +4519,19 @@
       "ru": "Ethereal Blade",
       "cost": 5200,
       "image": "assets/items/ethereal_blade.webp",
-      "categories": [],
+      "categories": [
+        "damage"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:ethereal"
+      ],
       "description": "Активное: Ether Blast\n Придаёт цели бесплотный облик, который полностью защищает от физического урона, но не позволяет атаковать и увеличивает получаемый магический урон на -30%.\n\nЕсли целью выбран противник, он также замедляется на -80% и получает магический урон в размере 1.0 * сумма ваших атрибутов + 50.\nДлительность: 4.0 сек.",
       "abilities": [
         {
@@ -3595,6 +4542,9 @@
       ],
       "stats": [
         "+ 25 All Attributes"
+      ],
+      "incompatible": [
+        "crellas_crozier"
       ]
     },
     {
@@ -3608,6 +4558,15 @@
         "boots"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "boots"
+      ],
       "description": "Активное: Replenish\nВосстанавливает 150 маны всем союзникам вокруг.\n\nРадиус: 1200\n\nПассивное: Basilius Aura\n Увеличивает восстановление маны союзников на 1.\n\nРадиус: 1200\nБонусы к скорости передвижения от нескольких пар ботинок не складываются.",
       "abilities": [
         {
@@ -3625,6 +4584,16 @@
         "+ 50 Movement Speed",
         "+ 0.25 Mana Regeneration",
         "+ 150 Mana"
+      ],
+      "incompatible": [
+        "berserkers_sabatons",
+        "boots_of_bearing",
+        "guardian_greaves",
+        "phase_boots",
+        "power_treads",
+        "tranquil_boots",
+        "travel_boots",
+        "travel_boots_2"
       ]
     },
     {
@@ -3634,8 +4603,17 @@
       "ru": "Octarine Core",
       "cost": 5100,
       "image": "assets/items/octarine_core.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "",
       "abilities": [],
       "stats": [
@@ -3643,7 +4621,8 @@
         "+ 450 Mana",
         "+ 20% Cooldown Reduction",
         "+ 6 Mana Regeneration"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 598,
@@ -3652,8 +4631,17 @@
       "ru": "Mage Slayer",
       "cost": 3100,
       "image": "assets/items/mage_slayer.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Mage Slayer\nАтакуемые враги получают 35 физического урона в секунду и наносят на 40% меньше урона заклинаниями. Действует 3 сек.",
       "abilities": [
         {
@@ -3667,7 +4655,8 @@
         "+ 5.5 Health Regeneration",
         "+ 2.5 Mana Regeneration",
         "+ 12 Damage"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 931,
@@ -3680,6 +4669,18 @@
         "boots"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [
+        "tranquil_boots"
+      ],
+      "effectGroups": [
+        "cooldown:janggo",
+        "boots"
+      ],
       "description": "Активное: Endurance\n Увеличивает союзникам вокруг скорость атаки на 50 и скорость передвижения на 15%. Действует 6 сек. В первые 1.5 сек. союзников нельзя замедлить.\n\nРадиус: 1200\n\nПассивное: Swiftness Aura\nУвеличивает скорость передвижения союзников вокруг на 15, а их восстановление здоровья — на 2.5.\n\nРадиус: 1200\nБонусы к скорости передвижения от нескольких пар ботинок не складываются.",
       "abilities": [
         {
@@ -3697,6 +4698,16 @@
         "+ 8 Strength",
         "+ 65 Movement Speed",
         "+ 18 Health Regeneration"
+      ],
+      "incompatible": [
+        "arcane_boots",
+        "berserkers_sabatons",
+        "guardian_greaves",
+        "phase_boots",
+        "power_treads",
+        "tranquil_boots",
+        "travel_boots",
+        "travel_boots_2"
       ]
     },
     {
@@ -3706,8 +4717,19 @@
       "ru": "Solar Crest",
       "cost": 2575,
       "image": "assets/items/solar_crest.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:pavise"
+      ],
       "description": "Активное: Shine\n Даёт выбранному союзнику физический барьер на 350 здоровья, +5 к броне, +60 к скорости атаки и +15% к скорости передвижения.\n\nПри применении на себя даёт полный барьер и 50% от остальных бонусов.\n\nДлительность: 7 сек.",
       "abilities": [
         {
@@ -3721,7 +4743,8 @@
         "+ 25 Movement Speed",
         "+ 200 Mana",
         "+ 200 Health"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 1806,
@@ -3734,6 +4757,15 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "witch_blade"
+      ],
+      "effectGroups": [],
       "description": "Пассивное: Witch Blade\n Следующая атака отравит жертву на 4 сек. Яд замедляет её на 25% и каждую секунду наносит урон, равный интеллекту владельца, помноженному на 0.85. Этой атакой невозможно промахнуться, и она наносит постройкам только 40% урона.\n\nПассивное: Magic Corruption\n Атаки на 4 сек. снижают сопротивление магии жертвы на 15%.",
       "abilities": [
         {
@@ -3753,6 +4785,9 @@
         "+ 7 Armor",
         "+ 1.5 Mana Regeneration",
         "+ 300 Projectile Speed"
+      ],
+      "incompatible": [
+        "witch_blade"
       ]
     },
     {
@@ -3766,6 +4801,17 @@
         "boots"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [
+        "arcane_boots"
+      ],
+      "effectGroups": [
+        "boots"
+      ],
       "description": "Активное: Mend\nВосстанавливает 325 здоровья и 200 маны всем союзникам вокруг, а также снимает с владельца большинство отрицательных эффектов.\n\nРадиус: 1200\nТип развеивания: нормальное\n\nПассивное: Guardian Aura\n Увеличивает союзникам восстановление здоровья на 2.5, а восстановление маны — на 1.5.\n\nРадиус: 1200 \nБонусы к скорости передвижения от нескольких пар ботинок не складываются.",
       "abilities": [
         {
@@ -3784,6 +4830,16 @@
         "+ 5 Armor",
         "+ 150 Mana",
         "+ 1.0 Mana Regeneration"
+      ],
+      "incompatible": [
+        "arcane_boots",
+        "berserkers_sabatons",
+        "boots_of_bearing",
+        "phase_boots",
+        "power_treads",
+        "tranquil_boots",
+        "travel_boots",
+        "travel_boots_2"
       ]
     },
     {
@@ -3793,8 +4849,19 @@
       "ru": "Rod of Atos",
       "cost": 2250,
       "image": "assets/items/rod_of_atos.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:atos"
+      ],
       "description": "Активное: Cripple\n На 2.0 сек. накладывает на цель оцепенение.",
       "abilities": [
         {
@@ -3806,6 +4873,9 @@
       "stats": [
         "+ 15 Intelligence",
         "+ 275 Health"
+      ],
+      "incompatible": [
+        "gungir"
       ]
     },
     {
@@ -3819,6 +4889,18 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [
+        "basher",
+        "dragon_lance"
+      ],
+      "effectGroups": [
+        "lance_melee_range"
+      ],
       "description": "Активное: Overwhelm\n Оглушает выбранного противника на 1.6 сек. \n\nПроходит сквозь невосприимчивость к эффектам.\n\nПассивное: Bash\n Каждая атака может оглушить цель на 1.2 сек. и нанести 120 дополнительного физического урона. Вероятность зависит от типа атаки владельца: 25% в ближнем бою, 10% — в дальнем.",
       "abilities": [
         {
@@ -3837,6 +4919,11 @@
         "+ 30 Strength",
         "+ 15 Agility",
         "+ 25 Attack Range (Melee Only)"
+      ],
+      "incompatible": [
+        "basher",
+        "dragon_lance",
+        "harpoon"
       ]
     },
     {
@@ -3846,8 +4933,19 @@
       "ru": "Heaven's Halberd",
       "cost": 2400,
       "image": "assets/items/heavens_halberd.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "cooldown:halberd"
+      ],
       "description": "Активное: Disarm\nЛишает существо сил, отчего оно 3.0 сек. не может атаковать.",
       "abilities": [
         {
@@ -3860,6 +4958,9 @@
         "+ 12 Strength",
         "+ 4.5 Armor",
         "+ 4.5 Health Regeneration"
+      ],
+      "incompatible": [
+        "skypiercer"
       ]
     },
     {
@@ -3869,8 +4970,23 @@
       "ru": "Skypiercer",
       "cost": 6000,
       "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/skypiercer.png",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "heavens_halberd",
+        "sange"
+      ],
+      "effectGroups": [
+        "sange_passives",
+        "cooldown:halberd"
+      ],
       "description": "Активное: Disarm\nЛишает существо сил, отчего оно не может атаковать 3.0 сек.\n\nПассивное: Riposte\n Если в радиусе 500 от владельца есть вражеский герой, заклинание Disarm перезаряжается на 125% быстрее.",
       "abilities": [
         {
@@ -3891,6 +5007,12 @@
         "+ 25% Slow Resistance",
         "+ 20% Health Restoration",
         "+ 25% Evasion"
+      ],
+      "incompatible": [
+        "heavens_halberd",
+        "kaya_and_sange",
+        "sange",
+        "sange_and_yasha"
       ]
     },
     {
@@ -3904,6 +5026,15 @@
         "boots"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [],
+      "effectGroups": [
+        "boots"
+      ],
       "description": "Пассивное: Respite\n Если владелец атаковал героя или стал целью атаки любого существа, то предмет 13 сек. будет восстанавливать только 2 здоровья в секунду, а бонус к скорости передвижения уменьшится до 40.\nБонусы к скорости передвижения от нескольких пар ботинок не складываются.",
       "abilities": [
         {
@@ -3915,6 +5046,16 @@
       "stats": [
         "+ 65 Movement Speed",
         "+ 14 Health Regeneration"
+      ],
+      "incompatible": [
+        "arcane_boots",
+        "berserkers_sabatons",
+        "boots_of_bearing",
+        "guardian_greaves",
+        "phase_boots",
+        "power_treads",
+        "travel_boots",
+        "travel_boots_2"
       ]
     },
     {
@@ -3924,8 +5065,17 @@
       "ru": "Glimmer Cape",
       "cost": 2150,
       "image": "assets/items/glimmer_cape.webp",
-      "categories": [],
+      "categories": [
+        "utility"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Активное: Glimmer\n После задержки в 0.5 сек. даёт владельцу или выбранному союзнику невидимость, +20 к скорости передвижения и барьер, поглощающий до 375 магического урона. Действует 5 сек.\n\nНе останавливает прерываемые способности.",
       "abilities": [
         {
@@ -3936,7 +5086,8 @@
       ],
       "stats": [
         "+ 20% Magic Resistance"
-      ]
+      ],
+      "incompatible": []
     },
     {
       "id": 939,
@@ -3949,6 +5100,18 @@
         "damage"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "dragon_lance",
+        "echo_sabre"
+      ],
+      "effectGroups": [
+        "lance_melee_range"
+      ],
       "description": "Активное: Draw Forth\n Выстреливает в выбранного врага гарпун, который тянет владельца и цель друг к другу на расстояние до 35% от изначального. Если владелец сражается в ближнем бою, притягивает его и цель на расстояние атаки. Также можно применить на дерево, чтобы притянуться к нему вплотную.\n\nПассивное: Echo Strike\n Позволяет владельцу ближнего боя совершить две атаки подряд, первая из которых на 1.0 сек. уменьшит скорость передвижения жертвы на 100%. Перезарядка: 5 сек.",
       "abilities": [
         {
@@ -3968,6 +5131,11 @@
         "+ 15 Agility",
         "+ 25 Attack Range (Melee Only)",
         "+ 2.5 Mana Regeneration"
+      ],
+      "incompatible": [
+        "abyssal_blade",
+        "dragon_lance",
+        "echo_sabre"
       ]
     },
     {
@@ -3977,8 +5145,18 @@
       "ru": "Specialist's Array",
       "cost": 2550,
       "image": "assets/items/specialists_array.webp",
-      "categories": [],
+      "categories": [
+        "damage",
+        "farm"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [],
+      "effectGroups": [],
       "description": "Пассивное: Splitshot\nС вероятностью в 30% каждая атака дальнего боя может поразить ещё до 2 целей в радиусе атаки + 150. Дополнительные цели должны находиться в 120-градусном конусе перед владельцем, получают 20 базового урона + 75% урона от атак, и на них не срабатывают эффекты атаки. Основная цель получает 20 базового урона + 100% урона от атак.",
       "abilities": [
         {
@@ -3990,6 +5168,9 @@
       "stats": [
         "+ 15 Agility",
         "+ 20 Damage"
+      ],
+      "incompatible": [
+        "hydras_breath"
       ]
     },
     {
@@ -3999,8 +5180,23 @@
       "ru": "Hydra's Breath",
       "cost": 5900,
       "image": "assets/items/hydras_breath.webp",
-      "categories": [],
+      "categories": [
+        "damage",
+        "farm"
+      ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": true,
+      "upgradeFrom": [
+        "dragon_lance",
+        "specialists_array"
+      ],
+      "effectGroups": [
+        "lance_ranged_range"
+      ],
       "description": "Пассивное: Miasma\nАтаки отравляют врагов, каждую секунду нанося им магический урон в размере 2.5% от их максимального здоровья на протяжении 3 сек.\n\nПассивное: Polycephaly\nС вероятностью в 30% каждая атака дальнего боя может поразить ещё до 3 целей в радиусе атаки + 150. Дополнительные цели должны находиться в 120-градусном конусе перед владельцем, получают 20 базового урона + 75% урона от атак, и на них не срабатывают эффекты атаки, кроме Miasma. Основная цель получает 20 базового урона + 100% урона от атак.",
       "abilities": [
         {
@@ -4019,6 +5215,11 @@
         "+ 30 Agility",
         "+ 25 Damage",
         "+ 150 Attack Range (Ranged Only)"
+      ],
+      "incompatible": [
+        "dragon_lance",
+        "hurricane_pike",
+        "specialists_array"
       ]
     },
     {
@@ -4032,6 +5233,18 @@
         "boots"
       ],
       "available": true,
+      "eligible": true,
+      "consumable": false,
+      "component": false,
+      "patch": "7.42a",
+      "randomSlot": false,
+      "upgradeFrom": [
+        "armlet",
+        "phase_boots"
+      ],
+      "effectGroups": [
+        "boots"
+      ],
       "description": "Переключаемое: Mordiggian's Oath\n Если включено, отнимает у владельца 45 здоровья в секунду, но даёт ему +40 к урону, +30 к силе и +5 к броне, а также увеличивает его скорость передвижения (на 20%/10% для героев ближнего/дальнего боя), позволяет проходить сквозь существ и повышает скорость поворота. Помимо этого, даёт 40% сопротивления замедлениям, которое уменьшается с текущим здоровьем владельца.\n\nУмереть нельзя ни от потери здоровья из-за заклинания, ни от спада бонуса к силе после его выключения. Бонусы к скорости передвижения от нескольких пар ботинок не складываются.",
       "abilities": [
         {
@@ -4047,6 +5260,17 @@
         "+ 30 Attack Speed",
         "+ 10 Armor",
         "+ 5 Health Regeneration"
+      ],
+      "incompatible": [
+        "arcane_boots",
+        "armlet",
+        "boots_of_bearing",
+        "guardian_greaves",
+        "phase_boots",
+        "power_treads",
+        "tranquil_boots",
+        "travel_boots",
+        "travel_boots_2"
       ]
     }
   ]

@@ -1,7 +1,7 @@
 import gameData from './data/game.json' with { type: 'json' }
 
 export type Attribute = 'str' | 'agi' | 'int' | 'all'
-export type ItemCategory = 'boots' | 'damage' | 'farm'
+export type ItemCategory = 'boots' | 'damage' | 'farm' | 'utility'
 export type Hero = {
   id: number
   key: string
@@ -21,6 +21,14 @@ export type Item = {
   cost: number
   categories: ItemCategory[]
   available: boolean
+  eligible: boolean
+  consumable: boolean
+  component: boolean
+  randomSlot: boolean
+  patch: string
+  upgradeFrom: string[]
+  effectGroups: string[]
+  incompatible: string[]
   description: string
   stats: string[]
   abilities: { type: string; name: string; description: string }[]
@@ -46,14 +54,47 @@ export const roles = [
 export type Role = typeof roles[number]
 
 export const slotLabels = ['Ботинки', 'Урон', 'Урон', 'Фарм', 'Рандом', 'Рандом']
-export const itemPools = [
-  items.filter(item => item.available && item.categories.includes('boots')),
-  items.filter(item => item.available && !item.categories.includes('boots') && item.categories.includes('damage')),
-  items.filter(item => item.available && !item.categories.includes('boots') && item.categories.includes('damage')),
-  items.filter(item => item.available && !item.categories.includes('boots') && item.categories.includes('farm')),
-  items.filter(item => item.available && !item.categories.includes('boots') && item.cost >= 2000 && item.cost <= 6000),
-  items.filter(item => item.available && !item.categories.includes('boots') && item.cost >= 2000 && item.cost <= 6000),
-]
+const byId = new Map(items.map(item => [item.id, item]))
+const conflicts = new Map(items.map(item => [item.id, new Set(item.incompatible)]))
+const categoriesBySlot = ['boots', 'damage', 'damage', 'farm', 'random', 'random'] as const
+
+function eligible(item: Item): boolean {
+  const known = byId.get(item?.id)
+  return !!known && known.key === item.key && item.cost === known.cost && Number.isSafeInteger(item.cost)
+    && item.cost > 0 && known.available && known.eligible && !known.consumable && !known.component
+    && item.available && item.eligible && !item.consumable && !item.component
+    && known.patch === patch && item.patch === patch
+}
+
+export const itemPools = categoriesBySlot.map(category => items.filter(item => {
+  if (!eligible(item)) return false
+  if (item.categories.includes('boots')) return category === 'boots'
+  if (category === 'random') return item.randomSlot && item.cost >= 2000 && item.cost <= 6000
+  return item.categories.includes(category)
+}))
+const allowedIds = itemPools.map(pool => new Set(pool.map(item => item.id)))
+
+function compatibleKnown(a: Item, b: Item): boolean {
+  return a.id !== b.id && !conflicts.get(a.id)!.has(b.key)
+}
+
+export function areItemsCompatible(a: Item, b: Item): boolean {
+  return eligible(a) && eligible(b) && compatibleKnown(a, b)
+}
+
+export function validateBuild(build: readonly Item[], expectedCost?: number): boolean {
+  if (build.length !== 6) return false
+  let cost = 0
+  for (let slot = 0; slot < build.length; slot++) {
+    const item = build[slot]
+    if (!eligible(item) || !allowedIds[slot].has(item.id)) return false
+    for (let previous = 0; previous < slot; previous++) {
+      if (!compatibleKnown(build[previous], item)) return false
+    }
+    cost += item.cost
+  }
+  return Number.isSafeInteger(cost) && (expectedCost === undefined || cost === expectedCost)
+}
 
 const uint32Range = 2 ** 32
 export type RandomIndex = (length: number) => number
@@ -75,37 +116,31 @@ export function pick<T>(pool: readonly T[], index: RandomIndex = randomIndex): T
   return pool[index(pool.length)]
 }
 
-function shuffle<T>(values: readonly T[], index: RandomIndex): T[] {
-  const result = values.slice()
-  for (let position = result.length - 1; position > 0; position--) {
-    const other = index(position + 1)
-    const value = result[position]
-    result[position] = result[other]
-    result[other] = value
-  }
-  return result
-}
-
 export function rollBuild(pools = itemPools, index: RandomIndex = randomIndex): Item[] {
   if (pools.length !== 6) throw new Error('В данных должно быть шесть пулов предметов.')
-  const candidates = pools.map(pool => shuffle(pool, index))
+  const candidates = pools === itemPools ? itemPools : pools.map((pool, slot) =>
+    pool.filter(item => eligible(item) && allowedIds[slot].has(item.id)).map(item => byId.get(item.id)!))
   const result: Item[] = []
-  const used = new Set<number>()
+  let attempts = 0
+  const maxAttempts = 4096
 
   function fill(slot: number): boolean {
-    if (slot === candidates.length) return true
-    for (const item of candidates[slot]) {
-      if (used.has(item.id)) continue
-      result.push(item)
-      used.add(item.id)
+    if (slot === 6) return validateBuild(result)
+    const remaining = candidates[slot].filter(item => result.every(other => compatibleKnown(other, item)))
+    while (remaining.length && attempts < maxAttempts) {
+      // Draw without replacement. A dead end tries another candidate at this slot.
+      const position = index(remaining.length)
+      result.push(remaining[position])
+      remaining[position] = remaining[remaining.length - 1]
+      remaining.pop()
+      attempts++
       if (fill(slot + 1)) return true
-      used.delete(item.id)
       result.pop()
     }
     return false
   }
 
-  if (!fill(0)) throw new Error('В игровых данных не хватает предметов для шести уникальных слотов.')
+  if (!fill(0)) throw new Error('Не удалось подобрать шесть совместимых предметов. Проверьте игровые данные.')
   return result
 }
 
@@ -124,8 +159,8 @@ export function unpackResult(entry: HistoryEntry): Result | null {
   if (!entry || !Array.isArray(entry.items) || entry.items.length !== 6 || !Number.isFinite(entry.date)) return null
   const hero = heroes.find(candidate => candidate.id === entry.hero)
   const role = roles.find(candidate => candidate.id === entry.role)
-  const build = entry.items.map(id => items.find(candidate => candidate.id === id))
-  if (!hero || !role || build.some(item => !item)) return null
+  const build = entry.items.map(id => byId.get(id))
+  if (!hero || !role || !validateBuild(build as Item[], entry.cost) || !Number.isSafeInteger(entry.cost)) return null
   return { hero, role, build: build as Item[], date: entry.date }
 }
 

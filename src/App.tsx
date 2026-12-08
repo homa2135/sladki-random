@@ -16,13 +16,13 @@ export default function App() {
   const [saved, setSaved] = useStored<HistoryEntry[]>('sweet-history', [])
   const systemReduced = useSystemReducedMotion()
   const reduced = settings.calm || systemReduced
-  const session = useSession(settings, reduced)
+  const [notice, setNotice] = useState('')
+  const session = useSession(settings, reduced, setNotice)
   const { hero, role, build, spinning, roleRoll, itemRoll, revision } = session
   const final = !!hero && !!role && !!build && !roleRoll && !itemRoll
   const [query, setQuery] = useState('')
   const [preview, setPreview] = useState(initialPreview)
   const [drawer, setDrawer] = useState<'settings' | 'history' | null>(null)
-  const [notice, setNotice] = useState('')
   const [saving, setSaving] = useState(false)
   const lastRecorded = useRef(0)
   const heading = useRef<HTMLHeadingElement>(null)

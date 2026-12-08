@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { heroes, itemPools, pick, roles, rollBuild, type Hero, type Item, type Result, type Role } from './model'
+import { areItemsCompatible, heroes, itemPools, pick, roles, rollBuild, validateBuild, type Hero, type Item, type Result, type Role } from './model'
 import { sound, type Settings } from './preferences'
 import type { ItemRoll, RoleRoll } from './components/Roulette'
 
 const localReelPools = itemPools.map(pool => pool.filter(item => !item.image.startsWith("https://")))
 
-export function useSession(settings: Settings, reduced: boolean) {
+export function useSession(settings: Settings, reduced: boolean, onError: (message: string) => void) {
   const [hero, setHero] = useState<Hero | null>(null)
   const [role, setRole] = useState<Role | null>(null)
   const [build, setBuild] = useState<Item[] | null>(null)
@@ -103,11 +103,14 @@ export function useSession(settings: Settings, reduced: boolean) {
     if (active.current.build) return
     const winner = rollBuild()
     const durations = winner.map((_, slot) => Math.max(170, (2260 + 520 * slot) * timeScale))
-    const strips = winner.map((item, slot) => [
-      ...Array.from({ length: reduced ? 3 : 16 }, () => pick(localReelPools[slot].length ? localReelPools[slot] : itemPools[slot])), item,
-    ])
+    const strips = winner.map((item, slot) => {
+      const pool = localReelPools[slot].filter(candidate => winner.every((other, position) =>
+        position === slot || areItemsCompatible(candidate, other)))
+      const frames = Array.from({ length: reduced ? 3 : 16 }, () => pool.length ? pick(pool) : item)
+      return [...frames, item]
+    })
     active.current.build = true
-    setItemRoll({ strips, durations, stopped: 0, key: ++counter.current })
+    setItemRoll({ winner, strips, durations, stopped: 0, key: ++counter.current })
     play('start')
     for (const fraction of [.13, .22, .32, .42, .53, .66, .78]) later(() => play('tick'), durations[0] * fraction)
   }
@@ -119,8 +122,13 @@ export function useSession(settings: Settings, reduced: boolean) {
       setItemRoll(current => current && { ...current, stopped: Math.max(current.stopped, slot + 1) })
     } else {
       active.current.build = false
-      setBuild(itemRoll.strips.map(strip => strip[strip.length - 1]))
+      const displayed = itemRoll.strips.map(strip => strip[strip.length - 1])
       setItemRoll(null)
+      if (!validateBuild(displayed) || !displayed.every((item, i) => item.id === itemRoll.winner[i].id)) {
+        onError('Результат рулетки не прошёл проверку. Попробуйте ещё раз.')
+        return
+      }
+      setBuild(itemRoll.winner)
       bump()
     }
   }

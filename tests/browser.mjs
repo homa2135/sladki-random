@@ -121,6 +121,21 @@ try {
   await page.locator('.slot-spinning').last().waitFor()
   const buildExpected = await page.locator('.item-strip > div:last-child').evaluateAll(nodes => nodes.map(node => node.dataset.reelItem))
   assert.equal(buildExpected.length, 6)
+  const strips = await page.locator('.item-strip').evaluateAll(nodes =>
+    nodes.map(node => [...node.children].map(card => card.dataset.reelItem)))
+  for (const [slot, strip] of strips.entries()) {
+    for (const id of strip) {
+      const item = byItem.get(id)
+      assert.ok(item?.eligible && !item.component && !item.consumable)
+      if (slot < 4) assert.ok(item.categories.includes(['boots', 'damage', 'damage', 'farm'][slot]))
+      else assert.ok(item.randomSlot && item.cost >= 2000 && item.cost <= 6000)
+      for (const [position, winner] of buildExpected.entries()) {
+        if (position === slot) continue
+        assert.notEqual(winner, id)
+        assert.ok(!item.incompatible.includes(byItem.get(winner).key))
+      }
+    }
+  }
   assert.ok(await page.getByRole('button', { name: 'Собираем билд…' }).isDisabled())
   await screenshot(page, '05-item-roulette', true)
   await page.locator('.slot-filled').last().waitFor()
