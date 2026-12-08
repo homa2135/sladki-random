@@ -41,11 +41,13 @@ export function RoleRoulette({ role, roll, onFinish }: { role: Role | null; roll
       <span className="role-indicator" />
     </div>
   }
-  if (!role) return <div className="role-pending"><Icon name="target" /><span>Позиция ещё не выбрана</span></div>
+  if (!role) return <div className="role-pending">
+    <div className="role-symbol"><Icon name="target" /></div>
+    <div><span>Игровая позиция</span><strong>Ещё не выбрана</strong></div>
+  </div>
   return <div className="role-result" data-position={role.id} data-testid="role-result">
     <div className="role-symbol"><Icon name={role.icon} /></div>
-    <div><span>Позиция {role.id} · {role.short}</span><strong>{role.name}</strong></div>
-    <Icon className="role-confirm" name="check" />
+    <div><span>Позиция {role.id}</span><strong>{role.name}</strong></div>
   </div>
 }
 
@@ -71,23 +73,42 @@ export function Inventory({ build, roll, onFinish }: { build: Item[] | null; rol
       const strip = roll?.strips[index]
       const locked = !roll || index < roll.stopped
       const item = strip ? strip.at(-1) : build?.[index]
-      return <div className="slot" data-dismissed={dismissed === index} onPointerLeave={() => setDismissed(null)} key={`${roll?.key ?? 'held'}-${index}`}>
-        <span className="slot-label"><span>0{index + 1}</span>{label}</span>
-        {strip && !locked && roll ? <div className="slot-art slot-spinning" aria-label={`Выбираем предмет · ${label}`}>
-          <ReelTrack className="item-strip" start="translateY(0%)" end={`translateY(-${(strip.length - 1) * 100}%)`} duration={roll.durations[index]} onFinish={() => onFinish(roll.key, index)}>
-            {strip.map((candidate, stripIndex) => <div key={stripIndex} data-reel-item={candidate.id}><Art src={candidate.image} eager /></div>)}
-          </ReelTrack>
-        </div> : item ? <>
-          <button type="button" className={`slot-art slot-filled ${roll ? 'slot-lock' : ''}`}
-            data-item={item.id} aria-label={`${displayItem(item)}, ${gold(item.cost)} золота`}
-            aria-expanded={detail === index} onClick={() => { setDismissed(detail === index ? index : null); setDetail(detail === index ? null : index) }}>
-            <Art src={item.image} eager /><span className="item-price">{gold(item.cost)}</span>
-          </button>
-          <span className="slot-name">{displayItem(item)}</span>
-          <div className={`item-popover ${detail === index ? 'item-popover-open' : ''}`}>
-            <ItemDetails item={item} close={() => { setDetail(null); setDismissed(index) }} />
+      const close = () => { setDetail(null); setDismissed(index) }
+      return <div className="slot" data-dismissed={dismissed === index}
+        onPointerLeave={() => setDismissed(null)} onKeyDown={event => {
+          if (event.key === 'Escape' && detail === index) {
+            event.currentTarget.querySelector('button')?.focus()
+            close()
+          }
+        }} key={index}>
+        {strip && !locked && roll ? <div className="slot-face slot-spinning" aria-label={`Выбираем предмет · ${label}`}>
+          <div className="slot-art">
+            <ReelTrack className="item-strip" start="translateY(0%)" end={`translateY(-${(strip.length - 1) * 100}%)`}
+              duration={roll.durations[index]} onFinish={() => onFinish(roll.key, index)}>
+              {strip.map((candidate, stripIndex) => <div key={stripIndex} data-reel-item={candidate.id}><Art src={candidate.image} eager /></div>)}
+            </ReelTrack>
           </div>
-        </> : <div className="slot-art slot-empty"><Icon name={index === 0 ? 'arrow' : index < 3 ? 'sword' : index === 3 ? 'flame' : 'dice'} /></div>}
+          <div className="slot-information"><span className="slot-name">{label}</span></div>
+        </div> : item ? <>
+          <button type="button" className={`slot-face slot-filled ${roll ? 'slot-lock' : ''}`}
+            data-item={item.id} aria-label={`${displayItem(item)}, ${gold(item.cost)} золота`}
+            aria-expanded={detail === index} onClick={() => {
+              if (detail === index) close()
+              else { setDismissed(null); setDetail(index) }
+            }}>
+            <span className="slot-art"><Art src={item.image} eager /></span>
+            <span className="slot-information">
+              <strong className="slot-name">{displayItem(item)}</strong>
+              <span className="item-price"><Icon name="coin" />{gold(item.cost)}</span>
+            </span>
+          </button>
+          <div className={`item-popover ${detail === index ? 'item-popover-open' : ''}`}>
+            <ItemDetails item={item} close={close} />
+          </div>
+        </> : <div className="slot-face slot-empty">
+          <div className="slot-art"><Icon name={index === 0 ? 'arrow' : index < 3 ? 'sword' : index === 3 ? 'flame' : 'dice'} /></div>
+          <div className="slot-information"><span className="slot-name">{label}</span></div>
+        </div>}
       </div>
     })}
   </div>

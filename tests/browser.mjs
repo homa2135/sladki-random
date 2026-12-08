@@ -11,8 +11,8 @@ const byItem = new Map(snapshot.items.map(item => [String(item.id), item]))
 await mkdir(screenshotDir, { recursive: true })
 const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] })
 
-async function screenshot(page, file) {
-  await page.screenshot({ path: `${screenshotDir}/${file}.png`, fullPage: true })
+async function screenshot(page, file, inMotion = false) {
+  await page.screenshot({ path: `${screenshotDir}/${file}.png`, fullPage: true, animations: inMotion ? 'allow' : 'disabled' })
 }
 
 async function heading(page, text) {
@@ -21,6 +21,61 @@ async function heading(page, text) {
 
 async function assertNoOverflow(page) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow')
+}
+
+async function assertMatchLayout(page) {
+  await assertNoOverflow(page)
+  const issues = await page.evaluate(() => {
+    const problems = []
+    const box = selector => document.querySelector(selector)?.getBoundingClientRect()
+    const near = (a, b) => Math.abs(a - b) < 1
+    const inside = (inner, outer) => inner && outer &&
+      inner.left >= outer.left - 1 && inner.right <= outer.right + 1 &&
+      inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1
+    const hero = box('.hero-file')
+    const portrait = document.querySelector('.hero-still img')
+    const portraitBox = portrait?.getBoundingClientRect()
+    const role = box('.role-panel')
+    const inventory = box('.build-panel')
+    const actions = box('.result-actions')
+    if (!portrait?.naturalWidth || !portraitBox || portraitBox.width < 100 || portraitBox.height < 100 ||
+      !inside(portraitBox, hero) || getComputedStyle(portrait).objectFit !== 'contain') {
+      problems.push('hero art is missing or clipped')
+    }
+    if (!inside(box('.hero-file-name'), hero) || box('.hero-art').bottom > box('.hero-file-name').top + 1 ||
+      inventory.top < role.bottom || actions.top < inventory.bottom) {
+      problems.push('hero, role, inventory or action blocks overlap')
+    }
+    if (innerWidth > 880 ? !(near(role.top, hero.top) && role.left >= hero.right) : role.top < hero.bottom) {
+      problems.push('main columns are out of position')
+    }
+    const cells = [...document.querySelectorAll('.slot-filled')]
+    if (cells.length !== 6) return [...problems, 'inventory requires exactly six filled slots']
+    const tiles = cells.map(cell => cell.getBoundingClientRect())
+    for (let index = 0; index < cells.length; index++) {
+      const tile = cells[index]
+      const rect = tiles[index]
+      const art = tile.querySelector('.slot-art')
+      const image = art.querySelector('img, .art-fallback')
+      const name = tile.querySelector('.slot-name')
+      const price = tile.querySelector('.item-price')
+      if (!near(rect.width, tiles[0].width) || !near(rect.height, tiles[0].height) ||
+        !near(rect.top, tiles[index < 3 ? 0 : 3].top) || !near(rect.left, tiles[index % 3].left)) {
+        problems.push(`slot ${index + 1} is outside the 3×2 grid`)
+      }
+      if (!inside(image?.getBoundingClientRect(), art.getBoundingClientRect()) ||
+        (image.tagName === 'IMG' && getComputedStyle(image).objectFit !== 'contain')) {
+        problems.push(`slot ${index + 1} image is clipped`)
+      }
+      if (!inside(price.getBoundingClientRect(), rect) ||
+        price.getBoundingClientRect().top < name.getBoundingClientRect().bottom ||
+        name.getBoundingClientRect().top < art.getBoundingClientRect().bottom) {
+        problems.push(`slot ${index + 1} label, price and image overlap`)
+      }
+    }
+    return problems
+  })
+  assert.deepEqual(issues, [])
 }
 
 async function selectedItems(page) {
@@ -56,7 +111,7 @@ try {
   assert.equal(await page.locator('.portrait').count(), 1)
   await startHero(page)
   await page.locator('.hero-tick').waitFor()
-  await screenshot(page, '03-hero-roll')
+  await screenshot(page, '03-hero-roll', true)
   const winner = await page.locator('.hero-winner').getAttribute('data-hero')
   await heading(page, 'Герой выбран')
   assert.equal(await page.locator('.hero-file').getAttribute('data-selected-hero'), winner)
@@ -67,7 +122,7 @@ try {
   const buildExpected = await page.locator('.item-strip > div:last-child').evaluateAll(nodes => nodes.map(node => node.dataset.reelItem))
   assert.equal(buildExpected.length, 6)
   assert.ok(await page.getByRole('button', { name: 'Собираем билд…' }).isDisabled())
-  await screenshot(page, '05-item-roulette')
+  await screenshot(page, '05-item-roulette', true)
   await page.locator('.slot-filled').last().waitFor()
   await page.waitForFunction(() => document.querySelectorAll('.slot-filled').length === 6)
   assert.deepEqual(await selectedItems(page), buildExpected)
@@ -78,7 +133,7 @@ try {
 
   await page.getByRole('button', { name: 'Зарандомить роль' }).click()
   const expectedRole = await page.locator('.role-card').last().getAttribute('data-position')
-  await screenshot(page, '07-role-roulette')
+  await screenshot(page, '07-role-roulette', true)
   const chosenRole = page.getByTestId('role-result')
   assert.equal(await chosenRole.getAttribute('data-position'), expectedRole)
   await screenshot(page, '08-role-result')
@@ -132,9 +187,18 @@ try {
   assert.equal(errors.length, 0, errors.join('\n'))
   await context.close()
 
-  for (const [width, height] of [[1920,1080],[1440,900],[1366,768],[768,1024],[390,844],[360,800]]) {
+  const preparedSizes = [[1920, 1080], [1600, 900], [1440, 900], [1366, 768], [1024, 768], [768, 1024], [390, 844], [360, 800]]
+  const hero = snapshot.heroes.find(hero => hero.key === 'keeper_of_the_light')
+  const layoutItems = ['travel_boots_2', 'monkey_king_bar', 'silver_edge', 'radiance', 'ultimate_scepter', 'heavens_halberd']
+    .map(key => snapshot.items.find(item => item.key === key))
+  const example = {
+    hero: hero.id, role: 4, items: layoutItems.map(item => item.id),
+    cost: layoutItems.reduce((sum, item) => sum + item.cost, 0), date: Date.now(),
+  }
+  for (const [width, height] of preparedSizes) {
     const mobile = width < 500
     const viewport = await browser.newPage({ viewport: { width, height }, hasTouch: mobile, isMobile: mobile, reducedMotion: 'reduce' })
+    await viewport.addInitScript(record => localStorage.setItem('sweet-history', JSON.stringify([record])), example)
     await viewport.goto(site)
     await heading(viewport, 'Сладкий рандом')
     await assertNoOverflow(viewport)
@@ -143,20 +207,27 @@ try {
       const button = await viewport.locator('.hero-roll').boundingBox()
       assert.ok(button.y >= 0 && button.y + button.height <= height)
       if (width === 390) await screenshot(viewport, '10-mobile-roster')
+    }
+    await viewport.getByRole('button', { name: 'История', exact: true }).click()
+    await viewport.locator('.history-entry').first().click()
+    await heading(viewport, 'Ты готов к матчу')
+    await viewport.evaluate(() => document.fonts.ready)
+    await viewport.locator('.hero-still img').evaluate(image => image.decode())
+    await assertMatchLayout(viewport)
+    await screenshot(viewport, `match-${width}x${height}`)
+    if (mobile) {
+      await viewport.locator('.slot-filled').first().tap()
+      await viewport.locator('.item-popover-open').waitFor()
+      await viewport.getByRole('button', { name: 'Закрыть подсказку' }).filter({ visible: true }).click()
+      assert.equal(await viewport.locator('.item-popover-open').count(), 0)
+      await viewport.getByRole('button', { name: 'Зарандомить всё заново' }).click()
       await startHero(viewport)
       await heading(viewport, 'Герой выбран')
       await viewport.getByRole('button', { name: 'Зарандомить роль' }).tap()
       await viewport.getByRole('button', { name: 'Зарандомить билд' }).tap()
       await heading(viewport, 'Ты готов к матчу')
-      await assertNoOverflow(viewport)
-      const slots = await viewport.locator('.slot-art').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top))
-      assert.ok(slots[0] === slots[1] && slots[1] === slots[2] && slots[3] === slots[4] && slots[4] === slots[5] && slots[0] < slots[3])
-      const first = viewport.locator('.slot-filled').first()
-      await first.tap()
-      await viewport.locator('.item-popover-open').waitFor()
-      await viewport.getByRole('button', { name: 'Закрыть подсказку' }).filter({ visible: true }).click()
-      assert.equal(await viewport.locator('.item-popover-open').count(), 0)
-      if (width === 390) await screenshot(viewport, '11-mobile-match')
+      await viewport.locator('.hero-still img').evaluate(image => image.decode())
+      await assertMatchLayout(viewport)
     }
     console.log(`Прошёл: ${width}×${height}`)
     await viewport.close()

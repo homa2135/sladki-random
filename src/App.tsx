@@ -120,13 +120,13 @@ export default function App() {
   return <div className={`app ${reduced ? 'reduce-motion' : ''} ${spinning ? 'is-rolling' : ''}`}>
     <Background intensity={reduced ? 'off' : settings.effects} />
     <Header settings={settings} onSound={toggleSound} onSettings={() => setDrawer('settings')}
-      onHistory={() => setDrawer('history')} onReset={hero || spinning ? reset : undefined} />
+      onHistory={() => setDrawer('history')} onReset={(hero && !final) || spinning ? reset : undefined} />
     <main className="shell">
-      <div className={`intro ${hero ? 'intro-prep' : ''} ${final ? 'intro-final' : ''}`}>
+      <div className={`intro ${hero ? 'intro-prep' : ''}`}>
         <div>
-          <div className="intro-kicker"><span />{hero ? final ? 'Подготовка завершена' : 'Подготовка к матчу' : 'DOTA 2 / РАНДОМАЙЗЕР'}</div>
-          <h1 ref={heading} tabIndex={-1}>{hero ? final ? <>Ты готов <em>к матчу</em></> : <>Герой <em>выбран</em></> : <>Сладкий <em>рандом</em></>}</h1>
-          <p>{hero ? final ? 'Судьба уже всё решила.' : 'Роль и сборку можно выбить в любом порядке.' : 'Случайный герой, позиция и шесть предметов для твоего следующего матча.'}</p>
+
+          <h1 ref={heading} tabIndex={-1}>{hero ? final ? 'Ты готов к матчу' : 'Герой выбран' : 'Сладкий рандом'}</h1>
+          {!hero && <p>Случайный герой, позиция и шесть предметов для матча Dota 2.</p>}
         </div>
         <Steps stage={hero ? final ? 2 : 1 : 0} />
       </div>

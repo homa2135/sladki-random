@@ -11,7 +11,7 @@ export function Header({ settings, onSound, onSettings, onHistory, onReset }: {
     <div className="header-inner">
       <div className="brand">
         <span className="brand-mark"><img src={asset('assets/dota.svg')} alt="Dota 2" /></span>
-        <div><strong>Сладкий рандом</strong><small>DOTA 2 RANDOMIZER</small></div>
+        <strong>Сладкий рандом</strong>
       </div>
       <div className="top-actions">
         {onReset && <button className="subtle-button top-reset" aria-label="Новый рандом" onClick={onReset}><Icon name="reset" /><span>Новый рандом</span></button>}
@@ -30,7 +30,7 @@ export function Steps({ stage }: { stage: number }) {
   return <ol className="steps" aria-label="Этапы рандома">
     {stages.map((label, index) => <li key={label} aria-current={index === stage ? 'step' : undefined}
       className={index === stage ? 'step-current' : index < stage ? 'step-done' : ''}>
-      <span>{index < stage ? <Icon name="check" /> : `0${index + 1}`}</span><small>{label}</small>
+      <small>{label}</small>
     </li>)}
   </ol>
 }
