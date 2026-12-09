@@ -4,8 +4,8 @@ import type { Settings } from '../preferences'
 import { Icon } from './Icon'
 import { Art } from './Art'
 
-export function Header({ settings, onSound, onSettings, onHistory, onReset }: {
-  settings: Settings; onSound: () => void; onSettings: () => void; onHistory: () => void; onReset?: () => void
+export function Header({ mode, settings, onSound, onSettings, onHistory, onReset }: {
+  mode: string; settings: Settings; onSound: () => void; onSettings: () => void; onHistory: () => void; onReset?: () => void
 }) {
   return <header className="top-bar">
     <div className="header-inner">
@@ -13,6 +13,7 @@ export function Header({ settings, onSound, onSettings, onHistory, onReset }: {
         <span className="brand-mark"><img src={asset('assets/dota.svg')} alt="Dota 2" /></span>
         <strong>Сладкий рандом</strong>
       </div>
+      <nav className="mode-nav" aria-label="Режим">{[['solo','Одиночный рандом'],['party','Пати'],['challenges','Испытания']].map(([key,title])=><a key={key} href={'#'+key} aria-current={mode===key?'page':undefined}>{title}</a>)}</nav>
       <div className="top-actions">
         {onReset && <button className="subtle-button top-reset" aria-label="Новый рандом" onClick={onReset}><Icon name="reset" /><span>Новый рандом</span></button>}
         <button className="icon-button" aria-label="История" title="История" onClick={onHistory}><Icon name="history" /></button>

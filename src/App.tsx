@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Background, Drawer, Footer, Header, Steps } from './components/Chrome'
 import { Icon } from './components/Icon'
@@ -9,9 +9,22 @@ import { heroes, packResult, resultText, unpackResult, type Hero, type HistoryEn
 import { defaultSettings, sound, useStored, useSystemReducedMotion } from './preferences'
 import { useSession } from './session'
 
+const Party = lazy(() => import('./party/Party').then(module => ({ default: module.Party })))
+function currentMode() {
+  const mode = location.hash.slice(1).split(/[/?]/)[0]
+  return mode === 'party' || mode === 'challenges' ? mode : 'solo'
+}
 const initialPreview = heroes.find(hero => hero.key === 'axe') ?? heroes[0]
 
 export default function App() {
+  const [mode,setMode] = useState(currentMode)
+  const visitedParty = useRef(mode !== 'solo')
+  if(mode !== 'solo') visitedParty.current = true
+  useEffect(() => {
+    const change = () => setMode(currentMode())
+    window.addEventListener('hashchange',change)
+    return () => window.removeEventListener('hashchange',change)
+  },[])
   const [settings, setSettings] = useStored('sweet-settings', defaultSettings)
   const [saved, setSaved] = useStored<HistoryEntry[]>('sweet-history', [])
   const systemReduced = useSystemReducedMotion()
@@ -119,10 +132,10 @@ export default function App() {
 
   return <div className={`app ${reduced ? 'reduce-motion' : ''} ${spinning ? 'is-rolling' : ''}`}>
     <Background intensity={reduced ? 'off' : settings.effects} />
-    <Header settings={settings} onSound={toggleSound} onSettings={() => setDrawer('settings')}
+    <Header mode={mode} settings={settings} onSound={toggleSound} onSettings={() => setDrawer('settings')}
       onHistory={() => setDrawer('history')} onReset={(hero && !final) || spinning ? reset : undefined} />
     <main className="shell">
-      <div className={`intro ${hero ? 'intro-prep' : ''}`}>
+      <div hidden={mode !== 'solo'}><div className={`intro ${hero ? 'intro-prep' : ''}`}>
         <div>
 
           <h1 ref={heading} tabIndex={-1}>{hero ? final ? 'Ты готов к матчу' : 'Герой выбран' : 'Сладкий рандом'}</h1>
@@ -135,6 +148,8 @@ export default function App() {
         finishRole={session.finishRole} finishItem={session.finishItem} onReset={reset} onCopy={copy} onSave={save}
         onShare={typeof navigator.share === 'function' ? share : undefined} saving={saving} /> :
         <section className="roster-section"><Roster query={query} setQuery={setQuery} preview={preview} onInspect={inspect} onRoll={rollHero} spinning={spinning} /></section>}
+      </div>
+      {visitedParty.current && <div hidden={mode==='solo'}><Suspense fallback={<p>Загрузка пати…</p>}><Party mode={mode} navigate={next=>{location.hash=next}}/></Suspense></div>}
       <Footer />
     </main>
     <div aria-live="polite" className="notice-region">{notice && <div className="notice"><Icon name="target" />{notice}</div>}</div>

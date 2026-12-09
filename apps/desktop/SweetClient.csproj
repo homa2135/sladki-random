@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <Version>2.0.0</Version>
+    <ApplicationIcon>Assets/sweet.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>SweetClient</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets/*.wav;Assets/*.png;Assets/*.ico" />
+    <EmbeddedResource Include="../../src/data/game.json" LogicalName="SweetClient.game.json"/>
+    <EmbeddedResource Include="../../shared/debuffs.json" LogicalName="SweetClient.debuffs.json"/>
+  </ItemGroup>
+</Project>

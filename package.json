@@ -9,16 +9,22 @@
     "preview": "vite preview",
     "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.ts",
     "test:browser": "node tests/browser.mjs",
-    "data:update": "python3 scripts/update-data.py"
+    "data:update": "python3 scripts/update-data.py",
+    "party:server": "node apps/server/index.ts",
+    "party:check": "tsc --noEmit -p apps/server/tsconfig.json"
   },
   "dependencies": {
     "motion": "^15.0.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "ws": "8.23.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@types/node": "24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/ws": "8.18.2",
     "playwright": "^1.65.2",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"

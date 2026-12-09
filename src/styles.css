@@ -436,3 +436,6 @@ svg { flex: none; width: 20px; height: 20px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
+
+.mode-nav{display:flex;gap:4px;align-items:center}.mode-nav a{font:600 13px 'Golos Text',sans-serif;color:#b1aba6;text-decoration:none;padding:8px 11px}.mode-nav a[aria-current=page]{color:#fff;background:#352422;box-shadow:inset 0 -2px #c44a3a}
+@media(max-width:760px){.header-inner{flex-wrap:wrap;gap:4px}.mode-nav{order:3;justify-content:center;width:100%}}

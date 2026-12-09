@@ -3,3 +3,7 @@ dist/
 playwright-report/
 test-results/
 *.local
+
+var/
+apps/desktop/bin/
+apps/desktop/obj/
