@@ -93,7 +93,7 @@ internal sealed class MainWindow : Window
         async Task Until(Func<bool> ok){var end=DateTime.UtcNow.AddSeconds(12);while(!ok()){if(DateTime.UtcNow>end || connection.IsCompleted)throw new TimeoutException(status.Text);await Task.Delay(35);}}
         await Until(()=>link.Member!="" && friend!="");
         if(!keysReady)throw new Exception("Global shortcut registration failed");
-        arm.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        arm.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
         await Until(()=>serverConsent && remoteArmed);
         Hotkey(1);
         await Until(()=>overlay.Busy);
