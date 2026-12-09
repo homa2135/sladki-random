@@ -1,0 +1,26 @@
+services:
+  party:
+    build:
+      context: ../..
+      dockerfile: apps/server/Dockerfile
+    restart: unless-stopped
+    environment:
+      PARTY_ORIGINS: ${PARTY_ORIGINS:-https://homa2135.github.io}
+    volumes:
+      - rooms:/data
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      PARTY_DOMAIN: ${PARTY_DOMAIN:?Set PARTY_DOMAIN to your DNS hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    depends_on:
+      - party
+volumes:
+  rooms:
+  certificates:

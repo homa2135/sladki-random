@@ -1,6 +1,6 @@
 {
   "name": "sladki-random",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +11,8 @@
     "test:browser": "node tests/browser.mjs",
     "data:update": "python3 scripts/update-data.py",
     "party:server": "node apps/server/index.ts",
-    "party:check": "tsc --noEmit -p apps/server/tsconfig.json"
+    "party:check": "tsc --noEmit -p apps/server/tsconfig.json",
+    "party:browser": "node tests/party-browser.mjs"
   },
   "dependencies": {
     "motion": "^15.0.1",

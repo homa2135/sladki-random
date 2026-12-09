@@ -11,7 +11,7 @@
     <AssemblyName>SweetClient</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Assets/*.wav;Assets/*.png;Assets/*.ico" />
+    <EmbeddedResource Include="Assets/*.wav;Assets/charge-run.png;Assets/*.ico" />
     <EmbeddedResource Include="../../src/data/game.json" LogicalName="SweetClient.game.json"/>
     <EmbeddedResource Include="../../shared/debuffs.json" LogicalName="SweetClient.debuffs.json"/>
   </ItemGroup>

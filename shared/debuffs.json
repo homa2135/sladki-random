@@ -4,7 +4,7 @@
     "description": "Разгон с края экрана, ударная волна и добровольная остановка на секунду.",
     "icon": "spirit_breaker",
     "visualEffect": "charge",
-    "assetReferences": ["charge.png", "rush.wav", "impact.wav"],
+    "assetReferences": ["charge-run.png", "rush.wav", "impact.wav"],
     "durationMs": 3150,
     "travelMs": 2150,
     "cooldownSeconds": 90,

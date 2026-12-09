@@ -87,6 +87,7 @@ export default function App() {
   }
 
   function openResult(result: Result) {
+    location.hash = 'solo'
     setDrawer(null)
     lastRecorded.current = revision
     session.restore(result)
@@ -133,7 +134,7 @@ export default function App() {
   return <div className={`app ${reduced ? 'reduce-motion' : ''} ${spinning ? 'is-rolling' : ''}`}>
     <Background intensity={reduced ? 'off' : settings.effects} />
     <Header mode={mode} settings={settings} onSound={toggleSound} onSettings={() => setDrawer('settings')}
-      onHistory={() => setDrawer('history')} onReset={(hero && !final) || spinning ? reset : undefined} />
+      onHistory={() => setDrawer('history')} onReset={mode === 'solo' && ((hero && !final) || spinning) ? reset : undefined} />
     <main className="shell">
       <div hidden={mode !== 'solo'}><div className={`intro ${hero ? 'intro-prep' : ''}`}>
         <div>

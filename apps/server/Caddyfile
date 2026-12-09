@@ -1,0 +1,3 @@
+{$PARTY_DOMAIN} {
+    reverse_proxy party:8787
+}
