@@ -17,9 +17,9 @@ internal sealed class ChargeScene : FrameworkElement
     internal string Hud="";
     internal double Elapsed=-1;
     internal int Side, Frames;
-    internal static readonly double Travel=Resources.Definition.GetProperty("travelMs").GetDouble()/1000;
-    internal static readonly double Duration=Resources.Definition.GetProperty("durationMs").GetDouble()/1000;
-    readonly Lazy<BitmapImage> sprite=new(Resources.Sprite);
+    internal static readonly double Travel=GameAssets.Definition.GetProperty("travelMs").GetDouble()/1000;
+    internal static readonly double Duration=GameAssets.Definition.GetProperty("durationMs").GetDouble()/1000;
+    readonly Lazy<BitmapImage> sprite=new(GameAssets.Sprite);
     static readonly Brush cyan=Brushes.PaleTurquoise;
     void Text(DrawingContext dc,string text,double x,double y,double size,Brush ink)
     {

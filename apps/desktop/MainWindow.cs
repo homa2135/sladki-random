@@ -80,12 +80,29 @@ internal sealed class MainWindow : Window
         link.Message+=Handle;link.Status+=s=>status.Text=s;link.Disconnected+=()=>{localArm=false;serverConsent=false;remoteArmed=false;friend="";team.Text="";details.Text="";overlay.Stop();Refresh();};
         countdown.Tick+=(_,_)=>Refresh();
         SourceInitialized+=(_,_)=>{keys=new Hotkeys(this,Hotkey);ChangeKeys(cfg.SendKey,cfg.MenuKey,cfg.PanicKey);};
-        tray.Icon=new System.Drawing.Icon(Resources.Open("sweet.ico"));tray.Text="Sweet Client";tray.Visible=true;
+        tray.Icon=new System.Drawing.Icon(GameAssets.Open("sweet.ico"));tray.Text="Sweet Client";tray.Visible=true;
         var menu=new Forms.ContextMenuStrip();menu.Items.Add("Открыть",null,(_,_)=>ShowMenu());menu.Items.Add("Остановить эффекты",null,async(_,_)=>await Panic());
         menu.Items.Add("Выйти",null,(_,_)=>Close());tray.ContextMenuStrip=menu;tray.DoubleClick+=(_,_)=>ShowMenu();
         StateChanged+=(_,_)=>{if(WindowState==WindowState.Minimized)Hide();};
         Closed+=(_,_)=>{exiting=true;countdown.Stop();keys?.Dispose();link.Dispose();overlay.Stop();overlay.Close();tray.Visible=false;tray.Dispose();cfg.Save();};
         status.Text="Введите адрес и код из своей комнаты.";Refresh();
+    }
+    internal async Task NetworkSmoke(string address,string pairing){
+        if(!Uri.TryCreate(address,UriKind.Absolute,out var uri) || !uri.IsLoopback || uri.Scheme!="ws")throw new ArgumentException("Local smoke server required");
+        var connection=link.Connect(address,pairing);
+        async Task Until(Func<bool> ok){var end=DateTime.UtcNow.AddSeconds(12);while(!ok()){if(DateTime.UtcNow>end || connection.IsCompleted)throw new TimeoutException(status.Text);await Task.Delay(35);}}
+        await Until(()=>link.Member!="" && friend!="");
+        if(!keysReady)throw new Exception("Global shortcut registration failed");
+        arm.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        await Until(()=>serverConsent && remoteArmed);
+        Hotkey(1);
+        await Until(()=>overlay.Busy);
+        await Until(()=>!overlay.Busy);
+        Hotkey(3);
+        if(localArm || overlay.Busy)throw new Exception("Emergency shortcut failed");
+        await Task.Delay(200);
+        await Tell("client.unpair",new{});
+        await Task.Delay(200);
     }
     bool keysReady;
     void ChangeKeys(int send,int menu,int panic){

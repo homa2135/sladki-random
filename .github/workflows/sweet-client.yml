@@ -2,7 +2,8 @@ name: Build Sweet Client
 on:
   push:
     branches: [release/sweet-party-2]
-    paths: ['apps/desktop/**', 'shared/**', '.github/workflows/sweet-client.yml', 'src/data/game.json']
+    tags: ['v2.*']
+    paths: ['apps/desktop/**', 'shared/**', '.github/workflows/sweet-client.yml', 'src/data/game.json', 'tests/windows-network.mjs']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,8 +23,15 @@ jobs:
         run: |
           $p = Start-Process ./portable/SweetClient.exe -ArgumentList '--smoke' -PassThru
           if (-not $p.WaitForExit(35000)) { $p.Kill(); throw 'Desktop smoke timeout' }
-          if (Test-Path sweet-smoke.txt) { Get-Content sweet-smoke.txt }
+          if (Test-Path sweet-smoke.txt) { Write-Output ("::notice title=Windows demo::" + (Get-Content sweet-smoke.txt -Raw)) }
           if ($p.ExitCode -ne 0) { throw "Desktop smoke returned $($p.ExitCode)" }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Pair the Windows client with a real room
+        run: node tests/windows-network.mjs
       - name: Archive portable client
         run: Compress-Archive -Path ./portable/* -DestinationPath SweetClient-win-x64.zip
       - uses: actions/upload-artifact@v4
@@ -37,3 +45,22 @@ jobs:
           path: |
             sweet-smoke.txt
             sweet-demo.png
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v2.')
+    needs: portable
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: SweetClient-win-x64
+      - uses: actions/download-artifact@v4
+        with:
+          name: desktop-check
+      - name: Publish tested Windows build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: gh release create "$RELEASE_TAG" SweetClient-win-x64.zip sweet-demo.png sweet-smoke.txt --repo "$GITHUB_REPOSITORY" --verify-tag --title "Sweet Client $RELEASE_TAG" --notes "Windows 10/11 x64. Распакуйте архив и запустите SweetClient.exe. Для проверки разгона используйте демосцену. Инструкции в docs/party.md."

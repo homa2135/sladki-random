@@ -12,6 +12,13 @@ internal static class Program
 {
     [STAThread] public static int Main(string[] args){
         var app=new Application{ShutdownMode=ShutdownMode.OnMainWindowClose};
+        if(args.Length==3 && args[0]=="--network-smoke"){
+            app.ShutdownMode=ShutdownMode.OnExplicitShutdown;
+            var main=new MainWindow();app.MainWindow=main;
+            app.Startup+=async(_,_)=>{try{main.Show();await main.NetworkSmoke(args[1],args[2]);main.Close();app.Shutdown(0);}
+                catch(Exception e){File.WriteAllText("network-smoke-error.txt",e.ToString());app.Shutdown(1);}};
+            return app.Run();
+        }
         if(Array.IndexOf(args,"--smoke")>=0)return Smoke(app);
         var window=new MainWindow();app.MainWindow=window;return app.Run(window);
     }

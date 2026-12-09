@@ -5,7 +5,7 @@ using System.Text.Json;
 using System.Windows.Media.Imaging;
 using System.Media;
 namespace SweetClient;
-internal static class Resources
+internal static class GameAssets
 {
     internal static Stream Open(string name)=>Assembly.GetExecutingAssembly().GetManifestResourceStream("SweetClient.Assets."+name)??throw new FileNotFoundException(name);
     internal static BitmapImage Sprite(){
@@ -19,7 +19,7 @@ internal sealed class ChargeSound : IDisposable
     MemoryStream? pcm;
     internal void Play(string resource,double volume){
         Stop();if(volume<=0)return;
-        using var src=Resources.Open(resource);
+        using var src=GameAssets.Open(resource);
         pcm=new MemoryStream();src.CopyTo(pcm);
         var bytes=pcm.GetBuffer();
         for(int i=44;i+1<pcm.Length;i+=2){short sample=BitConverter.ToInt16(bytes,i);var scaled=(short)(sample*Math.Clamp(volume,0,1));bytes[i]=(byte)scaled;bytes[i+1]=(byte)(scaled>>8);}
