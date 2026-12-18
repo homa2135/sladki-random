@@ -1964,7 +1964,7 @@
       "name": "Caduceus",
       "ru": "Caduceus",
       "cost": 5400,
-      "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/caduceus.png",
+      "image": "assets/items/caduceus.webp",
       "categories": [
         "utility"
       ],
@@ -2116,7 +2116,7 @@
       "name": "Ristul's Devotion",
       "ru": "Ristul's Devotion",
       "cost": 3800,
-      "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/ristuls_devotion.png",
+      "image": "assets/items/ristuls_devotion.webp",
       "categories": [
         "utility"
       ],
@@ -3117,7 +3117,7 @@
       "name": "Starforge",
       "ru": "Starforge",
       "cost": 6000,
-      "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/starforge.png",
+      "image": "assets/items/starforge.webp",
       "categories": [
         "damage",
         "farm"
@@ -4969,7 +4969,7 @@
       "name": "Skypiercer",
       "ru": "Skypiercer",
       "cost": 6000,
-      "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/skypiercer.png",
+      "image": "assets/items/skypiercer.webp",
       "categories": [
         "utility"
       ],
@@ -5228,7 +5228,7 @@
       "name": "Sabatons of Mordiggian",
       "ru": "Sabatons of Mordiggian",
       "cost": 5950,
-      "image": "https://cdn.fastly.steamstatic.com/apps/dota2/images/dota_react/items/berserkers_sabatons.png",
+      "image": "assets/items/berserkers_sabatons.webp",
       "categories": [
         "boots"
       ],

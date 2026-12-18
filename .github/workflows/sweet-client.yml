@@ -3,7 +3,7 @@ on:
   push:
     branches: [release/sweet-party-2]
     tags: ['v2.*']
-    paths: ['apps/desktop/**', 'shared/**', '.github/workflows/sweet-client.yml', 'src/data/game.json', 'tests/windows-network.mjs']
+    paths: ['apps/desktop/**', 'apps/server/**', 'shared/**', '.github/workflows/sweet-client.yml', 'src/data/game.json', 'src/model.ts', 'package.json', 'package-lock.json', 'tests/windows-network.mjs']
   workflow_dispatch:
 permissions:
   contents: read

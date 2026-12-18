@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { asset, heroes, items, roles, displayItem, gold, totalCost } from '../model'
+import { copyText } from '../clipboard'
 import { useParty, invite, type PartyConnection } from './connection'
 import { HeroGrid, PlayerCard, useRoundTime } from './Round'
 import { debuffs, type Kind, type Room } from '../../shared/party'
 import './party.css'
 
-const release = 'https://github.com/homa2135/sladki-random/releases/download/v2.0.0/SweetClient-win-x64.zip'
+const release = 'https://github.com/homa2135/sladki-random/releases'
 function summary(room: Room) {
   return [
     room.name,
@@ -75,11 +76,11 @@ function ClientPanel({ c }: { c: PartyConnection }) {
         )}
         <h3>Скачать Sweet Client</h3>
         <p>
-          Версия 2.0.0 · Windows 10/11 x64. Распакуйте архив и откройте SweetClient.exe. Демосцена работает
-          без Dota 2.
+          Windows 10/11 x64. Для HTTP protocol 2.1 нужен релиз 2.1; старые архивы 2.0 несовместимы.
+          Демосцена работает без Dota 2.
         </p>
         <a className="party-link" href={release}>
-          Скачать для Windows
+          Открыть релизы для Windows
         </a>
         {p && (
           <div className="pair-controls">
@@ -127,7 +128,7 @@ export function Party({ mode, navigate }: { mode: string; navigate: (mode: strin
     r.members.length === 2 &&
     r.members.every((p) => p.hero && p.role && p.build.length === 6) &&
     !animation.active
-  const ready = !!r && r.members.length === 2 && r.members.every((p) => p.ready && (p.web || p.client))
+  const ready = !!r && r.members.length === 2 && r.members.every((p) => p.ready && p.web)
   const connected = c.status === 'На связи'
   useEffect(() => {
     if (!hint) return
@@ -137,9 +138,12 @@ export function Party({ mode, navigate }: { mode: string; navigate: (mode: strin
   useEffect(() => {
     if (m) setEditNick(m.nickname)
   }, [m?.nickname])
+  useEffect(() => {
+    if (!r) setSettings(false)
+  }, [r])
   async function copy(value: string) {
     try {
-      await navigator.clipboard.writeText(value)
+      await copyText(value)
       setHint('Скопировано')
     } catch {
       c.setError('Браузер заблокировал буфер обмена.')
@@ -237,15 +241,15 @@ export function Party({ mode, navigate }: { mode: string; navigate: (mode: strin
             <details open={serverOpen} onToggle={(e) => setServerOpen(e.currentTarget.open)}>
               <summary>Сервер пати</summary>
               <label>
-                Адрес WebSocket
+                Адрес HTTP-сервера
                 <input
-                  placeholder="wss://party.example.org/party"
+                  placeholder="https://party.example.org/api/party"
                   value={c.url}
                   onChange={(e) => c.setUrl(e.target.value)}
                 />
               </label>
               <p>
-                Используйте адрес организатора комнаты.{' '}
+                Используйте HTTP(S)-адрес организатора комнаты. Старые приглашения с /party или ws:// переносятся автоматически.{' '}
                 <a href="https://github.com/homa2135/sladki-random/blob/main/docs/party.md">
                   Как запустить свой сервер
                 </a>

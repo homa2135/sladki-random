@@ -1,17 +1,16 @@
 import { z } from 'zod'
 import registry from './debuffs.json' with { type: 'json' }
+
 export const debuffs = registry
-export const version = 1
+/** HTTP long-polling protocol. Version 1 was the removed WebSocket transport. */
+export const version = 2
 export const token = z.string().regex(/^[A-Za-z0-9_-]{43}$/)
 export const roomCode = z.string().regex(/^[A-Z2-9]{6}$/)
 const uuid = z.uuid()
-const name = z
-  .string()
-  .trim()
-  .min(1)
-  .max(32)
-  .regex(/^[^\p{C}]+$/u)
+const name = z.string().trim().min(1).max(32).regex(/^[^\p{C}]+$/u)
 const empty = z.strictObject({})
+const clock = z.number().int().nonnegative()
+
 const schemas = {
   'party.create': z.strictObject({ name, nickname: name }),
   'party.join': z.strictObject({ code: roomCode, nickname: name }),
@@ -44,8 +43,9 @@ const schemas = {
 }
 export type Command = keyof typeof schemas
 export type Params<K extends Command> = z.input<(typeof schemas)[K]>
+
 export const envelope = z.strictObject({
-  v: z.literal(1),
+  v: z.literal(version),
   id: uuid,
   type: z.string().max(40),
   room: z.string().max(12),
@@ -53,8 +53,31 @@ export const envelope = z.strictObject({
   at: z.number().int(),
   data: z.record(z.string(), z.unknown()),
 })
-export function parseCommand(raw: string) {
-  const m = envelope.parse(JSON.parse(raw))
+export type Packet = z.infer<typeof envelope>
+
+/** Commands and polls carry a cursor so an interrupted HTTP response can be retried safely. */
+export const commandRequest = z.strictObject({
+  client: uuid,
+  cursor: clock,
+  revision: clock,
+  token: token.optional(),
+  command: envelope,
+})
+export const pollRequest = z.strictObject({
+  v: z.literal(version),
+  client: uuid,
+  cursor: clock,
+  revision: clock,
+  room: z.string().max(12),
+  member: z.string().max(36),
+  token: token.optional(),
+  at: z.number().int(),
+})
+export type CommandRequest = z.infer<typeof commandRequest>
+export type PollRequest = z.infer<typeof pollRequest>
+
+export function parseCommand(input: unknown) {
+  const m = envelope.parse(typeof input === 'string' ? JSON.parse(input) : input)
   if (!Object.hasOwn(schemas, m.type) || Math.abs(Date.now() - m.at) > 60_000)
     throw Error('Сообщение устарело или неизвестно.')
   const type = m.type as Command
@@ -62,11 +85,39 @@ export function parseCommand(raw: string) {
     [K in Command]: Omit<typeof m, 'type' | 'data'> & { type: K; data: z.output<(typeof schemas)[K]> }
   }[Command]
 }
-export function packet(type: string, room: string, member: string, data: object = {}) {
-  return { v: version, id: crypto.randomUUID(), at: Date.now(), type, room, member, data }
+
+export function packet(type: string, room: string, member: string, data: object = {}): Packet {
+  return {
+    v: version,
+    id: crypto.randomUUID(),
+    at: Date.now(),
+    type,
+    room,
+    member,
+    data: data as Record<string, unknown>,
+  }
 }
+
+export function commandPacket<K extends Command>(
+  type: K,
+  room: string,
+  member: string,
+  data: Params<K>,
+  client: string,
+  cursor: number,
+  revision: number,
+  credential?: string,
+): CommandRequest {
+  return {
+    client,
+    cursor,
+    revision,
+    ...(credential ? { token: credential } : {}),
+    command: packet(type, room, member, data as object),
+  }
+}
+
 export type Kind = 'hero' | 'role' | 'build' | 'all'
-const clock = z.number().int().nonnegative()
 const gameId = z.number().int().nonnegative()
 const memberState = z.object({
   id: uuid,
@@ -117,6 +168,7 @@ export const roomState = z.object({
   reset: z.array(uuid).max(5).nullable(),
   history: z.array(deliveryState).max(100),
   created: clock,
+  revision: clock.default(1),
 })
 export type Member = z.infer<typeof memberState>
 export type Round = z.infer<typeof roundState>

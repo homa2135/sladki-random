@@ -7,13 +7,43 @@ import { Art } from './Art'
 export function Header({ mode, settings, onSound, onSettings, onHistory, onReset }: {
   mode: string; settings: Settings; onSound: () => void; onSettings: () => void; onHistory: () => void; onReset?: () => void
 }) {
+  const more = useRef<HTMLDetailsElement>(null)
+  useEffect(() => {
+    const pointer = (event: PointerEvent) => {
+      if (more.current && !more.current.contains(event.target as Node)) more.current.open = false
+    }
+    const key = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && more.current?.open) {
+        more.current.open = false
+        more.current.querySelector('summary')?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', pointer)
+    document.addEventListener('keydown', key)
+    return () => {
+      document.removeEventListener('pointerdown', pointer)
+      document.removeEventListener('keydown', key)
+    }
+  }, [])
+  const closeMore = () => { if (more.current) more.current.open = false }
+  const moreCurrent = ['faq', 'updates', 'contacts', 'challenges'].includes(mode)
   return <header className="top-bar">
     <div className="header-inner">
-      <div className="brand">
-        <span className="brand-mark"><img src={asset('assets/dota.svg')} alt="Dota 2" /></span>
+      <a className="brand" href="#solo" aria-label="Сладкий рандом — на главную">
+        <span className="brand-mark"><img src={asset('assets/dota.svg')} alt="" /></span>
         <strong>Сладкий рандом</strong>
-      </div>
-      <nav className="mode-nav" aria-label="Режим">{[['solo','Одиночный рандом'],['party','Пати'],['challenges','Испытания']].map(([key,title])=><a key={key} href={'#'+key} aria-current={mode===key?'page':undefined}>{title}</a>)}</nav>
+      </a>
+      <nav className="mode-nav" aria-label="Основная навигация">
+        {[['solo', 'Рандом'], ['party', 'Пати'], ['guide', 'Руководство'], ['about', 'О проекте']].map(([key, title]) =>
+          <a key={key} href={'#' + key} aria-current={mode === key ? 'page' : undefined}>{title}</a>)}
+        <details className="nav-more" ref={more}>
+          <summary aria-label="Другие разделы" aria-current={moreCurrent ? 'page' : undefined}>Ещё</summary>
+          <div className="nav-more-menu">
+            {[['faq', 'FAQ'], ['updates', 'Обновления'], ['contacts', 'Контакты'], ['challenges', 'Испытания']].map(([key, title]) =>
+              <a key={key} href={'#' + key} onClick={closeMore} aria-current={mode === key ? 'page' : undefined}>{title}</a>)}
+          </div>
+        </details>
+      </nav>
       <div className="top-actions">
         {onReset && <button className="subtle-button top-reset" aria-label="Новый рандом" onClick={onReset}><Icon name="reset" /><span>Новый рандом</span></button>}
         <button className="icon-button" aria-label="История" title="История" onClick={onHistory}><Icon name="history" /></button>
@@ -38,8 +68,15 @@ export function Steps({ stage }: { stage: number }) {
 
 export function Footer() {
   return <footer className="footer">
-    <span><img src={asset('assets/dota.svg')} alt="" /> Неофициальный фан-проект. Dota 2 и игровые материалы принадлежат Valve.</span>
-    <a href="https://github.com/odota/dotaconstants" target="_blank" rel="noreferrer">Данные OpenDota · {patch}</a>
+    <nav className="footer-nav" aria-label="Разделы проекта">
+      {[['faq', 'FAQ'], ['about', 'О проекте'], ['guide', 'Руководство'], ['updates', 'Обновления'], ['contacts', 'Контакты']].map(([key, title]) =>
+        <a key={key} href={'#' + key}>{title}</a>)}
+    </nav>
+    <div className="footer-meta">
+      <span><img src={asset('assets/dota.svg')} alt="" /> Неофициальный фан-проект. Dota 2 и материалы принадлежат Valve.</span>
+      <span>Разработчик: <strong>Сладки — @Httrogl</strong></span>
+      <a href="https://github.com/odota/dotaconstants" target="_blank" rel="noreferrer">Данные OpenDota · {patch}</a>
+    </div>
   </footer>
 }
 

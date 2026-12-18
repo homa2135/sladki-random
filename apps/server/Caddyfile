@@ -1,3 +1,13 @@
 {$PARTY_DOMAIN} {
-    reverse_proxy party:8787
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        -Server
+    }
+    reverse_proxy party:8787 {
+        transport http {
+            response_header_timeout 35s
+        }
+    }
 }

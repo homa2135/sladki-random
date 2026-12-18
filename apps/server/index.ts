@@ -1,445 +1,699 @@
 import http from 'node:http'
+import type { IncomingMessage, ServerResponse } from 'node:http'
 import { randomUUID } from 'node:crypto'
-import { WebSocketServer, WebSocket } from 'ws'
-import { packet, parseCommand, type Delivery, type Member } from '../../shared/party.ts'
-import { Store, type Entry, secret, digest, member, newRoom, code, startRound } from './rooms.ts'
+import { pathToFileURL } from 'node:url'
+import { isIP } from 'node:net'
+import {
+  commandRequest, pollRequest, packet, parseCommand, version,
+  type CommandRequest, type Delivery, type Member, type Packet, type PollRequest,
+} from '../../shared/party.ts'
+import { Store, digest, member, newRoom, code, startRound, secret, type Entry } from './rooms.ts'
 
+const API_PATH = '/api/party'
+const ONLINE_MS = 45_000
+const POLL_MS = 20_000
+const MAX_BODY = 16_384
+const CRITICAL = new Set([
+  'party.create', 'party.join', 'party.leave', 'party.close', 'party.settings',
+  'party.transfer', 'party.kick', 'party.reset', 'party.confirm', 'random.start',
+  'client.confirm', 'client.unpair', 'challenge.consent', 'client.arm',
+  'debuff.send', 'debuff.status',
+])
+
+type Queued = { seq: number; message: Packet }
 type Peer = {
-  ws: WebSocket
+  id: string
   ip: string
   entry?: Entry
   who?: Member
   kind?: 'web' | 'desk'
-  alive: boolean
-  since: number
-  count: number
+  online: boolean
+  seen: number
+  seq: number
+  events: Queued[]
+  claim: boolean
+  ended: boolean
 }
-type Pair = { entry: Entry; who: Member; expires: number; claimant?: Peer; request: string }
-export function serve(opts: { port: number; host: string; path?: string; origins: string[] }) {
+type Pair = {
+  entry: Entry
+  who: Member
+  expires: number
+  claimant?: Peer
+  request: string
+  confirmed: boolean
+}
+type Waiter = {
+  peer: Peer
+  res: ServerResponse
+  entry?: Entry
+  room: string
+  member: string
+  credential?: string
+  revision: number
+  cursor: number
+  timer?: ReturnType<typeof setTimeout>
+  done: boolean
+}
+type Auth = { entry: Entry; who: Member; kind: 'web' | 'desk' }
+type DispatchResult = { dirty?: Entry; durable?: boolean }
+type CachedReply = { at: number; status: number; body: object }
+
+class HttpError extends Error {
+  readonly status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
+export function serve(opts: {
+  port: number
+  host: string
+  path?: string
+  origins: string[]
+  apiPath?: string
+  pollMs?: number
+  onlineMs?: number
+  trustProxy?: boolean
+}) {
+  const apiPath = opts.apiPath || API_PATH
+  const pollMs = opts.pollMs ?? POLL_MS
+  const onlineMs = opts.onlineMs ?? ONLINE_MS
   const store = new Store(opts.path)
-  const peers = new Set<Peer>(),
-    pairs = new Map<string, Pair>()
-  const seen = new Map<string, number>(),
-    limits = new Map<string, { n: number; until: number }>()
+  const peers = new Map<string, Peer>()
+  const pairs = new Map<string, Pair>()
+  const waiters = new Set<Waiter>()
+  const replies = new Map<string, CachedReply>()
+  const limits = new Map<string, { n: number; until: number }>()
   const offline = new Map<string, number>()
   for (const entry of store.entries.values())
-    for (const m of entry.state.members) offline.set(m.id, Date.now())
-  const wsServer = new WebSocketServer({ noServer: true, maxPayload: 8192, perMessageDeflate: false })
-  const server = http.createServer((req, res) => {
-    res.writeHead(req.url === '/health' ? 200 : 404, {
-      'Content-Type': 'text/plain',
-      'Cache-Control': 'no-store',
-    })
-    res.end(req.url === '/health' ? 'Sweet Party 2.0\n' : 'Not found')
-  })
+    for (const person of entry.state.members) offline.set(person.id, Date.now())
+
   function limit(key: string, max: number) {
-    const now = Date.now(),
-      hit = limits.get(key)
+    const now = Date.now()
+    const hit = limits.get(key)
     if (!hit || hit.until <= now) {
       limits.set(key, { n: 1, until: now + 60_000 })
       return true
     }
     return ++hit.n <= max
   }
-  server.on('upgrade', (req, socket, head) => {
-    const ip = req.socket.remoteAddress || ''
-    if (
-      req.url != '/party' ||
-      peers.size >= 512 ||
-      !limit('open:' + ip, 120) ||
-      (req.headers.origin && !opts.origins.includes(req.headers.origin))
-    ) {
-      socket.destroy()
-      return
+
+  function commonHeaders(req: IncomingMessage) {
+    const origin = req.headers.origin
+    return {
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'no-referrer',
+      Vary: 'Origin',
+      ...(origin ? { 'Access-Control-Allow-Origin': origin } : {}),
     }
-    wsServer.handleUpgrade(req, socket, head, (ws) => wsServer.emit('connection', ws, req))
-  })
-  function send(p: Peer, type: string, data: object = {}) {
-    if (p.ws.readyState === WebSocket.OPEN)
-      p.ws.send(JSON.stringify(packet(type, p.entry?.state.code || '', p.who?.id || '', data)))
   }
-  function broadcast(e: Entry) {
-    for (const p of peers) if (p.entry === e) send(p, 'party.state', e.state)
+
+  function json(req: IncomingMessage, res: ServerResponse, status: number, body: object) {
+    if (res.writableEnded) return
+    res.writeHead(status, { ...commonHeaders(req), 'Content-Type': 'application/json; charset=utf-8' })
+    res.end(JSON.stringify(body))
   }
-  function bind(p: Peer, e: Entry, m: Member, kind: 'web' | 'desk', credential?: string) {
-    for (const old of peers)
-      if (old !== p && old.entry === e && old.who === m && old.kind === kind) {
-        old.entry = undefined
-        old.ws.close(4003, 'replaced')
+
+  function allowedOrigin(req: IncomingMessage) {
+    const origin = req.headers.origin
+    return !origin || opts.origins.includes(origin)
+  }
+
+  function clientIp(req: IncomingMessage) {
+    const socket = req.socket.remoteAddress || ''
+    if (!opts.trustProxy) return socket
+    const header = req.headers['x-forwarded-for']
+    const value = Array.isArray(header) ? header[0] : header
+    // The nearest trusted proxy appends the actual peer last. Do not trust a
+    // client-supplied leftmost address or arbitrary strings as rate-limit keys.
+    const candidate = value?.split(',').map((part) => part.trim()).filter(Boolean).at(-1)
+    if (!candidate) return socket
+    if (!isIP(candidate)) throw new HttpError(400, 'Некорректный X-Forwarded-For.')
+    return candidate
+  }
+
+  async function body(req: IncomingMessage): Promise<string> {
+    const chunks: Buffer[] = []
+    let size = 0
+    for await (const chunk of req) {
+      const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
+      size += buffer.length
+      if (size > MAX_BODY) throw new HttpError(413, 'Слишком большой запрос.')
+      chunks.push(buffer)
+    }
+    return Buffer.concat(chunks).toString('utf8')
+  }
+
+  function getPeer(id: string, ip: string): Peer {
+    let peer = peers.get(id)
+    if (!peer) {
+      peer = { id, ip, online: false, seen: Date.now(), seq: 0, events: [], claim: false, ended: false }
+      peers.set(id, peer)
+    }
+    peer.ip = ip
+    // Do not refresh the heartbeat before authenticate() checks the previous one.
+    // Otherwise a stale desktop could look online and retain its armed state.
+    return peer
+  }
+
+  function isOnline(peer: Peer, entry: Entry, who: Member, kind: 'web' | 'desk') {
+    return peer.entry === entry && peer.who === who && peer.kind === kind && peer.online &&
+      Date.now() - peer.seen <= onlineMs
+  }
+
+  function wakePeer(peer: Peer) {
+    for (const waiter of [...waiters]) if (waiter.peer === peer) finishWaiter(waiter)
+  }
+
+  function wakeEntry(entry: Entry) {
+    for (const waiter of [...waiters])
+      if (waiter.entry === entry || waiter.peer.entry === entry) finishWaiter(waiter)
+  }
+
+  function queue(peer: Peer, type: string, data: object = {}, room?: string, memberId?: string) {
+    const message = packet(
+      type,
+      room ?? peer.entry?.state.code ?? '',
+      memberId ?? peer.who?.id ?? '',
+      data,
+    )
+    peer.events.push({ seq: ++peer.seq, message })
+    // Commands are rate-limited; retain a bounded at-least-once outbox per HTTP client.
+    if (peer.events.length > 256) peer.events.splice(0, peer.events.length - 256)
+    wakePeer(peer)
+  }
+
+  function eventsSince(peer: Peer, cursor: number) {
+    return peer.events.filter((event) => event.seq > cursor)
+  }
+
+  function interrupt(entry: Entry, who: Member, reason: string) {
+    let changed = false
+    for (const delivery of entry.state.history)
+      if (delivery.to === who.id && (delivery.status === 'accepted' || delivery.status === 'received')) {
+        Object.assign(delivery, { status: 'rejected', reason, updated: Date.now() })
+        changed = true
       }
-    Object.assign(p, { entry: e, who: m, kind })
-    if (kind === 'web') m.web = true
-    else {
-      m.client = true
-      m.armed = false
-    }
-    offline.delete(m.id)
-    send(p, 'session.ok', { ...(credential ? { token: credential } : {}) })
+    return changed
   }
-  function cancelPairs(m: Member) {
+
+  function refreshPresence(entry: Entry, who: Member) {
+    const before = `${who.web}:${who.client}:${who.armed}`
+    who.web = [...peers.values()].some((peer) => isOnline(peer, entry, who, 'web'))
+    who.client = [...peers.values()].some((peer) => isOnline(peer, entry, who, 'desk'))
+    let deliveriesChanged = false
+    if (!who.client && who.armed) {
+      who.armed = false
+      deliveriesChanged = interrupt(entry, who, 'Клиент отключился')
+    }
+    if (who.web || who.client) offline.delete(who.id)
+    else if (!offline.has(who.id)) offline.set(who.id, Date.now())
+    return before !== `${who.web}:${who.client}:${who.armed}` || deliveriesChanged
+  }
+
+  function changed(entry: Entry, immediate = false) {
+    entry.state.revision++
+    entry.touched = Date.now()
+    store.save(immediate)
+    wakeEntry(entry)
+  }
+
+  function authenticate(room: string, memberId: string, credential: string, peer: Peer): Auth {
+    const entry = store.entries.get(room)
+    const who = entry?.state.members.find((person) => person.id === memberId)
+    const credentials = entry?.credentials[memberId]
+    const hash = digest(credential)
+    const kind = credentials?.web === hash ? 'web' : credentials?.desk && credentials.desk === hash ? 'desk' : null
+    if (!entry || !who || !credentials || !kind)
+      throw new HttpError(401, 'Сессия истекла. Войдите в комнату снова.')
+    if (peer.ended) {
+      peer.events = []
+      peer.ended = false
+    }
+    const wasOnline = isOnline(peer, entry, who, kind)
+    const previousEntry = peer.entry
+    const previousWho = peer.who
+    Object.assign(peer, { entry, who, kind, online: true, seen: Date.now() })
+    if (previousEntry && previousWho && (previousEntry !== entry || previousWho !== who) && refreshPresence(previousEntry, previousWho))
+      changed(previousEntry)
+    if (kind === 'desk' && !wasOnline) who.armed = false
+    if (refreshPresence(entry, who)) changed(entry)
+    return { entry, who, kind }
+  }
+
+  function endPeer(peer: Peer, reason: string) {
+    const room = peer.entry?.state.code
+    const memberId = peer.who?.id
+    queue(peer, 'session.ended', { reason }, room, memberId)
+    peer.online = false
+    peer.entry = undefined
+    peer.who = undefined
+    peer.kind = undefined
+    peer.claim = false
+    peer.ended = true
+  }
+
+  function cancelPairs(who: Member) {
     for (const [key, pair] of pairs)
-      if (pair.who === m) {
-        if (pair.claimant) send(pair.claimant, 'error', { message: 'Привязка отменена.' })
+      if (pair.who === who) {
+        if (pair.claimant) queue(pair.claimant, 'error', { message: 'Привязка отменена.' })
         pairs.delete(key)
       }
   }
-  function endPeer(p: Peer, reason: string) {
-    send(p, 'session.ended', { reason })
-    p.entry = undefined
-    p.ws.close(4001, 'ended')
+
+  function remove(entry: Entry, who: Member) {
+    cancelPairs(who)
+    interrupt(entry, who, 'Участник вышел')
+    for (const peer of [...peers.values()])
+      if (peer.entry === entry && peer.who === who) endPeer(peer, 'Участие в комнате завершено.')
+    const room = entry.state
+    room.members = room.members.filter((person) => person !== who)
+    delete entry.credentials[who.id]
+    offline.delete(who.id)
+    room.reset = null
+    room.round = null
+    if (!room.members.length) store.entries.delete(room.code)
+    else if (room.host === who.id) room.host = room.members[0].id
   }
-  function interrupt(e: Entry, m: Member, reason: string) {
-    for (const h of e.state.history)
-      if (h.to === m.id && (h.status === 'accepted' || h.status === 'received')) {
-        Object.assign(h, { status: 'rejected', reason, updated: Date.now() })
-      }
-  }
-  function remove(e: Entry, m: Member) {
-    cancelPairs(m)
-    interrupt(e, m, 'Участник вышел')
-    for (const peer of peers)
-      if (peer.entry === e && peer.who === m) endPeer(peer, 'Участие в комнате завершено.')
-    const r = e.state
-    r.members = r.members.filter((p) => p !== m)
-    delete e.credentials[m.id]
-    offline.delete(m.id)
-    r.reset = null
-    r.round = null
-    if (!r.members.length) store.entries.delete(r.code)
-    else if (r.host === m.id) r.host = r.members[0].id
-  }
-  function changed(e: Entry) {
-    e.touched = Date.now()
-    store.save()
-    broadcast(e)
-  }
-  function dispatch(p: Peer, cmd: ReturnType<typeof parseCommand>) {
+
+  function dispatch(peer: Peer, cmd: ReturnType<typeof parseCommand>, credential?: string): DispatchResult {
     const now = Date.now()
-    const replayKey = (p.who?.id || p.ip) + ':' + cmd.id
-    if (seen.has(replayKey)) throw Error('Событие уже обработано.')
-    seen.set(replayKey, now)
-    if (!p.entry) {
-      if (!limit('auth:' + p.ip, 100) || (cmd.room && cmd.type !== 'session.resume'))
-        throw Error('Проверьте параметры подключения.')
-      if (cmd.type === 'client.claim') {
-        const pair = pairs.get(cmd.data.code)
-        if (!pair || pair.expires < now || pair.claimant || !pair.who.web)
-          throw Error('Код недействителен. Запросите новый на сайте.')
-        pair.claimant = p
-        send(p, 'client.pending', { request: pair.request })
-        for (const a of peers)
-          if (a.entry === pair.entry && a.who === pair.who && a.kind === 'web')
-            send(a, 'client.confirmation', { request: pair.request })
-        return
-      }
-      if (cmd.type === 'session.resume') {
-        const e = store.entries.get(cmd.room),
-          c = e?.credentials[cmd.member],
-          m = e?.state.members.find((m) => m.id === cmd.member)
-        const hash = digest(cmd.data.token)
-        if (!e || !c || !m || (c.web !== hash && c.desk !== hash)) {
-          endPeer(p, 'Сессия истекла. Подключитесь снова.')
-          return
-        }
-        bind(p, e, m, c.web === hash ? 'web' : 'desk')
-        changed(e)
-        return
-      }
-      if (cmd.type !== 'party.create' && cmd.type !== 'party.join') throw Error('Сначала войдите в комнату.')
-      const m = member(cmd.data.nickname),
-        t = secret()
-      let e: Entry
+    if (!peer.entry && cmd.type === 'client.claim') {
+      if (!limit('claim:' + peer.ip, 30)) throw new HttpError(429, 'Слишком много попыток привязки.')
+      const pair = pairs.get(cmd.data.code)
+      if (!pair || pair.expires < now || pair.confirmed || (pair.claimant && pair.claimant !== peer) || !pair.who.web)
+        throw new HttpError(400, 'Код недействителен. Запросите новый на сайте.')
+      pair.claimant = peer
+      peer.claim = true
+      peer.online = true
+      peer.seen = now
+      queue(peer, 'client.pending', { request: pair.request }, pair.entry.state.code, pair.who.id)
+      for (const other of peers.values())
+        if (other.entry === pair.entry && other.who === pair.who && other.kind === 'web' && other.online)
+          queue(other, 'client.confirmation', { request: pair.request })
+      return {}
+    }
+
+    if (cmd.type === 'session.resume') {
+      if (!credential) throw new HttpError(401, 'Нужен токен сессии.')
+      const auth = authenticate(cmd.room, cmd.member, credential, peer)
+      peer.claim = false
+      queue(peer, 'session.ok', { token: credential })
+      wakeEntry(auth.entry)
+      return {}
+    }
+
+    if (cmd.type === 'party.create' || cmd.type === 'party.join') {
+      if (peer.entry) throw new HttpError(400, 'Сначала выйдите из текущей комнаты.')
+      if (!limit('auth:' + peer.ip, 100)) throw new HttpError(429, 'Слишком много запросов.')
+      const person = member(cmd.data.nickname)
+      const credentialValue = secret()
+      let entry: Entry
       if (cmd.type === 'party.create') {
-        if (store.entries.size >= 1000 || !limit('create:' + p.ip, 12))
-          throw Error('Достигнут лимит новых комнат.')
+        if (store.entries.size >= 1000 || !limit('create:' + peer.ip, 12))
+          throw new HttpError(429, 'Достигнут лимит новых комнат.')
         let key = code(6)
         while (store.entries.has(key)) key = code(6)
-        e = { state: newRoom(key, cmd.data.name, m), credentials: {}, touched: now }
-        store.entries.set(key, e)
+        entry = { state: newRoom(key, cmd.data.name, person), credentials: {}, touched: now }
+        store.entries.set(key, entry)
       } else {
         const found = store.entries.get(cmd.data.code)
-        if (!found || found.state.members.length >= 2) throw Error('Комната закрыта или все места заняты.')
-        e = found
-        e.state.members.push(m)
-        e.state.reset = null
+        if (!found || found.state.members.length >= 2) throw new HttpError(404, 'Комната закрыта или все места заняты.')
+        entry = found
+        entry.state.members.push(person)
+        entry.state.reset = null
       }
-      e.credentials[m.id] = { web: digest(t), desk: '' }
-      bind(p, e, m, 'web', t)
-      changed(e)
-      return
+      entry.credentials[person.id] = { web: digest(credentialValue), desk: '' }
+      authenticate(entry.state.code, person.id, credentialValue, peer)
+      queue(peer, 'session.ok', { token: credentialValue })
+      return { dirty: entry, durable: true }
     }
-    const e = p.entry,
-      r = e.state,
-      m = p.who!
-    if (cmd.room !== r.code || cmd.member !== m.id || !e.credentials[m.id])
-      throw Error('Действие вне своей комнаты.')
-    const desktop = p.kind === 'desk'
-    if (
-      desktop &&
-      !['debuff.send', 'debuff.status', 'client.arm', 'client.unpair', 'challenge.consent'].includes(cmd.type)
-    )
-      throw Error('Недоступно клиенту.')
-    if (
-      ['party.close', 'party.settings', 'party.kick', 'party.transfer', 'party.reset'].includes(cmd.type) &&
-      m.id !== r.host
-    )
-      throw Error('Требуются права создателя.')
+
+    if (!peer.entry || !peer.who || !credential) throw new HttpError(401, 'Сначала войдите в комнату.')
+    const entry = peer.entry
+    const room = entry.state
+    const who = peer.who
+    if (cmd.room !== room.code || cmd.member !== who.id || !entry.credentials[who.id])
+      throw new HttpError(403, 'Действие вне своей комнаты.')
+    const desktop = peer.kind === 'desk'
+    if (desktop && !['debuff.send', 'debuff.status', 'client.arm', 'client.unpair', 'challenge.consent'].includes(cmd.type))
+      throw new HttpError(403, 'Недоступно клиенту.')
+    if (['party.close', 'party.settings', 'party.kick', 'party.transfer', 'party.reset'].includes(cmd.type) && who.id !== room.host)
+      throw new HttpError(403, 'Требуются права создателя.')
+
     switch (cmd.type) {
-      case 'party.leave':
-        remove(e, m)
-        break
-      case 'party.close':
-        for (const a of [...r.members]) remove(e, a)
-        break
-      case 'party.rename':
-        m.nickname = cmd.data.nickname
-        break
-      case 'party.ready':
-        m.ready = cmd.data.enabled
-        break
+      case 'party.leave': remove(entry, who); break
+      case 'party.close': for (const person of [...room.members]) remove(entry, person); break
+      case 'party.rename': who.nickname = cmd.data.nickname; break
+      case 'party.ready': who.ready = cmd.data.enabled; break
       case 'party.settings':
-        if (r.round && now < r.round.start + r.round.duration)
-          throw Error('Настройки можно изменить после остановки рулеток.')
-        Object.assign(r, cmd.data)
+        if (room.round && now < room.round.start + room.round.duration)
+          throw new HttpError(409, 'Настройки можно изменить после остановки рулеток.')
+        Object.assign(room, cmd.data)
         break
       case 'party.kick':
       case 'party.transfer': {
-        const target = r.members.find((u) => u.id === cmd.data.target && u !== m)
-        if (!target) throw Error('Участник недоступен.')
-        if (cmd.type === 'party.kick') remove(e, target)
-        else r.host = target.id
+        const target = room.members.find((person) => person.id === cmd.data.target && person !== who)
+        if (!target) throw new HttpError(404, 'Участник недоступен.')
+        if (cmd.type === 'party.kick') remove(entry, target)
+        else room.host = target.id
         break
       }
-      case 'party.reset':
-        r.reset = [m.id]
-        break
+      case 'party.reset': room.reset = [who.id]; break
       case 'party.confirm':
-        if (!r.reset) throw Error('Нет запроса на сброс.')
-        if (!r.reset.includes(m.id)) r.reset.push(m.id)
+        if (!room.reset) throw new HttpError(409, 'Нет запроса на сброс.')
+        if (!room.reset.includes(who.id)) room.reset.push(who.id)
         break
-      case 'random.start':
-        startRound(r, m, cmd.data.kind, cmd.data.scope)
-        break
+      case 'random.start': startRound(room, who, cmd.data.kind, cmd.data.scope); break
       case 'client.code': {
-        cancelPairs(m)
+        cancelPairs(who)
         let key = code(10)
         while (pairs.has(key)) key = code(10)
-        pairs.set(key, { entry: e, who: m, expires: now + 120000, request: randomUUID() })
-        send(p, 'client.code', { code: key, expires: now + 120000 })
-        return
+        pairs.set(key, { entry, who, expires: now + 120_000, request: randomUUID(), confirmed: false })
+        queue(peer, 'client.code', { code: key, expires: now + 120_000 })
+        return {}
       }
       case 'client.confirm': {
-        const match = [...pairs].find(
-          ([, v]) => v.entry === e && v.who === m && v.request === cmd.data.request,
-        )
-        if (
-          !match ||
-          match[1].expires < now ||
-          !match[1].claimant ||
-          match[1].claimant.entry ||
-          match[1].claimant.ws.readyState !== WebSocket.OPEN
-        )
-          throw Error('Запрос привязки истёк.')
+        const match = [...pairs].find(([, pair]) => pair.entry === entry && pair.who === who && pair.request === cmd.data.request)
+        const pair = match?.[1]
+        if (!match || !pair || pair.expires < now || !pair.claimant || pair.confirmed || !pair.claimant.online)
+          throw new HttpError(409, 'Запрос привязки истёк.')
         pairs.delete(match[0])
-        const t = secret()
-        e.credentials[m.id].desk = digest(t)
-        bind(match[1].claimant, e, m, 'desk', t)
+        const deskToken = secret()
+        entry.credentials[who.id].desk = digest(deskToken)
+        pair.confirmed = true
+        pair.claimant.claim = true // Until the token is used, only pairing messages are visible.
+        authenticate(entry.state.code, who.id, deskToken, pair.claimant)
+        queue(pair.claimant, 'session.ok', { token: deskToken })
         break
       }
       case 'client.unpair':
-        cancelPairs(m)
-        e.credentials[m.id].desk = ''
-        m.client = false
-        m.armed = false
-        m.consent = false
-        interrupt(e, m, 'Клиент отвязан')
-        for (const a of peers)
-          if (a.entry === e && a.who === m && a.kind === 'desk') endPeer(a, 'Клиент отвязан.')
+        cancelPairs(who)
+        entry.credentials[who.id].desk = ''
+        who.client = false
+        who.armed = false
+        who.consent = false
+        interrupt(entry, who, 'Клиент отвязан')
+        for (const other of peers.values())
+          if (other.entry === entry && other.who === who && other.kind === 'desk') endPeer(other, 'Клиент отвязан.')
         break
       case 'challenge.consent':
-        m.consent = cmd.data.enabled
-        if (!m.consent) {
-          m.armed = false
-          interrupt(e, m, 'Согласие отозвано')
+        who.consent = cmd.data.enabled
+        if (!who.consent) {
+          who.armed = false
+          interrupt(entry, who, 'Согласие отозвано')
         }
         break
       case 'client.arm':
-        if (!desktop || (cmd.data.enabled && !m.consent)) throw Error('Для включения подтвердите участие.')
-        m.armed = cmd.data.enabled
-        m.minInterval = cmd.data.minInterval
-        if (!m.armed) interrupt(e, m, 'Получение приостановлено')
+        if (!desktop || (cmd.data.enabled && !who.consent)) throw new HttpError(403, 'Для включения подтвердите участие.')
+        who.armed = cmd.data.enabled
+        who.minInterval = cmd.data.minInterval
+        if (!who.armed) interrupt(entry, who, 'Получение приостановлено')
         break
       case 'debuff.send': {
-        const other = r.members.find((u) => u.id === cmd.data.target && u !== m)
-        const target = [...peers].find(
-          (c) => c.entry === e && c.who === other && c.kind === 'desk' && c.ws.readyState === WebSocket.OPEN,
-        )
-        if (!m.consent || !other?.consent || !other.armed || !other.client || !target)
-          throw Error(
-            'Получатель должен подключить клиент и разрешить эффект. Оба участника должны дать согласие.',
-          )
-        if (now < m.nextSend || now < other.nextReceive) throw Error('Испытание на перезарядке.')
-        const h: Delivery = {
-          id: randomUUID(),
-          from: m.id,
-          to: other.id,
-          sender: m.nickname,
-          recipient: other.nickname,
-          effect: cmd.data.effect,
-          at: now,
-          updated: now,
-          status: 'accepted',
-          reason: '',
+        const other = room.members.find((person) => person.id === cmd.data.target && person !== who)
+        const targets = [...peers.values()].filter((candidate) =>
+          other && isOnline(candidate, entry, other, 'desk'))
+        if (!who.consent || !other?.consent || !other.armed || !other.client || !targets.length)
+          throw new HttpError(409, 'Получатель должен подключить клиент и разрешить эффект. Оба участника должны дать согласие.')
+        if (now < who.nextSend || now < other.nextReceive) throw new HttpError(429, 'Испытание на перезарядке.')
+        const delivery: Delivery = {
+          id: randomUUID(), from: who.id, to: other.id, sender: who.nickname,
+          recipient: other.nickname, effect: cmd.data.effect, at: now, updated: now,
+          status: 'accepted', reason: '',
         }
-        m.nextSend = now + r.cooldown * 1000
+        who.nextSend = now + room.cooldown * 1000
         other.nextReceive = now + other.minInterval * 1000
-        r.history.push(h)
-        if (r.history.length > 100) r.history.shift()
-        send(target, 'debuff.received', {
-          event: h.id,
-          effect: h.effect,
-          from: m.id,
-          to: other.id,
-          expires: now + 5000,
-        })
+        room.history.push(delivery)
+        if (room.history.length > 100) room.history.shift()
+        for (const target of targets)
+          queue(target, 'debuff.received', {
+            event: delivery.id, effect: delivery.effect, from: who.id,
+            to: other.id, expires: now + 5000,
+          })
         break
       }
       case 'debuff.status': {
-        const h = r.history.find((h) => h.id === cmd.data.event && h.to === m.id)
-        if (
-          !desktop ||
-          !h ||
-          now - h.at > 12000 ||
-          (h.status !== 'accepted' && h.status !== 'received') ||
-          (cmd.data.status === 'completed' && h.status !== 'received')
-        )
-          throw Error('Недействительная квитанция.')
-        h.status = cmd.data.status
-        h.updated = now
-        if (h.status === 'received') h.receivedAt = now
-        if (h.status === 'rejected') h.reason = 'Клиент отклонил эффект'
+        const delivery = room.history.find((item) => item.id === cmd.data.event && item.to === who.id)
+        if (!desktop || !delivery || now - delivery.at > 12_000 ||
+          (delivery.status !== 'accepted' && delivery.status !== 'received') ||
+          (cmd.data.status === 'completed' && delivery.status !== 'received'))
+          throw new HttpError(409, 'Недействительная квитанция.')
+        delivery.status = cmd.data.status
+        delivery.updated = now
+        if (delivery.status === 'received') delivery.receivedAt = now
+        if (delivery.status === 'rejected') delivery.reason = 'Клиент отклонил эффект'
         break
       }
-      default:
-        throw Error('Недопустимое действие.')
+      default: throw new HttpError(400, 'Недопустимое действие.')
     }
-    if (r.reset && r.members.every((u) => r.reset!.includes(u.id))) {
-      r.members.forEach((u) => Object.assign(u, { hero: 0, role: 0, build: [] }))
-      r.round = null
-      r.reset = null
+
+    if (room.reset && room.members.every((person) => room.reset!.includes(person.id))) {
+      room.members.forEach((person) => Object.assign(person, { hero: 0, role: 0, build: [] }))
+      room.round = null
+      room.reset = null
     }
-    changed(e)
+    return { dirty: entry, durable: CRITICAL.has(cmd.type) }
   }
-  wsServer.on('connection', (ws, req) => {
-    const p: Peer = { ws, ip: req.socket.remoteAddress || '', alive: true, since: Date.now(), count: 0 }
-    peers.add(p)
-    ws.on('error', () => ws.terminate())
-    ws.on('pong', () => {
-      p.alive = true
-    })
-    ws.on('message', (buf, binary) => {
-      if (Date.now() - p.since > 10000) {
-        p.count = 0
-        p.since = Date.now()
+
+  function publicEvents(peer: Peer, cursor: number, authenticated: boolean) {
+    const events = eventsSince(peer, cursor)
+    if (authenticated) return events
+    const allowed = new Set(['client.pending', 'session.ok', 'session.ended', 'error'])
+    return events.filter((event) => allowed.has(event.message.type))
+  }
+
+  function finishWaiter(waiter: Waiter) {
+    if (waiter.done) return
+    waiter.done = true
+    if (waiter.timer) clearTimeout(waiter.timer)
+    waiters.delete(waiter)
+    const { peer, res } = waiter
+    const req = res.req
+    try {
+      let auth: Auth | undefined
+      if (waiter.credential) {
+        auth = authenticate(waiter.room, waiter.member, waiter.credential, peer)
+        peer.claim = false
+      } else if (peer.entry && !peer.claim) throw new HttpError(401, 'Нужен токен сессии.')
+      const events = publicEvents(peer, waiter.cursor, !!auth)
+      const messages = events.map((event) => event.message)
+      if (auth && auth.entry.state.revision !== waiter.revision)
+        messages.push(packet('party.state', auth.entry.state.code, auth.who.id, auth.entry.state))
+      const cursor = events.reduce((value, event) => Math.max(value, event.seq), waiter.cursor)
+      json(req, res, 200, {
+        v: version, at: Date.now(), cursor,
+        revision: auth?.entry.state.revision ?? waiter.revision,
+        messages,
+      })
+    } catch (error) {
+      const ended = publicEvents(peer, waiter.cursor, false).filter((event) => event.message.type === 'session.ended')
+      if (ended.length) {
+        json(req, res, 200, {
+          v: version, at: Date.now(), cursor: ended.at(-1)!.seq,
+          revision: waiter.revision, messages: ended.map((event) => event.message),
+        })
+      } else {
+        const status = error instanceof HttpError ? error.status : 401
+        json(req, res, status, { v: version, at: Date.now(), error: { message: error instanceof Error ? error.message : 'Сессия истекла.' } })
       }
-      if (binary || ++p.count > 80) {
-        ws.close(1008, 'rate')
+    }
+  }
+
+  async function handleCommand(req: IncomingMessage, res: ServerResponse, ip: string) {
+    if (!limit('command:' + ip, 180)) throw new HttpError(429, 'Слишком много команд. Повторите позже.')
+    const input: CommandRequest = commandRequest.parse(JSON.parse(await body(req)))
+    const peer = getPeer(input.client, ip)
+    if (input.command.type === 'session.resume' && typeof input.command.data.token === 'string')
+      input.token = input.command.data.token
+    const replayKey = `${peer.id}:${input.command.id}`
+    const cached = replies.get(replayKey)
+    if (cached) {
+      // A retry may be the first request after a network interruption. Restore
+      // presence without executing the command a second time.
+      if (input.token && input.command.type !== 'client.claim') {
+        authenticate(input.command.room, input.command.member, input.token, peer)
+        peer.claim = false
+      }
+      peer.seen = Date.now()
+      json(req, res, cached.status, cached.body)
+      return
+    }
+    const cmd = parseCommand(input.command)
+    const publicCommand = ['party.create', 'party.join', 'client.claim', 'session.resume'].includes(cmd.type)
+    if (cmd.type === 'session.resume') input.token = cmd.data.token
+    if (!publicCommand && !input.token) throw new HttpError(401, 'Нужен токен сессии.')
+    if (!publicCommand && cmd.type !== 'session.resume') {
+      authenticate(cmd.room, cmd.member, input.token!, peer)
+      peer.claim = false
+    }
+    const result = dispatch(peer, cmd, input.token)
+    if (result.dirty) changed(result.dirty, result.durable)
+    const events = publicEvents(peer, input.cursor, !!peer.entry)
+    const messages = events.map((event) => event.message)
+    if (peer.entry && peer.who && peer.entry.state.revision !== input.revision &&
+      !messages.some((message) => message.type === 'party.state'))
+      messages.push(packet('party.state', peer.entry.state.code, peer.who.id, peer.entry.state))
+    const response = {
+      v: version,
+      at: Date.now(),
+      cursor: events.reduce((value, event) => Math.max(value, event.seq), input.cursor),
+      revision: peer.entry?.state.revision ?? input.revision,
+      messages,
+    }
+    replies.set(replayKey, { at: Date.now(), status: 200, body: response })
+    json(req, res, 200, response)
+  }
+
+  async function handlePoll(req: IncomingMessage, res: ServerResponse, ip: string) {
+    if (!limit('poll:' + ip, 240)) throw new HttpError(429, 'Слишком много подключений.')
+    const input: PollRequest = pollRequest.parse(JSON.parse(await body(req)))
+    if (Math.abs(Date.now() - input.at) > 60_000) throw new HttpError(400, 'Запрос устарел.')
+    const peer = getPeer(input.client, ip)
+    let auth: Auth | undefined
+    if (input.token) {
+      auth = authenticate(input.room, input.member, input.token, peer)
+      peer.claim = false
+    } else {
+      if (!peer.claim) throw new HttpError(401, 'Нужен токен сессии.')
+      peer.online = true
+      peer.seen = Date.now()
+    }
+    const perIp = [...waiters].filter((waiter) => waiter.peer.ip === ip).length
+    if (waiters.size >= 512 || perIp >= 12) throw new HttpError(429, 'Превышен лимит ожидающих подключений.')
+    const waiter: Waiter = {
+      peer, res, entry: auth?.entry, room: input.room, member: input.member,
+      credential: input.token, revision: input.revision, cursor: input.cursor, done: false,
+    }
+    waiters.add(waiter)
+    res.on('close', () => {
+      if (!waiter.done) {
+        waiter.done = true
+        if (waiter.timer) clearTimeout(waiter.timer)
+        waiters.delete(waiter)
+      }
+    })
+    const immediate = publicEvents(peer, input.cursor, !!auth).length > 0 ||
+      !!auth && auth.entry.state.revision !== input.revision
+    if (immediate) finishWaiter(waiter)
+    else waiter.timer = setTimeout(() => finishWaiter(waiter), pollMs)
+  }
+
+  const server = http.createServer((req, res) => {
+    void (async () => {
+      const pathname = new URL(req.url || '/', 'http://party.local').pathname
+      if (req.method === 'GET' && (pathname === '/health' || pathname === `${apiPath}/health`)) {
+        res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' })
+        res.end(`Sweet Party 2.1 · HTTP ${version}\n`)
         return
       }
-      try {
-        dispatch(p, parseCommand(buf.toString()))
-      } catch (err) {
-        send(p, 'error', {
-          message: err instanceof Error && err.name === 'Error' ? err.message : 'Проверьте формат запроса.',
+      if (pathname !== `${apiPath}/command` && pathname !== `${apiPath}/poll`) {
+        json(req, res, 404, { error: { message: 'Not found' } })
+        return
+      }
+      if (!allowedOrigin(req)) throw new HttpError(403, 'Origin не разрешён.')
+      if (req.method === 'OPTIONS') {
+        res.writeHead(204, {
+          ...commonHeaders(req), 'Access-Control-Allow-Methods': 'POST, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600',
         })
+        res.end()
+        return
       }
-    })
-    ws.on('close', () => {
-      peers.delete(p)
-      if (!p.entry || !p.who) return
-      const m = p.who
-      if (p.kind === 'desk') {
-        m.client = false
-        m.armed = false
-        interrupt(p.entry, m, 'Клиент отключился')
-      } else {
-        m.web = false
-        cancelPairs(m)
-      }
-      if (!m.web && !m.client) offline.set(m.id, Date.now())
-      changed(p.entry)
+      if (req.method !== 'POST') throw new HttpError(405, 'Method not allowed')
+      if (!req.headers['content-type']?.toLowerCase().startsWith('application/json'))
+        throw new HttpError(415, 'Ожидается application/json.')
+      const ip = clientIp(req)
+      if (pathname === `${apiPath}/command`) await handleCommand(req, res, ip)
+      else await handlePoll(req, res, ip)
+    })().catch((error: unknown) => {
+      const status = error instanceof HttpError ? error.status : 400
+      const message = error instanceof HttpError ? error.message
+        : error instanceof SyntaxError ? 'Некорректный JSON.'
+          : error instanceof Error && error.name === 'ZodError' ? 'Некорректный формат запроса.'
+            : 'Проверьте формат запроса.'
+      json(req, res, status, { v: version, at: Date.now(), error: { message } })
     })
   })
+
   const timer = setInterval(() => {
     const now = Date.now()
-    for (const p of peers) {
-      if (!p.alive) {
-        p.ws.terminate()
-        continue
+    for (const peer of [...peers.values()]) {
+      if (peer.entry && peer.who && peer.online && now - peer.seen > onlineMs) {
+        peer.online = false
+        if (refreshPresence(peer.entry, peer.who)) changed(peer.entry)
       }
-      p.alive = false
-      p.ws.ping()
+      if (!peer.online && now - peer.seen > 600_000 && ![...waiters].some((waiter) => waiter.peer === peer))
+        peers.delete(peer.id)
     }
     for (const [key, pair] of pairs)
-      if (pair.expires < now || (pair.claimant && !peers.has(pair.claimant))) {
-        if (pair.claimant && peers.has(pair.claimant))
-          send(pair.claimant, 'error', { message: 'Время привязки истекло. Запросите новый код.' })
+      if (pair.expires < now) {
+        if (pair.claimant) queue(pair.claimant, 'error', { message: 'Время привязки истекло. Запросите новый код.' })
         pairs.delete(key)
       }
-    for (const [key, t] of seen) if (now - t > 120000) seen.delete(key)
+    for (const [key, reply] of replies) if (now - reply.at > 600_000) replies.delete(key)
     for (const [key, hit] of limits) if (hit.until < now) limits.delete(key)
-    for (const [key, e] of store.entries) {
-      const r = e.state,
-        next = r.members.find((u) => u.web)
+    for (const [key, entry] of store.entries) {
+      const room = entry.state
+      const next = room.members.find((person) => person.web)
       let dirty = false
-      if (
-        next &&
-        next.id !== r.host &&
-        !r.members.some((u) => u.id === r.host && (u.web || u.client)) &&
-        now - (offline.get(r.host) ?? e.touched) > 30000
-      ) {
-        r.host = next.id
+      if (next && next.id !== room.host && !room.members.some((person) => person.id === room.host && (person.web || person.client)) &&
+        now - (offline.get(room.host) ?? entry.touched) > 30_000) {
+        room.host = next.id
         dirty = true
       }
-      for (const h of r.history)
-        if ((h.status === 'accepted' || h.status === 'received') && now - h.at > 12000) {
-          h.status = 'rejected'
-          h.reason = 'Истёк срок подтверждения'
-          h.updated = now
+      for (const delivery of room.history)
+        if ((delivery.status === 'accepted' || delivery.status === 'received') && now - delivery.at > 12_000) {
+          delivery.status = 'rejected'
+          delivery.reason = 'Истёк срок подтверждения'
+          delivery.updated = now
           dirty = true
         }
-      if (!r.members.some((u) => u.web || u.client) && now - e.touched > 86400000) {
+      if (!room.members.some((person) => person.web || person.client) && now - entry.touched > 86_400_000) {
         store.entries.delete(key)
-        store.save()
-      } else if (dirty) changed(e)
+        store.save(true)
+      } else if (dirty) changed(entry)
     }
-  }, 15000)
+  }, Math.min(10_000, Math.max(250, Math.floor(onlineMs / 2))))
+
   server.on('close', () => {
     clearInterval(timer)
-    wsServer.close()
+    store.close()
   })
   server.listen(opts.port, opts.host)
+  let closed = false
   return {
     server,
     peers,
     store,
     close() {
+      if (closed) return
+      closed = true
       clearInterval(timer)
-      for (const p of peers) p.ws.terminate()
+      for (const waiter of [...waiters]) {
+        waiter.done = true
+        if (waiter.timer) clearTimeout(waiter.timer)
+        json(waiter.res.req, waiter.res, 503, { error: { message: 'Сервер останавливается.' } })
+      }
+      waiters.clear()
+      store.close()
       server.close()
     },
   }
 }
-if (import.meta.main) {
-  const origins = (
-    process.env.PARTY_ORIGINS || 'https://homa2135.github.io,http://localhost:3000,http://127.0.0.1:3000'
-  )
-    .split(',')
-    .map((s) => s.trim())
+
+const invokedDirectly = import.meta.main || !!process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href
+if (invokedDirectly) {
+  const origins = (process.env.PARTY_ORIGINS ||
+    'https://homa2135.github.io,http://localhost:3000,http://127.0.0.1:3000')
+    .split(',').map((value) => value.trim()).filter(Boolean)
   serve({
     port: Number(process.env.PORT || 8787),
     host: process.env.HOST || '127.0.0.1',
     path: process.env.PARTY_STORE || 'var/party.json',
     origins,
+    trustProxy: /^(1|true)$/i.test(process.env.PARTY_TRUST_PROXY || ''),
   })
 }

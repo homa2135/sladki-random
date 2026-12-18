@@ -54,7 +54,9 @@ internal static class Program
         {
             try
             {
-                if (!Transport.Allowed(new Uri("wss://example.org/party")) ||
+                if (!Transport.Allowed(new Uri("https://example.org/api/party")) ||
+                    !Transport.Allowed(new Uri("wss://example.org/party")) ||
+                    Transport.Allowed(new Uri("http://example.org/api/party")) ||
                     Transport.Allowed(new Uri("ws://example.org/party")))
                     throw new Exception("URL policy");
                 var process = Process.GetCurrentProcess();

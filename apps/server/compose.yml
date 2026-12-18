@@ -6,13 +6,35 @@ services:
     restart: unless-stopped
     environment:
       PARTY_ORIGINS: ${PARTY_ORIGINS:-https://homa2135.github.io}
+      PARTY_TRUST_PROXY: ${PARTY_TRUST_PROXY:-true}
+      HOME: /tmp
+    # Only loopback by default: an existing VPS web server keeps ports 80/443.
+    ports:
+      - "${PARTY_BIND:-127.0.0.1}:${PARTY_PORT:-8787}:8787"
     volumes:
       - rooms:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 0.50
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
   https:
     image: caddy:2-alpine
+    profiles: ["caddy"]
     restart: unless-stopped
     environment:
-      PARTY_DOMAIN: ${PARTY_DOMAIN:?Set PARTY_DOMAIN to your DNS hostname}
+      PARTY_DOMAIN: ${PARTY_DOMAIN:-party.example.org}
     ports:
       - "80:80"
       - "443:443"
@@ -20,7 +42,8 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - certificates:/data
     depends_on:
-      - party
+      party:
+        condition: service_healthy
 volumes:
   rooms:
   certificates:

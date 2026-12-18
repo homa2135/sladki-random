@@ -49,7 +49,9 @@ export function Preparation({
       </div>
     </div>
     {final && <div className="result-actions">
-      <button className="subtle-button reset-result" onClick={onReset}><Icon name="reset" />Зарандомить всё заново</button>
+      <button className="primary-button reset-result reroll-button" onClick={onReset}>
+        <Icon name="reset" /><span>Новый реролл</span><i className="reroll-spark" aria-hidden="true" />
+      </button>
       <div>
         {onShare && <button className="icon-button" title="Поделиться" aria-label="Поделиться" onClick={onShare}><Icon name="share" /></button>}
         <button className="subtle-button" onClick={onCopy}><Icon name="copy" />Копировать результат</button>

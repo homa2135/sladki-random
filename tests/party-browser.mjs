@@ -4,10 +4,11 @@ import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { serve } from '../apps/server/index.ts'
 import { items, validateBuild } from '../src/model.ts'
+import { HttpClient } from './http-client.mjs'
 const base = process.env.TEST_URL || 'http://127.0.0.1:3000/'
 const server = serve({ host: '127.0.0.1', port: 0, origins: [new URL(base).origin] })
 await once(server.server, 'listening')
-const host = 'ws://127.0.0.1:' + server.server.address().port + '/party'
+const host = 'http://127.0.0.1:' + server.server.address().port + '/api/party'
 const browser = await chromium.launch({
   executablePath:
     process.env.CHROMIUM_PATH ||
@@ -29,7 +30,18 @@ const contexts = await Promise.all(
 )
 const [a, b] = await Promise.all(contexts.map((c) => c.newPage()))
 const errors = []
-for (const p of [a, b]) p.on('pageerror', (err) => errors.push(err.message))
+for (const p of [a, b]) {
+  p.on('pageerror', (err) => errors.push(err.message))
+  p.on('console', (message) => {
+    if (message.type() !== 'error') return
+    const text = message.text(), url = message.location().url
+    // Offline recovery is deliberate; optional Steam videos may be unavailable
+    // in the sandbox. Application errors and missing same-origin assets are not ignored.
+    if (text.includes('ERR_INTERNET_DISCONNECTED')) return
+    if (url.startsWith('https://cdn.fastly.steamstatic.com/') && text.includes('Failed to load resource')) return
+    errors.push(text)
+  })
+}
 const button = (page, name) => page.getByRole('button', { name, exact: true })
 async function ready(page) {
   await page.waitForFunction(() => document.querySelectorAll('.party-player header .is-ready').length === 2)
@@ -49,7 +61,7 @@ async function snapshot(page) {
 try {
   await a.goto(base + '#party')
   await a.getByLabel('Ваш ник').fill('Луна')
-  const box = a.getByLabel('Адрес WebSocket')
+  const box = a.getByLabel('Адрес HTTP-сервера')
   if (!(await box.isVisible())) await a.locator('summary').filter({ hasText: 'Сервер пати' }).click()
   await box.fill(host)
   await a.getByLabel('Название пати').fill('Вечерний стак')
@@ -92,6 +104,11 @@ try {
   await b.getByRole('heading', { name: 'Пати готово к матчу' }).waitFor()
   assert.deepEqual((await snapshot(b))[0], previous[0])
   assert.deepEqual(await snapshot(a), await snapshot(b))
+  await b.context().setOffline(true)
+  await b.locator('.party-online').filter({ hasText: 'Связь потеряна' }).waitFor()
+  await b.context().setOffline(false)
+  await b.waitForFunction(() => document.querySelector('.party-online')?.textContent?.startsWith('На связи'))
+  assert.deepEqual(await snapshot(a), await snapshot(b))
   await button(a, 'Скопировать результаты пати').click()
   assert.match(await a.evaluate(() => navigator.clipboard.readText()), /Тайд/)
   const save = a.waitForEvent('download')
@@ -110,15 +127,52 @@ try {
   await button(b, 'Управление').click()
   await button(b, 'Выйти из пати').click()
   await a.locator('.party-seat').waitFor()
+  await button(b, 'Войти в пати').click()
+  await a.waitForFunction(() => document.querySelectorAll('.party-player').length === 2)
+  await button(b, 'Управление').click()
+  await button(b, 'Выйти из пати').click()
+  await a.locator('.party-seat').waitFor()
   await button(a, 'Управление').click()
   a.once('dialog', (d) => d.accept())
   await button(a, 'Закрыть комнату').click()
   await button(a, 'Создать пати').waitFor()
+
+  const owners = [new HttpClient(host), new HttpClient(host)]
+  try {
+    await owners[0].command('party.create', { nickname: 'Owner A', name: 'Room A' })
+    await owners[0].wait('session.ok')
+    await owners[1].command('party.create', { nickname: 'Owner B', name: 'Room B' })
+    await owners[1].wait('session.ok')
+    const codeA = owners[0].auth.room, codeB = owners[1].auth.room
+    const invitation = (code) => base + '#party/' + code + '?server=' + encodeURIComponent(host)
+    await a.goto(invitation(codeA))
+    await a.getByLabel('Ваш ник').fill('Switching guest')
+    await button(a, 'Войти в пати').click()
+    await a.locator('.room-code').waitFor()
+    assert.equal((await a.locator('.room-code').innerText()).trim(), codeA)
+    await a.evaluate(() => { location.hash = 'about' })
+    await a.getByRole('heading', { name: 'Сделано из упрямства', exact: true }).waitFor()
+    await a.evaluate(() => { location.hash = 'party' })
+    await a.locator('.room-code').waitFor()
+    assert.equal((await a.locator('.room-code').innerText()).trim(), codeA)
+    await a.evaluate((hash) => { location.hash = hash }, new URL(invitation(codeB)).hash)
+    await button(a, 'Войти в пати').waitFor()
+    assert.equal(await a.getByLabel('Код комнаты').inputValue(), codeB)
+    await button(a, 'Войти в пати').click()
+    await a.locator('.room-code').waitFor()
+    assert.equal((await a.locator('.room-code').innerText()).trim(), codeB)
+    await owners[0].state((room) => room.members.length === 1)
+    await owners[1].state((room) => room.members.length === 2)
+  } finally {
+    await Promise.all(owners.map((owner) => owner.command('party.close').catch(() => undefined)))
+    await Promise.all(owners.map((owner) => owner.close()))
+  }
   assert.deepEqual(errors, [])
   console.log(
-    'Two independent browsers: invite, ready, three synchronized rounds, both builds, self reroll, reconnect, export, mobile, pairing code, leave and close passed.',
+    'Two independent browsers: invite, ready, synchronized rounds, reroll, reload, offline recovery, export, mobile, pairing, leave/rejoin, close and invitation switching passed; console clean.',
   )
 } finally {
   await browser.close()
   server.close()
+  server.server.closeAllConnections()
 }

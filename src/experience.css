@@ -1,0 +1,153 @@
+/* Navigation, page motion and the signature reroll action. */
+.skip-link {
+  position: fixed; z-index: 100; left: 16px; top: -60px; padding: 10px 14px;
+  color: #fff4e8; background: #7e261f; border: 1px solid #d56a54; text-decoration: none;
+  opacity: 0; pointer-events: none; transition: top .18s, opacity .18s;
+}
+.skip-link:focus { top: 12px; opacity: 1; pointer-events: auto; }
+main:focus { outline: none; }
+.brand { color: inherit; text-decoration: none; }
+.brand strong { transition: color .18s; }
+.brand-mark { transition: transform .25s ease; }
+.brand:hover strong { color: #ffd5c2; }
+.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.08); }
+.top-bar { position: relative; z-index: 30; }
+.mode-nav { position: relative; flex-wrap: wrap; }
+.mode-nav > a, .nav-more > summary {
+  position: relative; color: #b1aba6; text-decoration: none; white-space: nowrap;
+  transition: color .17s, background .17s, box-shadow .17s;
+}
+.mode-nav > a:hover, .nav-more > summary:hover { color: #fff1e7; background: #241d1c; }
+.mode-nav > a[aria-current='page'] { box-shadow: inset 0 -2px #d6533f; }
+.nav-more { position: relative; }
+.nav-more > summary {
+  display: flex; align-items: center; min-height: 35px; padding: 8px 11px; cursor: pointer;
+  list-style: none; font: 600 13px 'Golos Text', sans-serif;
+}
+.nav-more > summary::-webkit-details-marker { display: none; }
+.nav-more > summary::after { content: '+'; margin-left: 6px; color: #b97565; font-size: 15px; line-height: 1; }
+.nav-more[open] > summary { color: #fff1e7; background: #352422; }
+.nav-more > summary[aria-current='page'] { color: #fff1e7; box-shadow: inset 0 -2px #d6533f; }
+.nav-more[open] > summary::after { content: '−'; }
+.nav-more-menu {
+  position: absolute; z-index: 50; top: calc(100% + 7px); right: 0; display: grid;
+  min-width: 184px; padding: 6px; background: #191819; border: 1px solid #51413c;
+  box-shadow: 0 12px 30px #000a; transform-origin: top right; animation: menu-in .16s ease-out;
+}
+.nav-more-menu a { padding: 10px 11px; color: #d8cec5; text-decoration: none; font-size: 13px; }
+.nav-more-menu a:hover, .nav-more-menu a[aria-current='page'] { color: #fff3e8; background: #342321; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-5px) scale(.98); } }
+
+.page-stage { animation: page-stage-in .3s ease both; }
+.page-loading { min-height: 280px; display: grid; place-items: center; color: #b9aaa0; }
+.page-loading::before {
+  content: ''; width: 22px; height: 22px; margin-right: 10px; border: 2px solid #4b312d;
+  border-top-color: #d45b45; border-radius: 50%; animation: loading-spin .8s linear infinite;
+}
+@keyframes page-stage-in { from { opacity: .25; } }
+@keyframes loading-spin { to { transform: rotate(360deg); } }
+::view-transition-old(root) { animation: view-page-out .16s ease both; }
+::view-transition-new(root) { animation: view-page-in .26s .04s ease both; }
+@keyframes view-page-out { to { opacity: 0; transform: translateY(-5px); } }
+@keyframes view-page-in { from { opacity: 0; transform: translateY(8px); } }
+html:has(.reduce-motion)::view-transition-old(root),
+html:has(.reduce-motion)::view-transition-new(root) { animation: none; }
+
+/* One bright action, one passing ember: no permanent neon halo. */
+.result-actions .reset-result.reroll-button {
+  position: relative; isolation: isolate; overflow: hidden; min-width: 194px; min-height: 46px;
+  padding: 11px 18px; color: #fff8eb; background: #ad3125; border: 1px solid #f07652;
+  border-bottom: 3px solid #57150f; box-shadow: 0 4px 14px #0008, inset 0 1px #ffb18b38;
+  text-shadow: 0 1px #5d150e;
+}
+.reroll-button > svg, .reroll-button > span { position: relative; z-index: 2; }
+.reroll-button > svg { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.reroll-button::before {
+  content: ''; position: absolute; z-index: 1; top: -8px; bottom: -8px; left: 0; width: 25px;
+  background: #ffd0a52b; transform: translateX(-60px) skewX(-18deg);
+  animation: reroll-sweep 4.2s ease-in-out infinite;
+}
+.reroll-button::after {
+  content: ''; position: absolute; z-index: 2; left: 12%; right: 12%; bottom: 0; height: 2px;
+  background: #ffc08e; transform-origin: left; animation: reroll-coal 4.2s ease-in-out infinite;
+}
+.reroll-spark {
+  position: absolute; z-index: 3; left: 14%; top: 45%; width: 4px; height: 4px;
+  border-radius: 50%; background: #ffe0a6; opacity: 0; box-shadow: 0 0 7px #ff7848;
+  animation: reroll-spark 4.2s ease-out infinite;
+}
+.reroll-button:hover:not(:disabled) { color: #fff; background: #c43b2c; border-color: #ffb18c; }
+.reroll-button:hover:not(:disabled) > svg { transform: rotate(-180deg); }
+.reroll-button:active:not(:disabled) { transform: translateY(1px) scale(.985); background: #8f251d; }
+.reroll-button:focus-visible { outline-color: #ffd0a5; outline-offset: 4px; }
+@keyframes reroll-sweep {
+  0%, 64% { transform: translateX(-60px) skewX(-18deg); opacity: 0; }
+  69% { opacity: .9; }
+  86%, 100% { transform: translateX(250px) skewX(-18deg); opacity: 0; }
+}
+@keyframes reroll-coal {
+  0%, 64%, 100% { transform: scaleX(.18); opacity: .35; }
+  78% { transform: scaleX(1); opacity: .95; }
+  90% { transform: scaleX(.35); opacity: .45; }
+}
+@keyframes reroll-spark {
+  0%, 70% { opacity: 0; transform: translate(0, 0) scale(.4); }
+  73% { opacity: 1; }
+  86% { opacity: .9; transform: translate(150px, -19px) scale(1); }
+  91%, 100% { opacity: 0; transform: translate(180px, -28px) scale(.1); }
+}
+.effects-off .reroll-button::before, .effects-off .reroll-button::after,
+.effects-off .reroll-spark { animation: none; opacity: 0; }
+.effects-low .reroll-button::before, .effects-low .reroll-button::after,
+.effects-low .reroll-spark { animation-duration: 8s; }
+
+.footer { display: grid; gap: 13px; padding-top: 22px; }
+.footer-nav {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 7px 20px; padding-bottom: 13px;
+  border-bottom: 1px solid #272325;
+}
+.footer-nav a { color: #c4b7ae; text-decoration: none; font-size: 11px; transition: color .16s; }
+.footer-nav a:hover { color: #ffd2bd; text-decoration: underline; text-underline-offset: 4px; }
+.footer-meta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; }
+.footer-meta > span { display: flex; align-items: center; gap: 7px; }
+.footer-meta img { width: 12px; height: 12px; opacity: .65; }
+.footer-meta strong { color: #d6c3b5; font-weight: 600; }
+.footer-meta a { white-space: nowrap; }
+
+@media (hover: hover) {
+  .mode-nav > a { transition: transform .16s, color .17s, background .17s; }
+  .mode-nav > a:hover { transform: translateY(-1px); }
+}
+@media (max-width: 1100px) {
+  .header-inner { flex-wrap: wrap; padding-block: 7px; row-gap: 3px; }
+  .mode-nav { order: 3; width: 100%; justify-content: center; row-gap: 2px; }
+  .top-actions { margin-left: auto; }
+}
+@media (max-width: 620px) {
+  .header-inner { padding-block: 6px; }
+  .mode-nav { justify-content: flex-start; }
+  .mode-nav > a, .nav-more > summary { padding: 7px 9px; font-size: 12px; }
+  .nav-more-menu { position: fixed; top: auto; right: var(--gutter); left: var(--gutter); min-width: 0; transform-origin: top center; }
+  .result-actions .reset-result.reroll-button { width: 100%; justify-content: center; }
+  .reroll-spark { animation-name: reroll-spark-mobile; }
+  .footer-meta { align-items: flex-start; flex-direction: column; }
+  .footer { margin-bottom: 54px; }
+  .footer-nav { gap: 8px 15px; }
+}
+@media (max-width: 400px) {
+  .mode-nav { gap: 2px; justify-content: space-between; }
+  .mode-nav > a, .nav-more > summary { min-height: 34px; padding: 7px 6px; font-size: 11px; }
+}
+@media (max-width: 350px) {
+  .mode-nav > a, .nav-more > summary { padding-inline: 4px; }
+}
+@keyframes reroll-spark-mobile {
+  0%, 70% { opacity: 0; transform: translate(0, 0) scale(.4); }
+  73% { opacity: 1; }
+  86% { opacity: .9; transform: translate(240px, -19px) scale(1); }
+  91%, 100% { opacity: 0; transform: translate(270px, -28px) scale(.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .reroll-button::before, .reroll-button::after, .reroll-spark { animation: none; opacity: 0; }
+}

@@ -52,10 +52,10 @@ internal sealed class MainWindow : Window
         Content = new ScrollViewer { Content = root, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         overlay = new Overlay(cfg);
         Heading("Sweet Client", 30);
-        Line("Совместные испытания · версия 2.0.0");
+        Line("Совместные испытания · версия 2.1.0");
         Label("Сервер комнаты");
         address.Text = cfg.Address;
-        address.ToolTip = "wss://party.example.org/party";
+        address.ToolTip = "https://party.example.org/api/party";
         root.Children.Add(address);
         Label("Одноразовый код с сайта");
         root.Children.Add(code);
@@ -224,8 +224,8 @@ internal sealed class MainWindow : Window
     }
     internal async Task NetworkSmoke(string address, string pairing)
     {
-        if (!Uri.TryCreate(address, UriKind.Absolute, out var uri) || !uri.IsLoopback || uri.Scheme != "ws")
-            throw new ArgumentException("Local smoke server required");
+        if (!Uri.TryCreate(address, UriKind.Absolute, out var uri) || !uri.IsLoopback || uri.Scheme != "http")
+            throw new ArgumentException("Local HTTP smoke server required");
         var connection = link.Connect(address, pairing);
         async Task Until(Func<bool> ok)
         {

@@ -3,11 +3,25 @@ import { useEffect, useState } from 'react'
 export type Settings = { sound: boolean; volume: number; effects: 'off' | 'low' | 'full'; speed: 'normal' | 'fast'; calm: boolean }
 export const defaultSettings: Settings = { sound: false, volume: 35, effects: 'full', speed: 'normal', calm: false }
 
-export function useStored<T>(key: string, initial: T) {
+export function normalizeSettings(value: unknown): Settings {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return { ...defaultSettings }
+  const candidate = value as Partial<Settings>
+  return {
+    sound: typeof candidate.sound === 'boolean' ? candidate.sound : defaultSettings.sound,
+    volume: typeof candidate.volume === 'number' && Number.isFinite(candidate.volume)
+      ? Math.min(100, Math.max(0, candidate.volume)) : defaultSettings.volume,
+    effects: candidate.effects === 'off' || candidate.effects === 'low' || candidate.effects === 'full'
+      ? candidate.effects : defaultSettings.effects,
+    speed: candidate.speed === 'fast' || candidate.speed === 'normal' ? candidate.speed : defaultSettings.speed,
+    calm: typeof candidate.calm === 'boolean' ? candidate.calm : defaultSettings.calm,
+  }
+}
+
+export function useStored<T>(key: string, initial: T, normalize: (value: unknown) => T = value => value as T) {
   const [value, setValue] = useState<T>(() => {
     try {
       const cached = localStorage.getItem(key)
-      return cached ? (JSON.parse(cached) as T) : initial
+      return cached ? normalize(JSON.parse(cached)) : initial
     } catch {
       return initial
     }

@@ -1,7 +1,19 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { existsSync } from 'node:fs'
 import reviewed from '../src/data/categories.json' with { type: 'json' }
 import { areItemsCompatible, validateBuild, heroes, items, itemPools, packResult, pick, randomIndex, roles, rollBuild, totalCost, unpackResult } from '../src/model.ts'
+
+test('all static catalog art is cached locally', () => {
+  for (const entry of [...heroes, ...items]) {
+    const paths = [entry.image, 'portrait' in entry ? entry.portrait : undefined]
+    for (const path of paths) {
+      if (!path) continue
+      assert.ok(!path.startsWith('https://'), `${entry.name}: remote static art ${path}`)
+      assert.ok(existsSync(new URL('../public/' + path, import.meta.url)), `${entry.name}: missing ${path}`)
+    }
+  }
+})
 
 test('all catalog entries are selectable with their exact uniform index', () => {
   for (const pool of [heroes, roles]) {
