@@ -376,23 +376,106 @@
 .charge-art img {
   padding: 18px;
 }
+/* The drum phase is sampled from the server round, not restarted per DOM frame. */
+.party-grid.rolling .track-one img,
+.party-grid.rolling .track-two img,
+.party-hero.rolling .rolling-art,
 .party-role.rolling strong,
 .party-inventory .rolling .rolling-art {
-  animation: drum-step 0.13s ease-out;
+  transform: translateY(var(--drum-y, 0%));
+  opacity: var(--drum-opacity, 1);
 }
-@keyframes drum-step {
-  from {
-    transform: translateY(-28%);
-    opacity: 0.55;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+.party-grid div,
+.party-inventory > div {
+  overflow: hidden;
+}
+.party-hero .rolling-art {
+  transform-origin: 50% 100%;
+}
+.party-role,
+.party-inventory > div {
+  position: relative;
+}
+.party-hero::after,
+.party-role::after,
+.party-inventory > div::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #e7b86a;
+  opacity: 0;
+  pointer-events: none;
+}
+.party-hero::after {
+  z-index: 2;
+}
+.party-player.result-landed,
+.party-grid.result-landed {
+  animation: result-drop 0.42s cubic-bezier(.2, .8, .2, 1);
+}
+.party-player.result-landed .party-hero::after,
+.party-player.result-landed .party-role::after,
+.party-player.result-landed .party-inventory > div::after {
+  animation: result-glow 0.42s ease-out;
+}
+@keyframes result-drop {
+  0% { transform: translateY(-7px); opacity: .72; }
+  55% { transform: translateY(2px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes result-glow {
+  0% { opacity: 0; }
+  38% { opacity: .78; }
+  100% { opacity: 0; }
+}
+.reduce-motion .party-grid.rolling img,
+.reduce-motion .party-hero.rolling .rolling-art,
+.reduce-motion .party-role.rolling strong,
+.reduce-motion .party-inventory .rolling .rolling-art,
+.effects-off .party-grid.rolling img,
+.effects-off .party-hero.rolling .rolling-art,
+.effects-off .party-role.rolling strong,
+.effects-off .party-inventory .rolling .rolling-art,
+.effects-low .party-grid.rolling img,
+.effects-low .party-hero.rolling .rolling-art,
+.effects-low .party-role.rolling strong,
+.effects-low .party-inventory .rolling .rolling-art {
+  transform: none !important;
+  opacity: 1 !important;
+}
+.reduce-motion .party-player.result-landed,
+.reduce-motion .party-grid.result-landed,
+.effects-off .party-player.result-landed,
+.effects-off .party-grid.result-landed,
+.effects-low .party-player.result-landed,
+.effects-low .party-grid.result-landed,
+.reduce-motion .party-player.result-landed .party-hero::after,
+.reduce-motion .party-player.result-landed .party-role::after,
+.reduce-motion .party-player.result-landed .party-inventory > div::after,
+.effects-off .party-player.result-landed .party-hero::after,
+.effects-off .party-player.result-landed .party-role::after,
+.effects-off .party-player.result-landed .party-inventory > div::after,
+.effects-low .party-player.result-landed .party-hero::after,
+.effects-low .party-player.result-landed .party-role::after,
+.effects-low .party-player.result-landed .party-inventory > div::after {
+  animation: none !important;
+}
+.effects-off .party-space .rolling {
+  box-shadow: none;
 }
 @media (prefers-reduced-motion: reduce) {
+  .party-grid.rolling img,
+  .party-hero.rolling .rolling-art,
   .party-role.rolling strong,
   .party-inventory .rolling .rolling-art {
-    animation: none;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .party-player.result-landed,
+  .party-grid.result-landed,
+  .party-player.result-landed .party-hero::after,
+  .party-player.result-landed .party-role::after,
+  .party-player.result-landed .party-inventory > div::after {
+    animation: none !important;
   }
 }

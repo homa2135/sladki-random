@@ -99,17 +99,33 @@ try {
   await Promise.all([button(a, 'Я готов').click(), button(b, 'Я готов').click()])
   await ready(a)
   for (const [name, signal] of [
-    ['Зарандомить героев', '.party-grid .track-one'],
+    ['Зарандомить героев', '.party-grid.rolling .track-one'],
     ['Зарандомить позиции', '.party-role.rolling'],
     ['Зарандомить билды', '.party-inventory .rolling'],
   ]) {
+    const builds = name.includes('билды')
+    if (builds) {
+      await b.emulateMedia({ reducedMotion: 'reduce' })
+      await b.waitForFunction(() => document.querySelector('.app')?.classList.contains('reduce-motion'))
+    }
     await button(a, name).click()
     await Promise.all([a, b].map((p) => p.locator(signal).first().waitFor()))
-    if (name.includes('билды')) {
+    const styled = name.includes('героев') ? a.locator('.party-grid') : a.locator(signal).first()
+    assert.match(await styled.evaluate((node) => node.style.getPropertyValue('--drum-y')), /%$/, 'server-phase drum offset')
+    if (builds) {
       assert.equal(await b.locator(signal).count(), 12)
+      assert.equal(await b.locator('.party-inventory .rolling .rolling-art').first().evaluate((node) => getComputedStyle(node).transform), 'none')
       await b.screenshot({ path: dir + '/rolling.png' })
     }
     await a.waitForFunction(() => !document.querySelector('.party-toolbar .primary')?.disabled)
+    if (builds) {
+      await a.locator('.party-player.result-landed').first().waitFor()
+      assert.equal(await button(a, name).isEnabled(), true, 'landing must not extend the round lock')
+      await a.screenshot({ path: dir + '/landing.png' })
+      await a.waitForFunction(() => !document.querySelector('.result-landed'))
+      await b.emulateMedia({ reducedMotion: 'no-preference' })
+      await b.waitForFunction(() => !document.querySelector('.app')?.classList.contains('reduce-motion'))
+    }
   }
   await Promise.all([a, b].map((p) => p.getByRole('heading', { name: 'Пати готово к матчу' }).waitFor()))
   const previous = await snapshot(a)
@@ -125,6 +141,9 @@ try {
   await b.getByRole('heading', { name: 'Пати готово к матчу' }).waitFor()
   assert.deepEqual((await snapshot(b))[0], previous[0])
   assert.deepEqual(await snapshot(a), await snapshot(b))
+  await b.reload()
+  await b.getByRole('heading', { name: 'Пати готово к матчу' }).waitFor()
+  assert.equal(await b.locator('.result-landed').count(), 0, 'a restored finished round must not replay landing')
   await b.context().setOffline(true)
   await b.locator('.party-online').filter({ hasText: 'Связь потеряна' }).waitFor()
   await b.context().setOffline(false)

@@ -194,7 +194,7 @@ export default function App() {
           <section className="roster-section"><Roster query={query} setQuery={setQuery} preview={preview} onInspect={inspect} onRoll={rollHero} spinning={spinning} /></section>}
       </div>
       {visitedParty.current && <div hidden={!partyVisible} className="page-stage party-stage">
-        <Suspense fallback={<p className="page-loading">Загрузка пати…</p>}><Party key={partyIdentity.current || 'party'} mode={mode} navigate={(next) => { location.hash = next }} /></Suspense>
+        <Suspense fallback={<p className="page-loading">Загрузка пати…</p>}><Party key={partyIdentity.current || 'party'} mode={mode} reduced={reduced} effects={settings.effects} navigate={(next) => { location.hash = next }} /></Suspense>
       </div>}
       {isInfoMode(mode) && <Suspense fallback={<p className="page-loading">Открываем раздел…</p>}>
         <InfoPage key={mode} page={mode} />

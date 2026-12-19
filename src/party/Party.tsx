@@ -4,6 +4,7 @@ import { copyText } from '../clipboard'
 import { useParty, invite, type PartyConnection } from './connection'
 import { HeroGrid, PlayerCard, useRoundTime } from './Round'
 import { debuffs, type Kind, type Room } from '../../shared/party'
+import type { Settings } from '../preferences'
 import './party.css'
 
 const release = 'https://github.com/homa2135/sladki-random/releases'
@@ -112,7 +113,12 @@ function ClientPanel({ c }: { c: PartyConnection }) {
     </section>
   )
 }
-export function Party({ mode, navigate }: { mode: string; navigate: (mode: string) => void }) {
+export function Party({ mode, navigate, reduced, effects }: {
+  mode: string
+  navigate: (mode: string) => void
+  reduced: boolean
+  effects: Settings['effects']
+}) {
   const c = useParty(),
     { room: r, send } = c
   const [nickname, setNick] = useState(() => localStorage.getItem('sweet-nickname') || ''),
@@ -125,7 +131,8 @@ export function Party({ mode, navigate }: { mode: string; navigate: (mode: strin
   const [settings, setSettings] = useState(false)
   const m = r?.members.find((p) => p.id === c.me),
     host = r?.host === c.me
-  const animation = useRoundTime(r?.round || null, c.offset)
+  const samples = reduced || effects === 'off' ? 4 : effects === 'low' ? 15 : 30
+  const animation = useRoundTime(r?.round || null, c.offset, samples)
   const completed =
     !!r &&
     r.members.length === 2 &&
@@ -386,6 +393,9 @@ export function Party({ mode, navigate }: { mode: string; navigate: (mode: strin
                   round={r.round}
                   frame={animation.frame}
                   progress={animation.progress}
+                  phase={animation.phase}
+                  landing={animation.landing && !!r.round?.targets.includes(p.id)}
+                  onLanded={animation.finishLanding}
                 />
               ))}
               {r.members.length < 2 && (
@@ -402,6 +412,8 @@ export function Party({ mode, navigate }: { mode: string; navigate: (mode: strin
                 players={r.members.filter((p) => r.round!.targets.includes(p.id))}
                 frame={animation.frame}
                 active={animation.active}
+                phase={animation.phase}
+                landing={animation.landing}
               />
             )}
             <div className="party-toolbar">
