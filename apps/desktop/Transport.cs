@@ -4,7 +4,6 @@ using System.IO;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
-using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -203,7 +202,7 @@ internal sealed class Transport : IDisposable
             var newMember = msg.GetProperty("member").GetString() ?? "";
             if (!Guid.TryParse(newMember, out _) || !Regex.IsMatch(newRoom, "^[A-Z2-9]{6}$"))
                 throw new IOException("Некорректная сессия.");
-            if (data.TryGetProperty("token", out var value)) token = value.GetString() ?? "";
+            if (data.TryGetProperty("token", out var tokenValue)) token = tokenValue.GetString() ?? "";
             if (!Regex.IsMatch(token, "^[A-Za-z0-9_-]{43}$"))
                 throw new IOException("Некорректная сессия.");
             Member = newMember;
@@ -224,8 +223,8 @@ internal sealed class Transport : IDisposable
         else if (token != "" && (msg.GetProperty("member").GetString() != Member ||
                                  msg.GetProperty("room").GetString() != Room))
             return true;
-        if (kind == "party.state" && data.TryGetProperty("revision", out var value))
-            revision = value.GetInt64();
+        if (kind == "party.state" && data.TryGetProperty("revision", out var revisionValue))
+            revision = revisionValue.GetInt64();
         var copy = msg.Clone();
         Raise(() => Message?.Invoke(copy));
         return true;
