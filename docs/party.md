@@ -235,10 +235,10 @@ Dota 2. Архив предназначен для x64 и распростран
 «О проекте» устойчиво рисует 30 кадров/с на desktop и 24 на mobile при 60 Гц rAF, без long tasks;
 это не замер физических устройств.
 
-Windows/.NET: [Actions run 50466721400](https://github.com/homa2135/sladki-random/actions/runs/50466721400)
-для коммита `7eda8cf` прошёл `dotnet publish` win-x64, `--smoke` и `tests/windows-network.mjs`
-с реальной привязкой, включением и обменом испытания по HTTP. Демосцена: 89 кадров, 47 мс CPU
-за секундный интервал простоя и 152 МиБ working set. Это показатели runner, а не FPS в Dota 2.
+Windows/.NET: [Actions run 50467938021](https://github.com/homa2135/sladki-random/actions/runs/50467938021)
+для коммита `ea42acf` прошёл `dotnet publish` win-x64, `--smoke` и `tests/windows-network.mjs`
+с реальной привязкой, включением и обменом испытания по HTTP. Демосцена: 74 кадра, 16 мс CPU
+за секундный интервал простоя и 149,6 МиБ working set. Это показатели runner, а не FPS в Dota 2.
 
 Остаются внешние шаги: публикация Release 2.1 (CI-артефакт ещё не является релизом), развёртывание
 Docker/Caddy на публичном VPS с настоящим TLS и проверка на физических телефонах/ПК и в Dota 2.
