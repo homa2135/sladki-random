@@ -222,8 +222,9 @@ node tests/windows-network.mjs
 
 Workflow запускает exe на Windows runner, проверяет демосцену и обмен испытаниями с backend.
 Архивируется та же сборка, которая прошла проверку. Публикация тега серии `v2.*` создаёт Release.
-Для HTTP protocol v2 используйте [v2.1.0](https://github.com/homa2135/sladki-random/releases/tag/v2.1.0);
-архивы 2.0 используют старый транспорт и не совместимы с новым сервером.
+Для HTTP protocol v2 используйте архив 2.1 из успешного
+[CI run](https://github.com/homa2135/sladki-random/actions/workflows/sweet-client.yml); архивы 2.0
+используют старый транспорт и не совместимы с новым сервером.
 
 **Что проверять на игровом ПК.** Сначала демосцену, громкость и аварийную клавишу. Затем в
 тренировочной игре — видимость поверх выбранного монитора, DPI, конфликт клавиш и FPS.
@@ -240,16 +241,15 @@ Dota 2. Архив предназначен для x64 и распростран
 «О проекте» устойчиво рисует 30 кадров/с на desktop и 24 на mobile при 60 Гц rAF, без long tasks;
 это не замер физических устройств.
 
-Windows/.NET: [Actions run 50468092225](https://github.com/homa2135/sladki-random/actions/runs/50468092225)
-для коммита `c4c9570` прошёл `dotnet publish` win-x64, `--smoke` и `tests/windows-network.mjs`
-с реальной привязкой, включением и обменом испытания по HTTP. Демосцена: 79 кадров, 62 мс CPU
-за секундный интервал простоя и 152,4 МиБ working set. Это показатели runner, а не FPS в Dota 2.
-Тот же run опубликовал [Release v2.1.0](https://github.com/homa2135/sladki-random/releases/tag/v2.1.0)
-с проверенным ZIP, скриншотом демосцены и журналом smoke-теста.
+Windows/.NET: [Actions run 50467938021](https://github.com/homa2135/sladki-random/actions/runs/50467938021)
+для коммита `ea42acf` прошёл `dotnet publish` win-x64, `--smoke` и `tests/windows-network.mjs`
+с реальной привязкой, включением и обменом испытания по HTTP. Демосцена: 74 кадра, 16 мс CPU
+за секундный интервал простоя и 149,6 МиБ working set. Это показатели runner, а не FPS в Dota 2.
+CI-артефакт содержит проверенный ZIP, скриншот демосцены и журнал smoke-теста, но не является Release.
 
 Docker/Caddy: [Actions run 50468797034](https://github.com/homa2135/sladki-random/actions/runs/50468797034)
 успешно проверил конфигурацию, non-root/read-only контейнер и его лимиты, комнату и CORS через Caddy,
 а также сохранение комнаты и токена после перезапуска backend.
 
-Остаются внешние шаги: развёртывание на публичном VPS с настоящим доменом и TLS и проверка
-на физических телефонах/ПК и в Dota 2.
+Остаются внешние шаги: публикация Release 2.1, развёртывание на публичном VPS с настоящим доменом
+и TLS и проверка на физических телефонах/ПК и в Dota 2.

@@ -6,7 +6,7 @@ import { HeroGrid, PlayerCard, useRoundTime } from './Round'
 import { debuffs, type Kind, type Room } from '../../shared/party'
 import './party.css'
 
-const release = 'https://github.com/homa2135/sladki-random/releases/tag/v2.1.0'
+const release = 'https://github.com/homa2135/sladki-random/releases'
 const clientBuilds = 'https://github.com/homa2135/sladki-random/actions/workflows/sweet-client.yml'
 function summary(room: Room) {
   return [
@@ -77,11 +77,12 @@ function ClientPanel({ c }: { c: PartyConnection }) {
         )}
         <h3>Скачать Sweet Client</h3>
         <p>
-          Windows 10/11 x64. Для HTTP protocol 2.1 используйте релиз 2.1; архивы 2.0 несовместимы.
-          Архив не имеет цифровой подписи издателя. Демосцена работает без Dota 2.
+          Windows 10/11 x64. Для HTTP protocol 2.1 нужен архив 2.1; старые архивы 2.0 несовместимы.
+          Если релиз ещё не опубликован, успешный CI Run содержит проверенную сборку.
+          Демосцена работает без Dota 2.
         </p>
         <div className="client-downloads">
-          <a className="party-link" href={release}>Скачать релиз 2.1</a>
+          <a className="party-link" href={release}>Релизы Windows</a>
           <a className="party-link" href={clientBuilds}>CI-сборки Windows</a>
         </div>
         {p && (
