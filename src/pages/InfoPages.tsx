@@ -2,6 +2,7 @@ import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import { heroes, itemPools, patch, roles, slotLabels } from '../model'
 import { Icon } from '../components/Icon'
 import type { InfoMode } from '../routes'
+import type { Settings } from '../preferences'
 import { RevengeComposition } from './Revenge'
 import './pages.css'
 
@@ -53,10 +54,10 @@ function FaqPage() {
   </article>
 }
 
-function AboutPage() {
+function AboutPage({ reduced, effects }: { reduced: boolean; effects: Settings['effects'] }) {
   return <article className="info-page about-page">
     <Hero eyebrow="О проекте" title="Сделано из упрямства" lead="Один проигранный матч стал причиной создать инструмент, в котором хаос хотя бы честный." />
-    <RevengeComposition />
+    <RevengeComposition reduced={reduced} effects={effects} />
     <Section title="Как это начиналось" className="story-grid">
       <div className="story-copy reveal">
         <p>Сладкий рандом начался не с большого плана, а с раздражения после низкой приоритетной очереди. Хотелось не просто пожаловаться, а превратить случайность в общий ритуал: герой, роль и сборка решаются один раз — и можно наконец играть.</p>
@@ -187,7 +188,11 @@ function ContactsPage() {
   </article>
 }
 
-export default function InfoPage({ page }: { page: InfoMode }) {
+export default function InfoPage({ page, reduced, effects }: {
+  page: InfoMode
+  reduced: boolean
+  effects: Settings['effects']
+}) {
   useEffect(() => {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
     const previous = meta?.content
@@ -195,7 +200,7 @@ export default function InfoPage({ page }: { page: InfoMode }) {
     return () => { if (meta && previous) meta.content = previous }
   }, [page])
   if (page === 'faq') return <FaqPage />
-  if (page === 'about') return <AboutPage />
+  if (page === 'about') return <AboutPage reduced={reduced} effects={effects} />
   if (page === 'guide') return <GuidePage />
   if (page === 'updates') return <UpdatesPage />
   return <ContactsPage />

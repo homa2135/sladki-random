@@ -31,12 +31,7 @@ async function open(page, route) {
     !(button.getAttribute('aria-label') || button.getAttribute('title') || button.textContent.trim())).length)
   assert.equal(unnamed, 0)
 }
-
-try {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 960 } })
-  const page = await context.newPage()
-  page.on('pageerror', (error) => errors.push(error.message))
-  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
+async function countRevengeDraws(page) {
   await page.addInitScript(() => {
     window.__revengeDraws = 0
     const clear = CanvasRenderingContext2D.prototype.clearRect
@@ -45,6 +40,17 @@ try {
       return clear.apply(this, args)
     }
   })
+}
+async function animationTime(locator) {
+  return locator.evaluate((node) => node.getAnimations()[0]?.currentTime ?? null)
+}
+
+try {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 960 } })
+  const page = await context.newPage()
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
+  await countRevengeDraws(page)
 
   await open(page, 'faq')
   assert.equal(await page.locator('.faq-item').count(), 9)
@@ -67,15 +73,29 @@ try {
   assert.ok(drawFps >= 24 && drawFps <= 32, `desktop scene should sustain about 30 fps, got ${drawFps}`)
   assert.ok(await scene.locator('canvas').evaluate((canvas) => canvas.width > 0 && canvas.height > 0))
   assert.ok(+(await scene.locator('.revenge-smile').evaluate((node) => getComputedStyle(node).opacity)) > .2)
+  const smileTime = await animationTime(scene.locator('.revenge-smile'))
+  const flameTime = await animationTime(scene.locator('.revenge-flames i').first())
+  const quoteTime = await animationTime(scene.locator('.revenge-quote > span').first())
+  assert.equal(typeof smileTime, 'number', 'smile entrance is running')
+  assert.equal(typeof flameTime, 'number', 'flame animation is running')
+  assert.equal(typeof quoteTime, 'number', 'quote entrance is running')
+  assert.equal(await scene.locator('.revenge-flames i').first().evaluate((node) => getComputedStyle(node).filter), 'none')
   await scene.screenshot({ path: output + '/revenge-desktop.png' })
   await page.setViewportSize({ width: 1440, height: 500 })
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
   await page.waitForTimeout(350)
   assert.equal(await scene.evaluate((node) => node.classList.contains('is-active')), false, 'canvas pauses off screen')
+  assert.equal(await scene.evaluate((node) => node.classList.contains('is-seen')), true, 'entrance state survives leaving viewport')
+  assert.equal(await scene.locator('.revenge-smile').evaluate((node) => getComputedStyle(node).animationPlayState), 'paused')
+  assert.equal(await scene.locator('.revenge-flames i').first().evaluate((node) => getComputedStyle(node).animationPlayState), 'paused')
   await page.setViewportSize({ width: 1440, height: 960 })
   await scene.scrollIntoViewIfNeeded()
   await page.waitForTimeout(150)
   assert.equal(await scene.evaluate((node) => node.classList.contains('is-active')), true)
+  // CSS pause/resume clears startTime in Chromium; currentTime is the continuity signal.
+  assert.ok(await animationTime(scene.locator('.revenge-smile')) >= smileTime, 'smile must not restart on re-entry')
+  assert.ok(await animationTime(scene.locator('.revenge-flames i').first()) >= flameTime, 'flames must resume without jerking')
+  assert.ok(await animationTime(scene.locator('.revenge-quote > span').first()) >= quoteTime, 'quote must not restart on re-entry')
 
   await open(page, 'guide')
   assert.equal(await page.locator('.mechanics-table tbody tr').count(), 6)
@@ -97,6 +117,58 @@ try {
   await page.getByRole('heading', { name: expected.contacts, exact: true }).waitFor()
   await page.waitForTimeout(400)
   await context.close()
+
+  for (const [effects, calm] of [['off', false], ['low', false], ['full', true]]) {
+    const settingsContext = await browser.newContext({
+      viewport: { width: 1000, height: 800 }, deviceScaleFactor: 2,
+    })
+    const settingsPage = await settingsContext.newPage()
+    settingsPage.on('pageerror', (error) => errors.push(error.message))
+    await countRevengeDraws(settingsPage)
+    await settingsPage.addInitScript((value) => {
+      try { localStorage.setItem('sweet-settings', JSON.stringify(value)) } catch { /* storage can be unavailable */ }
+    }, { effects, calm })
+    await open(settingsPage, 'about')
+    const settingsScene = settingsPage.locator('.revenge')
+    await settingsScene.scrollIntoViewIfNeeded()
+    await settingsPage.waitForFunction(() => document.querySelector('.revenge')?.classList.contains('is-seen'))
+    await settingsPage.waitForTimeout(120)
+    assert.equal(await settingsPage.locator('.app').evaluate((node, value) => node.classList.contains(`effects-${value}`), effects), true)
+    assert.equal(await settingsPage.locator('.app').evaluate((node) => node.classList.contains('reduce-motion')), calm)
+    if (effects === 'low') {
+      await settingsPage.waitForFunction(() => document.querySelector('.revenge')?.classList.contains('is-active'))
+      assert.equal(await settingsScene.locator('.revenge-flames i').nth(1).evaluate((node) => getComputedStyle(node).display), 'none')
+      assert.ok(await settingsScene.locator('canvas').evaluate((canvas) =>
+        canvas.width <= canvas.parentElement.getBoundingClientRect().width * 1.25 + 1), 'low effects caps canvas DPR')
+      await settingsPage.evaluate(() => { window.__revengeDraws = 0 })
+      await settingsPage.waitForTimeout(350)
+      assert.ok(await settingsPage.evaluate(() => window.__revengeDraws > 0), 'low effects keeps a lightweight canvas')
+    } else {
+      assert.equal(await settingsScene.evaluate((node) => node.classList.contains('is-active')), false)
+      assert.equal(await settingsScene.locator('.revenge-smile').evaluate((node) => getComputedStyle(node).animationName), 'none')
+      assert.equal(await settingsScene.locator('.revenge-quote > span').first().evaluate((node) => getComputedStyle(node).opacity), '1')
+      if (effects === 'off') assert.equal(await settingsScene.locator('.revenge-flames').evaluate((node) => getComputedStyle(node).display), 'none')
+      await settingsPage.evaluate(() => { window.__revengeDraws = 0 })
+      await settingsPage.waitForTimeout(300)
+      assert.equal(await settingsPage.evaluate(() => window.__revengeDraws), 0, `${effects}/${calm} stops the canvas`)
+    }
+    await settingsContext.close()
+  }
+
+  const mobileMotion = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+  const movingMobile = await mobileMotion.newPage()
+  movingMobile.on('pageerror', (error) => errors.push(error.message))
+  await open(movingMobile, 'about')
+  const mobileScene = movingMobile.locator('.revenge')
+  await mobileScene.scrollIntoViewIfNeeded()
+  await movingMobile.waitForFunction(() => document.querySelector('.revenge')?.classList.contains('is-active'))
+  await movingMobile.waitForTimeout(1400)
+  assert.ok(+(await mobileScene.locator('.revenge-smile').evaluate((node) => getComputedStyle(node).opacity)) > .2)
+  assert.equal(await mobileScene.locator('.revenge-quote > span').first().evaluate((node) => getComputedStyle(node).opacity), '1')
+  assert.equal(await mobileScene.locator('.revenge-flames i').first().evaluate((node) => getComputedStyle(node).animationPlayState), 'running')
+  await noOverflow(movingMobile)
+  await movingMobile.screenshot({ path: output + '/about-390-motion.png', fullPage: true })
+  await mobileMotion.close()
 
   for (const width of [360, 390, 768]) {
     const mobile = await browser.newContext({ viewport: { width, height: 844 }, isMobile: width < 500, hasTouch: width < 500, reducedMotion: 'reduce' })

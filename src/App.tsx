@@ -197,7 +197,7 @@ export default function App() {
         <Suspense fallback={<p className="page-loading">Загрузка пати…</p>}><Party key={partyIdentity.current || 'party'} mode={mode} reduced={reduced} effects={settings.effects} navigate={(next) => { location.hash = next }} /></Suspense>
       </div>}
       {isInfoMode(mode) && <Suspense fallback={<p className="page-loading">Открываем раздел…</p>}>
-        <InfoPage key={mode} page={mode} />
+        <InfoPage key={mode} page={mode} reduced={reduced} effects={settings.effects} />
       </Suspense>}
       <Footer />
     </main>

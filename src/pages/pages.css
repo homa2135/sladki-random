@@ -41,17 +41,24 @@
 }
 .revenge::after { content: ''; position: absolute; z-index: 4; inset: 0; pointer-events: none; border: 1px solid #120b0b; box-shadow: inset 0 0 45px 15px #050405; }
 .revenge-canvas { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.revenge-smile { position: absolute; z-index: 1; inset: 13% -5% -20%; opacity: 0; transform: scale(.93); transform-origin: center; pointer-events: none; }
+.revenge-smile { position: absolute; z-index: 1; inset: auto -5% 0; height: 42%; opacity: .26; transform-origin: 50% 100%; pointer-events: none; }
+.revenge:not(.is-seen) .revenge-smile { opacity: 0; transform: translateY(8px) scale(.96); }
 .revenge-smile svg { width: 100%; height: 100%; }
-.smile-aura { fill: #3b080b; stroke: #6e1215; stroke-width: 4; opacity: .42; }
+.smile-aura { fill: #3b080b; stroke: #6e1215; stroke-width: 4; opacity: .36; }
 .smile-mouth { fill: #050405; stroke: #a82c25; stroke-width: 6; }
-.smile-teeth { fill: #c7ae95; stroke: #2a1515; stroke-width: 2; opacity: .58; }
-.smile-lower-teeth { fill: #9d8270; stroke: #2a1515; stroke-width: 2; opacity: .42; }
-.smile-cut { fill: none; stroke: #d04332; stroke-width: 4; opacity: .65; }
-.revenge.is-active .revenge-smile { animation: smile-appear 5.5s .25s ease-out forwards; }
-@keyframes smile-appear { 0% { opacity: 0; transform: scale(.93); } 45% { opacity: .1; } 100% { opacity: .42; transform: scale(1); } }
-.revenge-flames { position: absolute; z-index: 2; inset: 13% 2% 9%; pointer-events: none; }
-.revenge-flames i { position: absolute; bottom: -15px; left: var(--x); width: 27px; height: 66px; opacity: 0; background: #8f1b12; clip-path: polygon(55% 0%, 66% 26%, 64% 43%, 83% 30%, 78% 58%, 94% 52%, 82% 82%, 64% 100%, 30% 98%, 10% 78%, 14% 54%, 30% 36%, 38% 52%, 34% 26%); filter: blur(.6px); transform-origin: 50% 100%; }
+.smile-teeth { fill: #c7ae95; stroke: #2a1515; stroke-width: 2; opacity: .46; }
+.smile-lower-teeth { fill: #9d8270; stroke: #2a1515; stroke-width: 2; opacity: .34; }
+.smile-cut { fill: none; stroke: #d04332; stroke-width: 4; opacity: .5; }
+.revenge.is-seen .revenge-smile { animation: smile-appear 1.15s cubic-bezier(.2, .75, .2, 1) both; animation-play-state: paused; }
+.revenge.is-active .revenge-smile { animation-play-state: running; }
+@keyframes smile-appear {
+  0% { opacity: 0; transform: translateY(8px) scale(.96); }
+  55% { opacity: .3; transform: translateY(-2px) scale(1.01); }
+  100% { opacity: .26; transform: translateY(0) scale(1); }
+}
+.revenge-flames { position: absolute; z-index: 2; inset: 20% 2% 7%; pointer-events: none; }
+.revenge-flames i { position: absolute; bottom: -15px; left: var(--x); width: 27px; height: 66px; opacity: .2; background: linear-gradient(to top, #6e140f, #b82f1b 62%, #e36b35); clip-path: polygon(55% 0%, 66% 26%, 64% 43%, 83% 30%, 78% 58%, 94% 52%, 82% 82%, 64% 100%, 30% 98%, 10% 78%, 14% 54%, 30% 36%, 38% 52%, 34% 26%); transform-origin: 50% 100%; }
+.revenge:not(.is-seen) .revenge-flames i { opacity: 0; }
 .revenge-flames i:nth-child(3n) { width: 34px; height: 86px; }
 .revenge-flames i:nth-child(4n) { height: 46px; }
 .revenge-flames i::after { content: ''; position: absolute; inset: 35% 20% 0; background: #d74a24; clip-path: inherit; opacity: .62; }
@@ -62,16 +69,18 @@
 .revenge-flames i:nth-child(14) { left: auto; right: -8px; top: 20%; }
 .revenge-flames i:nth-child(15) { left: auto; right: 2%; top: 47%; }
 .revenge-flames i:nth-child(16) { left: auto; right: -5px; top: 72%; }
-.revenge.is-active .revenge-flames i { animation: flame-dance var(--duration) var(--delay) ease-in-out infinite; }
+.revenge.is-seen .revenge-flames i { animation: flame-dance var(--duration) var(--delay) ease-in-out infinite; animation-play-state: paused; }
+.revenge.is-active .revenge-flames i { animation-play-state: running; }
 @keyframes flame-dance {
-  0%, 100% { opacity: .13; transform: translateY(8px) scale(.72, .8) rotate(-4deg); }
-  42% { opacity: .52; transform: translateY(-13px) scale(1.04, 1.25) rotate(5deg); }
-  72% { opacity: .27; transform: translateY(-4px) scale(.86, 1.05) rotate(-2deg); }
+  0%, 100% { opacity: .18; transform: translateY(5px) scale(.86, .92) rotate(-2deg); }
+  25% { opacity: .42; transform: translateY(-5px) scale(.96, 1.08) rotate(2deg); }
+  50% { opacity: .28; transform: translateY(-10px) scale(1.02, 1.16) rotate(-1deg); }
+  75% { opacity: .46; transform: translateY(-4px) scale(.92, 1.02) rotate(2deg); }
 }
 .revenge-copy {
-  position: absolute; z-index: 3; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 45px 22px 52px; text-align: center; pointer-events: none;
-  background: radial-gradient(ellipse at center, #050405ed 0%, #050405b8 43%, transparent 73%);
+  position: absolute; z-index: 3; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: 9% 22px 38%; text-align: center; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 30%, #050405ed 0%, #050405b8 43%, transparent 73%);
 }
 .revenge-kicker { margin-bottom: 22px; color: #d78b70; font-size: 10px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
 .revenge-copy blockquote { margin: 0; max-width: 1050px; }
@@ -79,9 +88,10 @@
 .revenge-quote > span { display: block; }
 .revenge-quote > span:nth-child(2) { color: #e7c5ac; }
 .revenge-quote .revenge-last { color: #ff8a68; font-size: 1.12em; }
-.revenge.is-active .revenge-quote > span { animation: quote-line-in .75s cubic-bezier(.2, .75, .2, 1) both; }
-.revenge.is-active .revenge-quote > span:nth-child(2) { animation-delay: .18s; }
-.revenge.is-active .revenge-quote > span:nth-child(3) { animation-delay: .36s; }
+.revenge.is-seen .revenge-quote > span { animation: quote-line-in .75s cubic-bezier(.2, .75, .2, 1) both; animation-play-state: paused; }
+.revenge.is-seen .revenge-quote > span:nth-child(2) { animation-delay: .18s; }
+.revenge.is-seen .revenge-quote > span:nth-child(3) { animation-delay: .36s; }
+.revenge.is-active .revenge-quote > span { animation-play-state: running; }
 @keyframes quote-line-in { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
 .revenge-caption { display: flex; align-items: center; gap: 13px; margin-top: 27px; color: #c3927e; font-size: 9px; font-weight: 600; letter-spacing: .28em; }
 .revenge-caption i { width: 4px; height: 4px; background: #8e2b22; transform: rotate(45deg); }
@@ -190,13 +200,14 @@
   .faq-item summary { padding: 15px; font-size: 13px; }
   .faq-answer { padding: 0 15px 16px; }
   .revenge { height: 550px; margin-bottom: 38px; }
-  .revenge-copy { padding: 60px 13px; }
+  .revenge-copy { padding: 8% 13px 36%; }
   .revenge-kicker { font-size: 8px; letter-spacing: .17em; }
   .revenge-quote { gap: 9px; font-size: clamp(31px, 9.4vw, 45px); line-height: 1.01; }
   .revenge-caption { gap: 8px; font-size: 7px; letter-spacing: .18em; }
-  .revenge-flames { inset: 18% -3% 12%; }
+  .revenge-flames { inset: auto 4% 5%; height: 28%; }
   .revenge-flames i { width: 20px; height: 51px; }
-  .revenge-smile { inset: 10% -28% -4%; }
+  .revenge-flames i:nth-child(n+11) { display: none; }
+  .revenge-smile { inset: auto -18% 0; height: 38%; }
   .story-timeline li { grid-template-columns: 1fr; gap: 5px; }
   .role-guide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .developer-strip > a { margin-left: 0; }
@@ -207,9 +218,18 @@
   .contact-monogram { flex-basis: 67px; width: 67px; height: 67px; font-size: 45px; }
   .contact-links > a { padding: 14px; }
 }
+.effects-off .revenge-flames { display: none; }
+.effects-off .revenge-smile { opacity: .22 !important; transform: none !important; animation: none !important; }
+.effects-off .revenge-quote > span { opacity: 1; transform: none; animation: none !important; }
+.effects-low .revenge-flames i:nth-child(even) { display: none; }
+.effects-low .revenge-canvas { opacity: .55; }
+.effects-low .revenge-smile { animation-duration: 2s; }
+.reduce-motion .revenge-smile { opacity: .24 !important; transform: none !important; animation: none !important; }
+.reduce-motion .revenge-flames i { opacity: .2 !important; transform: none !important; animation: none !important; }
+.reduce-motion .revenge-quote > span { opacity: 1; transform: none; animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .reveal, .faq-answer { animation: none; opacity: 1; transform: none; }
-  .revenge-smile { opacity: .2; transform: none; animation: none !important; }
-  .revenge-flames i, .revenge.is-active .revenge-flames i { opacity: .24; animation: none !important; }
-  .revenge-quote > span, .revenge.is-active .revenge-quote > span { opacity: 1; transform: none; animation: none !important; }
+  .revenge-smile { opacity: .24 !important; transform: none !important; animation: none !important; }
+  .revenge-flames i { opacity: .2 !important; transform: none !important; animation: none !important; }
+  .revenge-quote > span { opacity: 1; transform: none; animation: none !important; }
 }

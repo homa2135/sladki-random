@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
+import type { Settings } from '../preferences'
 
 type Particle = {
   x: number; y: number; vx: number; vy: number; size: number;
@@ -8,7 +9,10 @@ type Particle = {
 const quote = 'Однажды я попал в ЛП и решил отомстить Габену, создав этот сайт'
 
 /** A pausable, low-DPR canvas scene: CSS handles typography and flame silhouettes. */
-export function RevengeComposition() {
+export function RevengeComposition({ reduced: calm, effects }: {
+  reduced: boolean
+  effects: Settings['effects']
+}) {
   const section = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
 
@@ -21,7 +25,8 @@ export function RevengeComposition() {
     const canvasElement = surface
     const ctx = context
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    let reduced = motion.matches
+    const low = effects === 'low' && !calm
+    let reduced = calm || effects === 'off' || motion.matches
     let visible = false
     let width = 1
     let height = 1
@@ -54,7 +59,9 @@ export function RevengeComposition() {
     }
 
     function seed() {
-      const count = Math.round(Math.min(52, Math.max(20, width / 22)))
+      const count = Math.round(low
+        ? Math.min(28, Math.max(12, width / 28))
+        : Math.min(52, Math.max(20, width / 22)))
       particles = Array.from({ length: count }, (_, index) => {
         const particle: Particle = {
           x: 0, y: 0, vx: 0, vy: 0, size: 1, life: 1, maxLife: 1,
@@ -101,7 +108,7 @@ export function RevengeComposition() {
       const bounds = element.getBoundingClientRect()
       width = Math.max(1, bounds.width)
       height = Math.max(1, bounds.height)
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
+      const ratio = Math.min(window.devicePixelRatio || 1, low ? 1.25 : 1.5)
       canvasElement.width = Math.round(width * ratio)
       canvasElement.height = Math.round(height * ratio)
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
@@ -110,8 +117,8 @@ export function RevengeComposition() {
     }
 
     function sync() {
-      element.classList.toggle('is-active', visible)
       const shouldRun = visible && !document.hidden && !reduced
+      element.classList.toggle('is-active', shouldRun)
       if (shouldRun && !frame) {
         previous = performance.now()
         frame = requestAnimationFrame(animate)
@@ -125,11 +132,12 @@ export function RevengeComposition() {
     function animate(time: number) {
       frame = 0
       if (!visible || document.hidden || reduced) return
-      // 24 fps on phones and 30 fps elsewhere is sufficient for slow smoke and embers.
+      // Slow particles do not need a full-rate canvas, especially in low-effects mode.
       // Keep the remainder instead of resetting the clock: on a 60 Hz display a
       // plain 33.33 ms threshold can otherwise collapse 30 fps to 20 fps.
       const elapsed = time - previous
-      const interval = 1000 / (width < 600 ? 24 : 30)
+      const fps = low ? (width < 600 ? 18 : 24) : (width < 600 ? 24 : 30)
+      const interval = 1000 / fps
       if (elapsed < interval) {
         frame = requestAnimationFrame(animate)
         return
@@ -141,12 +149,13 @@ export function RevengeComposition() {
     }
 
     const intersection = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) element.classList.add('is-seen')
       visible = entry.isIntersecting
       sync()
     }, { rootMargin: '120px' })
     const resizeObserver = new ResizeObserver(resize)
     const visibility = () => sync()
-    const preference = () => { reduced = motion.matches; sync() }
+    const preference = () => { reduced = calm || effects === 'off' || motion.matches; sync() }
     intersection.observe(element)
     resizeObserver.observe(element)
     document.addEventListener('visibilitychange', visibility)
@@ -160,7 +169,7 @@ export function RevengeComposition() {
       motion.removeEventListener('change', preference)
       if (frame) cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [calm, effects])
 
   return <section className="revenge" ref={section} aria-labelledby="revenge-title">
     <canvas className="revenge-canvas" ref={canvas} aria-hidden="true" />
