@@ -1,0 +1,76 @@
+name: Verify Party Server
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'apps/server/**'
+      - 'shared/**'
+      - 'src/model.ts'
+      - 'src/data/game.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tests/http-client.mjs'
+      - 'tests/party-container.mjs'
+      - '.github/workflows/party-server.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      COMPOSE_FILE: apps/server/compose.yml
+      PARTY_DOMAIN: http://localhost
+      PARTY_ORIGINS: http://localhost:3000,https://homa2135.github.io
+      PARTY_TEST_ORIGIN: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Validate Compose and Caddy configuration
+        run: |
+          docker compose -f "$COMPOSE_FILE" config --quiet
+          docker run --rm -e PARTY_DOMAIN="$PARTY_DOMAIN" \
+            -v "$PWD/apps/server/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - name: Start isolated party and proxy
+        run: docker compose -f "$COMPOSE_FILE" --profile caddy up -d --build
+      - name: Wait for HTTP health through Caddy
+        run: |
+          for attempt in {1..60}; do
+            if curl -fsS http://localhost/api/party/health; then exit 0; fi
+            sleep 2
+          done
+          docker compose -f "$COMPOSE_FILE" --profile caddy ps
+          docker compose -f "$COMPOSE_FILE" --profile caddy logs --no-color
+          exit 1
+      - name: Verify non-root sandbox and resource limits
+        run: |
+          container=$(docker compose -f "$COMPOSE_FILE" ps -q party)
+          test "$(docker compose -f "$COMPOSE_FILE" exec -T party id -u)" != "0"
+          test "$(docker inspect "$container" --format '{{.HostConfig.ReadonlyRootfs}}')" = "true"
+          test "$(docker inspect "$container" --format '{{.HostConfig.Memory}}')" = "268435456"
+          test "$(docker inspect "$container" --format '{{.HostConfig.NanoCpus}}')" = "500000000"
+          test "$(docker inspect "$container" --format '{{.HostConfig.PidsLimit}}')" = "128"
+          docker inspect "$container" --format 'user={{.Config.User}} read_only={{.HostConfig.ReadonlyRootfs}} memory={{.HostConfig.Memory}} cpu={{.HostConfig.NanoCpus}} pids={{.HostConfig.PidsLimit}} capabilities={{.HostConfig.CapDrop}}'
+      - name: Exercise rooms and CORS through Caddy
+        run: node tests/party-container.mjs exercise http://localhost/api/party /tmp/party-container.json
+      - name: Restart backend and resume the persisted room
+        run: |
+          docker compose -f "$COMPOSE_FILE" restart party
+          for attempt in {1..30}; do
+            if curl -fsS http://localhost/api/party/health >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/party-container.mjs resume http://localhost/api/party /tmp/party-container.json
+      - name: Report container logs on failure
+        if: failure()
+        run: docker compose -f "$COMPOSE_FILE" --profile caddy logs --no-color
+      - name: Remove isolated containers and volumes
+        if: always()
+        run: docker compose -f "$COMPOSE_FILE" --profile caddy down -v --remove-orphans
