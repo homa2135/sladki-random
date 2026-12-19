@@ -312,8 +312,24 @@ export function useParty() {
       const command = type === 'party.create'
         ? commandPacket('party.create', '', '', data as Params<'party.create'>, identity.current, 0, 0)
         : commandPacket('party.join', '', '', data as Params<'party.join'>, identity.current, 0, 0)
-      const reply = await request(address, '/command', command, gen, 10_000)
-      if (generation.current !== gen) return
+      let reply: Reply | undefined
+      let failures = 0
+      while (generation.current === gen && !reply) {
+        try {
+          reply = await request(address, '/command', command, gen, 10_000)
+        } catch (cause) {
+          if (generation.current !== gen) return
+          const status = cause instanceof RequestError ? cause.status : 0
+          const retryable = !(cause instanceof z.ZodError) &&
+            (status === 0 || status === 408 || status === 429 || status >= 500)
+          if (!retryable || failures >= 4) throw cause
+          failures++
+          setStatus(`Связь потеряна · повтор ${failures}/4`)
+          await pause(Math.min(2_000, 250 * 2 ** (failures - 1)))
+        }
+      }
+      // The packet is created once: a retry has the same ID and cannot reroll twice.
+      if (generation.current !== gen || !reply) return
       processReply(reply, address, gen)
       if (auth.current) void run(address, gen)
       else throw Error('Сервер не создал сессию.')

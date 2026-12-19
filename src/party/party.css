@@ -289,6 +289,12 @@
 .party-link {
   display: inline-block;
 }
+.client-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
 .pair-controls {
   margin-top: 16px;
 }

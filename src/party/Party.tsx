@@ -7,6 +7,7 @@ import { debuffs, type Kind, type Room } from '../../shared/party'
 import './party.css'
 
 const release = 'https://github.com/homa2135/sladki-random/releases'
+const clientBuilds = 'https://github.com/homa2135/sladki-random/actions/workflows/sweet-client.yml'
 function summary(room: Room) {
   return [
     room.name,
@@ -76,12 +77,14 @@ function ClientPanel({ c }: { c: PartyConnection }) {
         )}
         <h3>Скачать Sweet Client</h3>
         <p>
-          Windows 10/11 x64. Для HTTP protocol 2.1 нужен релиз 2.1; старые архивы 2.0 несовместимы.
+          Windows 10/11 x64. Для HTTP protocol 2.1 нужен архив 2.1; старые архивы 2.0 несовместимы.
+          Если релиз ещё не опубликован, успешный CI Run содержит проверенную сборку.
           Демосцена работает без Dota 2.
         </p>
-        <a className="party-link" href={release}>
-          Открыть релизы для Windows
-        </a>
+        <div className="client-downloads">
+          <a className="party-link" href={release}>Релизы Windows</a>
+          <a className="party-link" href={clientBuilds}>CI-сборки Windows</a>
+        </div>
         {p && (
           <div className="pair-controls">
             <button onClick={() => send('client.code', {})}>Подключить Sweet Client</button>

@@ -94,7 +94,9 @@ export function packet(type: string, room: string, member: string, data: object 
     type,
     room,
     member,
-    data: data as Record<string, unknown>,
+    // Rooms keep mutating after an event is queued. Snapshot JSON data so live
+    // outboxes and idempotent cached replies cannot change retroactively.
+    data: structuredClone(data) as Record<string, unknown>,
   }
 }
 

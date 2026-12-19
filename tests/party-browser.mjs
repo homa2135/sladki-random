@@ -30,6 +30,7 @@ const contexts = await Promise.all(
 )
 const [a, b] = await Promise.all(contexts.map((c) => c.newPage()))
 const errors = []
+let expectedAborts = 0
 for (const p of [a, b]) {
   p.on('pageerror', (err) => errors.push(err.message))
   p.on('console', (message) => {
@@ -38,6 +39,10 @@ for (const p of [a, b]) {
     // Offline recovery is deliberate; optional Steam videos may be unavailable
     // in the sandbox. Application errors and missing same-origin assets are not ignored.
     if (text.includes('ERR_INTERNET_DISCONNECTED')) return
+    if (expectedAborts > 0 && text.includes('ERR_FAILED')) {
+      expectedAborts--
+      return
+    }
     if (url.startsWith('https://cdn.fastly.steamstatic.com/') && text.includes('Failed to load resource')) return
     errors.push(text)
   })
@@ -66,8 +71,24 @@ try {
   await box.fill(host)
   await a.getByLabel('Название пати').fill('Вечерний стак')
   await a.screenshot({ path: dir + '/entry.png' })
+  let dropCreate = true, processedCreate = false
+  await a.route('**/api/party/command', async (route) => {
+    const type = route.request().postDataJSON()?.command?.type
+    if (dropCreate && type === 'party.create') {
+      dropCreate = false
+      const response = await route.fetch()
+      processedCreate = response.ok()
+      await response.body()
+      expectedAborts++
+      await route.abort('failed')
+      return
+    }
+    await route.continue()
+  })
   await button(a, 'Создать пати').click()
   await a.locator('.room-code').waitFor()
+  assert.equal(processedCreate, true, 'the first create reached the server before its response was dropped')
+  await a.unroute('**/api/party/command')
   await button(a, 'Скопировать приглашение').click()
   const invitation = await a.evaluate(() => navigator.clipboard.readText())
   assert.ok(invitation.includes('#party/'))
@@ -169,7 +190,7 @@ try {
   }
   assert.deepEqual(errors, [])
   console.log(
-    'Two independent browsers: invite, ready, synchronized rounds, reroll, reload, offline recovery, export, mobile, pairing, leave/rejoin, close and invitation switching passed; console clean.',
+    'Two independent browsers: lost-create retry, invite, ready, synchronized rounds, reroll, reload, offline recovery, export, mobile, pairing, leave/rejoin, close and invitation switching passed; console clean.',
   )
 } finally {
   await browser.close()

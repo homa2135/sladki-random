@@ -8,7 +8,7 @@ import { serve } from '../apps/server/index.ts'
 import { Store } from '../apps/server/rooms.ts'
 import { HttpClient } from './http-client.mjs'
 import { items, validateBuild } from '../src/model.ts'
-import { commandPacket } from '../shared/party.ts'
+import { commandPacket, type Packet } from '../shared/party.ts'
 
 test('HTTP long-poll room, idempotency, scoped pairing, consent, receipts, reconnect and durable cooldown', async (t) => {
   const path = join(mkdtempSync(join(tmpdir(), 'sweet-party-')), 'store.json')
@@ -163,9 +163,104 @@ test('room state and both sessions survive a real backend restart', async (t) =>
   }
 })
 
-test('trusted proxy addresses are explicit, per-client and validated', async () => {
+test('host controls migrate even while the former host desktop stays online', async () => {
+  const server = serve({ host: '127.0.0.1', port: 0, origins: [], pollMs: 20, onlineMs: 100, hostMigrationMs: 150 })
+  await once(server.server, 'listening')
+  const url = 'http://127.0.0.1:' + (server.server.address() as { port: number }).port + '/api/party'
+  const clients: HttpClient[] = []
+  const connect = () => {
+    const client = new HttpClient(url)
+    clients.push(client)
+    return client
+  }
+  try {
+    const host = connect(), guest = connect(), desk = connect()
+    await host.command('party.create', { nickname: 'Host', name: 'Migration' })
+    await host.wait('session.ok')
+    await guest.command('party.join', { nickname: 'Guest', code: host.auth.room })
+    await guest.wait('session.ok')
+    await host.command('client.code', {})
+    const pairing = (await host.wait('client.code')).data
+    await desk.command('client.claim', { code: String(pairing.code) })
+    await desk.wait('client.pending')
+    const confirmation = await host.wait('client.confirmation')
+    await host.command('client.confirm', { request: String(confirmation.data.request) })
+    await desk.wait('session.ok')
+    await desk.state((room) => room.members.find((person) => person.id === host.auth.member)?.client)
+    const formerHost = host.auth.member
+    await host.close() // Network loss, not party.leave; the paired desktop remains.
+    const migrated = await guest.state((room) => room.host === guest.auth.member)
+    const previous = migrated.members.find((person) => person.id === formerHost)
+    assert.equal(previous.web, false)
+    assert.equal(previous.client, true)
+    assert.equal(await guest.command('party.close'), 200)
+    await desk.wait('session.ended')
+  } finally {
+    await Promise.all(clients.map((client) => client.close()))
+    server.close()
+    server.server.closeAllConnections()
+  }
+})
+
+test('cached replies require the same command and a credential after claim', async () => {
+  const server = serve({ host: '127.0.0.1', port: 0, origins: [], pollMs: 20 })
+  await once(server.server, 'listening')
+  try {
+    const port = (server.server.address() as { port: number }).port
+    const post = (path: string, payload: object) => fetch(`http://127.0.0.1:${port}/api/party${path}`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload),
+    })
+    const client = crypto.randomUUID()
+    const create = commandPacket('party.create', '', '', { name: 'Replay', nickname: 'Owner' }, client, 0, 0)
+    let response = await post('/command', create)
+    assert.equal(response.status, 200)
+    const created = await response.json()
+    const session = created.messages.find((message: Packet) => message.type === 'session.ok')
+    assert.ok(session)
+    const credential = String(session.data.token)
+
+    // Before the credential is used, an exact retry can recover a lost response.
+    response = await post('/command', create)
+    assert.equal(response.status, 200)
+    assert.deepEqual(await response.json(), created)
+
+    const ready = commandPacket('party.ready', session.room, session.member, { enabled: false },
+      client, created.cursor, created.revision, credential)
+    response = await post('/command', ready)
+    assert.equal(response.status, 200)
+    const readyReply = await response.json()
+
+    response = await post('/command', create)
+    assert.equal(response.status, 401, 'client ID alone cannot reopen a used credential')
+    response = await post('/command', { ...create, token: credential })
+    assert.equal(response.status, 200)
+    assert.deepEqual(await response.json(), created)
+
+    const withoutToken = Object.fromEntries(Object.entries(ready).filter(([key]) => key !== 'token'))
+    response = await post('/command', withoutToken)
+    assert.equal(response.status, 401, 'cached room events require a token')
+    response = await post('/command', {
+      ...ready, command: { ...ready.command, data: { enabled: true } },
+    })
+    assert.equal(response.status, 409, 'the same ID cannot change the command body')
+
+    response = await post('/poll', {
+      v: 2, client, cursor: readyReply.cursor, revision: 0,
+      room: session.room, member: session.member, token: credential, at: Date.now(),
+    })
+    assert.equal(response.status, 200)
+    const polled = await response.json()
+    const state = polled.messages.find((message: Packet) => message.type === 'party.state')?.data
+    assert.equal(state.members[0].ready, false)
+  } finally {
+    server.close()
+    server.server.closeAllConnections()
+  }
+})
+
+test('trusted proxy addresses and CORS origins are explicit and validated', async () => {
   for (const trustProxy of [false, true]) {
-    const server = serve({ host: '127.0.0.1', port: 0, origins: [], trustProxy, pollMs: 20 })
+    const server = serve({ host: '127.0.0.1', port: 0, origins: ['https://allowed.example'], trustProxy, pollMs: 20 })
     await once(server.server, 'listening')
     try {
       const port = (server.server.address() as { port: number }).port
@@ -184,6 +279,16 @@ test('trusted proxy addresses are explicit, per-client and validated', async () 
         })
         assert.equal(invalid.status, 400)
         assert.match((await invalid.json()).error.message, /X-Forwarded-For/)
+        const forbidden = await fetch(`http://127.0.0.1:${port}/api/party/command`, {
+          method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://evil.example' }, body: '{}',
+        })
+        assert.equal(forbidden.status, 403)
+        assert.equal(forbidden.headers.get('access-control-allow-origin'), null)
+        const allowed = await fetch(`http://127.0.0.1:${port}/api/party/command`, {
+          method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://allowed.example' }, body: '{}',
+        })
+        assert.equal(allowed.status, 400)
+        assert.equal(allowed.headers.get('access-control-allow-origin'), 'https://allowed.example')
       }
     } finally {
       server.close()

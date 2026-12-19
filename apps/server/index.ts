@@ -13,6 +13,7 @@ const API_PATH = '/api/party'
 const ONLINE_MS = 45_000
 const POLL_MS = 20_000
 const MAX_BODY = 16_384
+const MAX_REPLIES = 2_048
 const CRITICAL = new Set([
   'party.create', 'party.join', 'party.leave', 'party.close', 'party.settings',
   'party.transfer', 'party.kick', 'party.reset', 'party.confirm', 'random.start',
@@ -56,7 +57,8 @@ type Waiter = {
 }
 type Auth = { entry: Entry; who: Member; kind: 'web' | 'desk' }
 type DispatchResult = { dirty?: Entry; durable?: boolean }
-type CachedReply = { at: number; status: number; body: object }
+type ReplyBody = { v: number; at: number; cursor: number; revision: number; messages: Packet[] }
+type CachedReply = { at: number; status: number; body: ReplyBody; fingerprint: string }
 
 class HttpError extends Error {
   readonly status: number
@@ -74,20 +76,19 @@ export function serve(opts: {
   apiPath?: string
   pollMs?: number
   onlineMs?: number
+  hostMigrationMs?: number
   trustProxy?: boolean
 }) {
   const apiPath = opts.apiPath || API_PATH
   const pollMs = opts.pollMs ?? POLL_MS
   const onlineMs = opts.onlineMs ?? ONLINE_MS
+  const hostMigrationMs = opts.hostMigrationMs ?? 30_000
   const store = new Store(opts.path)
   const peers = new Map<string, Peer>()
   const pairs = new Map<string, Pair>()
   const waiters = new Set<Waiter>()
   const replies = new Map<string, CachedReply>()
   const limits = new Map<string, { n: number; until: number }>()
-  const offline = new Map<string, number>()
-  for (const entry of store.entries.values())
-    for (const person of entry.state.members) offline.set(person.id, Date.now())
 
   function limit(key: string, max: number) {
     const now = Date.now()
@@ -106,7 +107,7 @@ export function serve(opts: {
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer',
       Vary: 'Origin',
-      ...(origin ? { 'Access-Control-Allow-Origin': origin } : {}),
+      ...(origin && opts.origins.includes(origin) ? { 'Access-Control-Allow-Origin': origin } : {}),
     }
   }
 
@@ -208,8 +209,6 @@ export function serve(opts: {
       who.armed = false
       deliveriesChanged = interrupt(entry, who, 'Клиент отключился')
     }
-    if (who.web || who.client) offline.delete(who.id)
-    else if (!offline.has(who.id)) offline.set(who.id, Date.now())
     return before !== `${who.web}:${who.client}:${who.armed}` || deliveriesChanged
   }
 
@@ -271,7 +270,6 @@ export function serve(opts: {
     const room = entry.state
     room.members = room.members.filter((person) => person !== who)
     delete entry.credentials[who.id]
-    offline.delete(who.id)
     room.reset = null
     room.round = null
     if (!room.members.length) store.entries.delete(room.code)
@@ -328,6 +326,9 @@ export function serve(opts: {
       entry.credentials[person.id] = { web: digest(credentialValue), desk: '' }
       authenticate(entry.state.code, person.id, credentialValue, peer)
       queue(peer, 'session.ok', { token: credentialValue })
+      // Until the credential is used, the same private client ID may recover a
+      // lost create/join response. Authenticated replays require the token below.
+      peer.claim = true
       return { dirty: entry, durable: true }
     }
 
@@ -509,14 +510,32 @@ export function serve(opts: {
     if (input.command.type === 'session.resume' && typeof input.command.data.token === 'string')
       input.token = input.command.data.token
     const replayKey = `${peer.id}:${input.command.id}`
+    const fingerprint = JSON.stringify(input.command)
     const cached = replies.get(replayKey)
     if (cached) {
-      // A retry may be the first request after a network interruption. Restore
-      // presence without executing the command a second time.
-      if (input.token && input.command.type !== 'client.claim') {
+      if (cached.fingerprint !== fingerprint)
+        throw new HttpError(409, 'Повтор команды с другими данными.')
+      const type = input.command.type
+      if (type === 'client.claim') {
+        if (!peer.claim) throw new HttpError(401, 'Нужен токен сессии.')
+      } else if (type === 'party.create' || type === 'party.join') {
+        const session = cached.body.messages.find((message) => message.type === 'session.ok')
+        if (!session) throw new HttpError(401, 'Нужен токен сессии.')
+        if (input.token) {
+          authenticate(session.room, session.member, input.token, peer)
+          peer.claim = false
+        } else if (!peer.claim || peer.entry?.state.code !== session.room || peer.who?.id !== session.member) {
+          // A client ID alone must not reopen a credential after it was used.
+          throw new HttpError(401, 'Нужен токен сессии.')
+        }
+      } else {
+        // Cached room snapshots and events are just as sensitive as a live poll.
+        if (!input.token) throw new HttpError(401, 'Нужен токен сессии.')
         authenticate(input.command.room, input.command.member, input.token, peer)
         peer.claim = false
       }
+      // A retry may be the first request after a network interruption. Restore
+      // presence without executing the command a second time.
       peer.seen = Date.now()
       json(req, res, cached.status, cached.body)
       return
@@ -543,7 +562,9 @@ export function serve(opts: {
       revision: peer.entry?.state.revision ?? input.revision,
       messages,
     }
-    replies.set(replayKey, { at: Date.now(), status: 200, body: response })
+    replies.set(replayKey, { at: Date.now(), status: 200, body: response, fingerprint })
+    // Map preserves insertion order; bound replay memory independently of the time cleanup.
+    if (replies.size > MAX_REPLIES) replies.delete(replies.keys().next().value!)
     json(req, res, 200, response)
   }
 
@@ -639,8 +660,10 @@ export function serve(opts: {
       const room = entry.state
       const next = room.members.find((person) => person.web)
       let dirty = false
-      if (next && next.id !== room.host && !room.members.some((person) => person.id === room.host && (person.web || person.client)) &&
-        now - (offline.get(room.host) ?? entry.touched) > 30_000) {
+      // Administrative commands are web-only. A remaining desktop peer must not
+      // prevent another online browser from inheriting an absent host's controls.
+      if (next && next.id !== room.host && !room.members.some((person) => person.id === room.host && person.web) &&
+        now - entry.touched > hostMigrationMs) {
         room.host = next.id
         dirty = true
       }
