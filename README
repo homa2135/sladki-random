@@ -44,6 +44,8 @@ npm run dev -- --port 3000 --strictPort
   браузера: приглашение, синхронизацию, offline recovery, rejoin и мобильную вёрстку.
 - `npm run test:pages` проверяет все новые разделы, навигацию, reduced motion,
   статический кадр и остановку canvas вне экрана.
+- Workflow **Verify Party Server** запускает Docker/Caddy и проверяет комнату, CORS,
+  ограничения контейнера и восстановление после перезапуска через `tests/party-container.mjs`.
 
 Перед браузерными проверками поднимите сайт на порту 3000. Можно указать `TEST_URL`
 или `CHROMIUM_PATH`. Если системного Chromium нет, установите его командой

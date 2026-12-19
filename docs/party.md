@@ -126,6 +126,11 @@ Caddy получает сертификат и передаёт HTTP-запро�
 `PARTY_TRUST_PROXY=false`, иначе клиент сможет подменить заголовок. Без Docker этот параметр
 по умолчанию выключен; включайте его только для своего доверенного reverse proxy.
 
+[Workflow Verify Party Server](https://github.com/homa2135/sladki-random/actions/workflows/party-server.yml)
+проверяет Compose и Caddyfile, запускает изолированные контейнеры на Ubuntu runner, создаёт комнату
+через Caddy, сверяет CORS и ограничения контейнера, перезапускает backend и восстанавливает сессию.
+Это проверка образов и HTTP-конфигурации, а не развёртывание на вашем VPS или проверка публичного TLS.
+
 Compose хранит комнаты в named volume `/data`, сертификаты Caddy — в отдельном volume.
 Контейнер backend работает от `node`, с read-only rootfs, временным `/tmp`, без capabilities,
 с лимитами 256 МиБ памяти и 0.5 CPU. Node heap ограничен 96 МиБ. Эти лимиты нужно учитывать
@@ -242,5 +247,9 @@ Windows/.NET: [Actions run 50468092225](https://github.com/homa2135/sladki-rando
 Тот же run опубликовал [Release v2.1.0](https://github.com/homa2135/sladki-random/releases/tag/v2.1.0)
 с проверенным ZIP, скриншотом демосцены и журналом smoke-теста.
 
-Остаются внешние шаги: развёртывание Docker/Caddy на публичном VPS с настоящим TLS и проверка
+Docker/Caddy: [Actions run 50468797034](https://github.com/homa2135/sladki-random/actions/runs/50468797034)
+успешно проверил конфигурацию, non-root/read-only контейнер и его лимиты, комнату и CORS через Caddy,
+а также сохранение комнаты и токена после перезапуска backend.
+
+Остаются внешние шаги: развёртывание на публичном VPS с настоящим доменом и TLS и проверка
 на физических телефонах/ПК и в Dota 2.
