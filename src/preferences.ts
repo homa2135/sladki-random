@@ -40,7 +40,7 @@ export function useSystemReducedMotion() {
   return reduced
 }
 
-type Cue = 'hover' | 'tick' | 'start' | 'lock' | 'finish'
+type Cue = 'hover' | 'tick' | 'start' | 'lock' | 'finish' | 'revenge'
 let audio: AudioContext | undefined
 let lastClick = 0
 const voices = new Set<OscillatorNode>()
@@ -64,7 +64,7 @@ export function sound(settings: Settings, cue: Cue) {
     const envelope = audio.createGain()
     const [frequency, end, length] = {
       hover: [350, 190, .035], tick: [230, 120, .043], start: [135, 47, .24],
-      lock: [255, 54, .23], finish: [310, 80, .38],
+      lock: [255, 54, .23], finish: [310, 80, .38], revenge: [105, 34, 1.15],
     }[cue]
     oscillator.type = quiet ? 'triangle' : 'sine'
     oscillator.frequency.setValueAtTime(frequency, start)

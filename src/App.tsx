@@ -1,4 +1,3 @@
-import { About } from './components/About'
 import { lazy, Suspense, useCallback, useMemo, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Background, Drawer, Footer, Header, Steps } from './components/Chrome'
@@ -10,6 +9,7 @@ import { heroes, packResult, resultText, unpackResult, type Hero, type HistoryEn
 import { defaultSettings, silence, sound, useStored, useSystemReducedMotion } from './preferences'
 import { useSession } from './session'
 
+const About = lazy(() => import('./components/About').then(module => ({ default: module.About })))
 const Party = lazy(() => import('./party/Party').then(module => ({ default: module.Party })))
 function currentMode() {
   const mode = location.hash.slice(1).split(/[/?]/)[0]
@@ -159,7 +159,7 @@ export default function App() {
         onShare={typeof navigator.share === 'function' ? share : undefined} saving={saving} /> :
         <section className="roster-section"><Roster query={query} setQuery={setQuery} preview={preview} onInspect={inspect} onRoll={()=>rollHero()} onAll={()=>rollHero(true)} onSelect={session.newHero} spinning={spinning} /></section>}
       </div>}
-      {mode==='about' && <About/>}
+      {mode==='about' && <Suspense fallback={<p>Загрузка истории…</p>}><About reduced={reduced} settings={settings}/></Suspense>}
       {visitedParty.current && <div hidden={mode==='solo'|| mode==='about'}><Suspense fallback={<p>Загрузка пати…</p>}><Party settingsAudio={settings} mode={mode} navigate={next=>{location.hash=next}}/></Suspense></div>}
       <Footer />
     </main>

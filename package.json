@@ -14,7 +14,8 @@
     "party:check": "tsc --noEmit -p apps/server/tsconfig.json",
     "party:browser": "node tests/party-browser.mjs",
     "test:v3": "node tests/solo-v3.mjs",
-    "sample": "node scripts/sample.mjs --protect"
+    "sample": "node scripts/sample.mjs --protect",
+    "test:revenge": "node tests/revenge.mjs"
   },
   "dependencies": {
     "motion": "^15.0.1",

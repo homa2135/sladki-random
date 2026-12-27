@@ -1,4 +1,6 @@
-import { asset, heroes, itemPools, roles } from '../model'
+import { RevengeComposition } from './Revenge'
+import type { Settings } from '../preferences'
+import { heroes, itemPools, roles } from '../model'
 import { Icon } from './Icon'
 
 const questions = [
@@ -15,12 +17,13 @@ const steps = [
   ['dice','Крутите инвентарь','Шесть слотов. Закрепите удачную сборку замком.'],
   ['sword','Идите за победой','Соберите пати и проверьте идею в матче.'],
 ] as const
-export function About(){
+export function About({ reduced, settings }: { reduced:boolean; settings:Settings }){
   return <article className="about">
-    <header style={{backgroundImage:`linear-gradient(90deg,#0d0e10 3%,#120c0cc9 40%,transparent),url(${asset('assets/party-lobby.webp')})`}}>
+    <header className="about-intro">
       <h1>Сладкий рандом</h1><p>Когда привычная Дота надоела.</p>
       <strong>{heroes.length} героев · {new Set(itemPools.flat()).size} предмета · {roles.length} позиций</strong>
     </header>
+    <RevengeComposition reduced={reduced} settings={settings}/>
     <section><h2>Что это вообще такое?</h2>
       <p>Если рука сама тянется к привычному пику, отдайте выбор случаю. Сегодня вы пятёрка на Антимаге, а завтра идёте в мид на Crystal Maiden с Divine Rapier. Как выиграть с таким набором — решать вам.</p>
     </section>

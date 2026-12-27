@@ -1,0 +1,46 @@
+.about .revenge {
+  max-width:none; isolation:isolate; position:relative; overflow:hidden; container-type:inline-size;
+  background:#040305; aspect-ratio:1859/846; border-bottom:1px solid #6b291c;
+}
+.revenge-smile {position:absolute;inset:auto 0 0;width:100%;aspect-ratio:1859/846;pointer-events:none}
+.revenge-smile img,.revenge-smile canvas {position:absolute;inset:0;width:100%;height:100%}
+.revenge.loading img {visibility:hidden}
+.revenge-copy {position:absolute;left:5%;top:46%;transform:translateY(-50%);text-shadow:0 2px 12px #000}
+.about .revenge h2 {
+  display:flex;align-items:center;gap:12px;margin:0 0 2.2cqw;
+  font:600 clamp(10px,1.05cqw,13px)/1.4 'Golos Text',sans-serif;
+  letter-spacing:.19em;text-transform:uppercase;color:#dfa479;
+}
+.revenge h2::before {content:'';width:30px;height:1px;background:#ca5136}
+.revenge-quote {
+  margin:0;color:#ffefdd;text-transform:uppercase;letter-spacing:-.025em;
+  font:700 3.54cqw/1.26 var(--heading)
+}
+.revenge-quote span {display:block}
+.revenge-quote span:last-child {font-size:1.27em;color:#ff714a}
+.revenge-caption {display:flex;align-items:center;gap:1.45cqw;color:#ce9a84;letter-spacing:.3em;
+  margin-top:2.7cqw;font-size:clamp(10px,1.02cqw,12px);font-weight:600}
+.revenge-caption i {width:5px;height:5px;transform:rotate(45deg);background:#c9442b}
+.revenge:not(.still) :is(.revenge-quote span,.revenge-caption) {opacity:0}
+.revenge-controls {display:flex;position:absolute;bottom:12px;right:14px;gap:4px}
+.revenge-controls button {display:grid;place-items:center;background:#100b0bcb;border:1px solid #75463288;color:#eed7c2;width:38px;height:38px}
+.revenge-controls button:hover {background:#582116;border-color:#bf6c49}
+.revenge-controls svg {width:16px;height:16px}
+.about .about-intro {padding:0 0 24px;display:grid;grid-template-columns:1fr auto;align-items:end;border:0}
+.about .about-intro h1 {font-size:clamp(36px,4.5vw,60px)}
+.about .about-intro p {grid-row:2;margin:5px 0 0;font-size:clamp(15px,1.4vw,18px)}
+.about .about-intro strong {grid-area:1/2/3/3;font-size:13px;font-weight:400}
+@media(max-width:760px){
+  .about .about-intro {display:block;padding-bottom:16px}
+  .about .about-intro h1 {font-size:clamp(29px,9vw,46px)}
+  .about .about-intro strong {display:block;margin-top:8px;font-size:12px}
+  .about .revenge {aspect-ratio:1/1.43}
+  .revenge-smile {width:166%;left:auto;right:2%;bottom:3%;mask-image:linear-gradient(transparent,#000 20%,#000 90%,transparent)}
+  .revenge-copy {top:8%;left:0;right:0;text-align:center;transform:none}
+  .about .revenge h2 {justify-content:center;letter-spacing:.12em;font-size:clamp(10px,2.6cqw,14px);margin-bottom:5cqw}
+  .revenge h2::before {display:none}
+  .revenge-quote {font-size:6.94cqw}
+  .revenge-caption {margin-top:5cqw;gap:3cqw;justify-content:center;letter-spacing:.17em;font-size:clamp(9px,2.5cqw,14px)}
+  .revenge-controls {bottom:6px;right:8px}
+  .revenge-controls button {width:42px;height:42px}
+}
