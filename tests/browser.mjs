@@ -193,7 +193,7 @@ try {
   await page.locator('.history-entry').last().click()
   await heading(page, 'Ты готов к матчу')
   assert.deepEqual(await selectedItems(page), buildExpected)
-  await page.getByRole('button', { name: 'Зарандомить всё заново' }).click()
+  await page.getByRole('button', { name: 'Выбрать другого героя' }).click()
   assert.equal(await page.getByTestId('role-result').count(), 0)
   await startHero(page)
   await page.getByRole('button', { name: 'Новый рандом' }).click()
@@ -202,7 +202,7 @@ try {
   assert.equal(errors.length, 0, errors.join('\n'))
   await context.close()
 
-  const preparedSizes = [[1920, 1080], [1600, 900], [1440, 900], [1366, 768], [1024, 768], [768, 1024], [390, 844], [360, 800]]
+  const preparedSizes = [[320, 568], [430, 932], [2560, 1440], [1920, 1080], [1600, 900], [1440, 900], [1366, 768], [1024, 768], [768, 1024], [390, 844], [360, 800]]
   const hero = snapshot.heroes.find(hero => hero.key === 'keeper_of_the_light')
   const layoutItems = ['travel_boots_2', 'monkey_king_bar', 'silver_edge', 'radiance', 'ultimate_scepter', 'heavens_halberd']
     .map(key => snapshot.items.find(item => item.key === key))
@@ -235,8 +235,9 @@ try {
       await viewport.locator('.item-popover-open').waitFor()
       await viewport.getByRole('button', { name: 'Закрыть подсказку' }).filter({ visible: true }).click()
       assert.equal(await viewport.locator('.item-popover-open').count(), 0)
-      await viewport.getByRole('button', { name: 'Зарандомить всё заново' }).click()
-      await startHero(viewport)
+      await viewport.getByRole('button', { name: 'Выбрать другого героя' }).click()
+      await viewport.getByRole('button', { name: 'Зарандомить героя', exact: true }).tap()
+      assert.equal(await viewport.locator('.skip').count(),0)
       await heading(viewport, 'Герой выбран')
       await viewport.getByRole('button', { name: 'Зарандомить роль' }).tap()
       await viewport.getByRole('button', { name: 'Зарандомить билд' }).tap()

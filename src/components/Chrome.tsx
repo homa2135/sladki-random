@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { asset, gold, patch, totalCost, type Result } from '../model'
-import type { Settings } from '../preferences'
+import { asset, gold, totalCost, type Result } from '../model'
+import { defaultSettings, type Settings } from '../preferences'
 import { Icon } from './Icon'
 import { Art } from './Art'
 
@@ -13,7 +13,7 @@ export function Header({ mode, settings, onSound, onSettings, onHistory, onReset
         <span className="brand-mark"><img src={asset('assets/dota.svg')} alt="Dota 2" /></span>
         <strong>Сладкий рандом</strong>
       </div>
-      <nav className="mode-nav" aria-label="Режим">{[['solo','Одиночный рандом'],['party','Пати'],['challenges','Испытания']].map(([key,title])=><a key={key} href={'#'+key} aria-current={mode===key?'page':undefined}>{title}</a>)}</nav>
+      <nav className="mode-nav" aria-label="Режим">{[['solo','Одиночный рандом'],['party','Пати'],['challenges','Испытания'],['about','О нас']].map(([key,title])=><a key={key} href={'#'+key} aria-current={mode===key?'page':undefined}>{title}</a>)}</nav>
       <div className="top-actions">
         {onReset && <button className="subtle-button top-reset" aria-label="Новый рандом" onClick={onReset}><Icon name="reset" /><span>Новый рандом</span></button>}
         <button className="icon-button" aria-label="История" title="История" onClick={onHistory}><Icon name="history" /></button>
@@ -39,7 +39,7 @@ export function Steps({ stage }: { stage: number }) {
 export function Footer() {
   return <footer className="footer">
     <span><img src={asset('assets/dota.svg')} alt="" /> Неофициальный фан-проект. Dota 2 и игровые материалы принадлежат Valve.</span>
-    <a href="https://github.com/odota/dotaconstants" target="_blank" rel="noreferrer">Данные OpenDota · {patch}</a>
+    <a href="https://github.com/odota/dotaconstants" target="_blank" rel="noreferrer">Данные OpenDota</a>
   </footer>
 }
 
@@ -59,9 +59,9 @@ export function Background({ intensity }: { intensity: Settings['effects'] }) {
   </div>
 }
 
-export function Drawer({ type, settings, update, history, openResult, clear, close }: {
+export function Drawer({ type, settings, update, history, openResult, remove, clear, close }: {
   type: 'settings' | 'history'; settings: Settings; update: (settings: Settings) => void; history: Result[];
-  openResult: (result: Result) => void; clear: () => void; close: () => void
+  remove:(result:Result)=>void; openResult: (result: Result) => void; clear: () => void; close: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -69,7 +69,7 @@ export function Drawer({ type, settings, update, history, openResult, clear, clo
     node?.showModal()
     return () => node?.close()
   }, [])
-  const toggle = (key: 'sound' | 'calm') => update({ ...settings, [key]: !settings[key] })
+  const toggle = (key: 'sound' | 'calm' | 'protect' | 'video') => update({ ...settings, [key]: !settings[key] })
   return <dialog ref={dialog} className="drawer" aria-labelledby="drawer-title" onCancel={close}
     onClick={event => { if (event.target === event.currentTarget) close() }}>
     <div className="drawer-content">
@@ -86,14 +86,20 @@ export function Drawer({ type, settings, update, history, openResult, clear, clo
         }}><option value="full">Полная</option><option value="low">Низкая</option><option value="off">Выключен</option></select></label>
         <label><span>Скорость рулеток</span><select value={settings.speed} onChange={event => update({ ...settings, speed: event.target.value === 'fast' ? 'fast' : 'normal' })}>
           <option value="normal">Обычная</option><option value="fast">Быстрая</option></select></label>
-        <label><span>Уменьшенное движение</span><input type="checkbox" checked={settings.calm} onChange={() => toggle('calm')} /></label>
+        <label><span>Видео героев с CDN Valve</span><input type="checkbox" checked={settings.video} onChange={()=>toggle('video')}/></label>
+        <label><span>Отключить анимации</span><input type="checkbox" checked={settings.calm} onChange={() => toggle('calm')} /></label>
+        <label><span>Меньше повторов</span><input type="checkbox" checked={settings.protect} onChange={()=>toggle('protect')}/></label>
+        <button className="subtle-button" onClick={()=>update(defaultSettings)}>Сбросить настройки</button>
       </div> : <div className="history-list">
-        {history.length ? history.map((entry, index) => <button key={`${entry.date}-${index}`} className="history-entry" onClick={() => openResult(entry)}>
+        {history.length ? history.map((entry, index) => <article key={`${entry.date}-${index}`} className="history-row"><button className="history-entry" onClick={() => openResult(entry)}>
           <Art src={entry.hero.image} /><div><strong>{entry.hero.name}</strong><small>{entry.role.name} · {gold(totalCost(entry.build))} золота</small>
             <time dateTime={new Date(entry.date).toISOString()}>{new Date(entry.date).toLocaleString('ru-RU')}</time></div><Icon name="chevron" />
-        </button>) : <p className="empty-history">Здесь появятся последние 10 результатов с героем, ролью и сборкой.</p>}
+        </button>
+        <div className="mini-build">{entry.build.map(item=><Art key={item.id} src={item.image} alt={item.name}/>)}
+          <button className="icon-button" aria-label="Удалить запись" onClick={()=>remove(entry)}><Icon name="trash"/></button>
+        </div></article>) : <p className="empty-history">Здесь появятся последние 30 результатов с героем, ролью и сборкой.</p>}
       </div>}
-      <button className="subtle-button danger" disabled={!history.length} onClick={clear}><Icon name="trash" />Очистить историю</button>
+      {type === "history" && <button className="subtle-button danger" disabled={!history.length} onClick={clear}><Icon name="trash" />Очистить историю</button>}
     </div>
   </dialog>
 }

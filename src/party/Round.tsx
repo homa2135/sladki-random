@@ -18,17 +18,25 @@ import { Art } from '../components/Art'
 export function useRoundTime(round: Round | null, offset: number) {
   const [clock, setClock] = useState(Date.now)
   useEffect(() => {
-    const update = () => setClock(Date.now())
-    update()
+    const update = () => { if (!document.hidden) setClock(Date.now()) }
+    setClock(Date.now())
     if (!round || Date.now() + offset >= round.start + round.duration) return
     const id = setInterval(() => {
       update()
       if (Date.now() + offset >= round.start + round.duration) clearInterval(id)
     }, 55)
-    return () => clearInterval(id)
+    document.addEventListener('visibilitychange',update)
+    return () => {
+      document.removeEventListener('visibilitychange',update)
+      clearInterval(id)
+    }
   }, [round?.id, offset])
   const progress = round ? Math.max(0, Math.min(1, (clock + offset - round.start) / round.duration)) : 1
   return { active: progress < 1, frame: Math.floor(25 * (1 - (1 - progress) ** 2)), progress }
+}
+function frameHero(round:Round, id:string, frame:number) {
+  const lane = round.targets.indexOf(id)
+  return heroes[(round.seed + lane * 29 + frame * 17) % heroes.length]
 }
 export function HeroGrid({
   round,
@@ -41,8 +49,8 @@ export function HeroGrid({
   frame: number
   active: boolean
 }) {
-  const highlighted = players.map((p, i) =>
-    active ? heroes[(round.seed + (i + 1) * 29 + frame * (17 + i * 2)) % heroes.length].id : p.hero,
+  const highlighted = players.map(p =>
+    active ? frameHero(round,p.id,frame).id : p.hero,
   )
   return (
     <div className="party-grid" aria-label="Совместный выбор героев">
@@ -85,7 +93,7 @@ export function PlayerCard({
   const moving = (kind: string) => rolling && (round.kind === kind || round.kind === 'all')
   const seed = (round?.seed || 0) + index * 31
   const winner = heroes.find((h) => h.id === p.hero)
-  const hero = moving('hero') ? heroes[(seed + frame * 17) % heroes.length] : winner
+  const hero = moving('hero') ? frameHero(round!,p.id,frame) : winner
   const role = moving('role') ? roles[(seed + frame) % 5] : roles.find((r) => r.id === p.role)
   const build = p.build.map((id) => items.find((i) => i.id === id)!).filter(Boolean)
   return (
@@ -125,7 +133,7 @@ export function PlayerCard({
         {slotLabels.map((s, i) => {
           const spinning = moving('build') && progress < 0.75 + i * 0.05
           const pool = spinning
-            ? itemPools[i].filter((item) => build.every((b, j) => i === j || areItemsCompatible(item, b)))
+            ? itemPools[i].filter((item) => item.id !== build[i]?.id && build.every((b, j) => i === j || areItemsCompatible(item, b)))
             : []
           const item = spinning && pool.length ? pool[(seed + frame + i * 7) % pool.length] : build[i]
           return (
@@ -151,7 +159,7 @@ export function PlayerCard({
           {p.client ? 'Клиент подключён' : 'Клиент офлайн'} ·{' '}
           {p.armed && p.consent ? 'Испытания активны' : 'Испытания выключены'}
         </span>
-        {build.length === 6 && <b>{gold(totalCost(build))} ◈</b>}
+        {build.length === 6 && !moving('build') && <b>{gold(totalCost(build))} ◈</b>}
       </footer>
     </article>
   )

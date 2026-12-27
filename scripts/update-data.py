@@ -12,10 +12,10 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "public/assets"
-CONSTANTS = "odota/dotaconstants/3c962c20ddec8b9eb5f488c3da98aa92f408110f/build/"
-GAME = "dotabuff/d2vpkr/b60e7cc09661a5f0a48bda20302906c03f68b759/dota/"
-TRACKING = "SteamTracking/GameTracking-Dota2/e187ffcf9df3f6d6762ef69c49c4e8206f47325e/game/dota/pak01_dir/"
-ART = "lexogrine/dota2-assets/28300e78694d4254701fa3f531e3e2ee5edbc03a/"
+CONSTANTS = "odota/dotaconstants/f39638469a9ef3fef03222ba9dda32153924ca05/build/"
+GAME = "dotabuff/d2vpkr/9616c6a738593484f55bf25d7944bf61e5b38aad/dota/"
+TRACKING = "SteamTracking/GameTracking-Dota2/e191b762894441f1742a056d0c7ea36ea74cc3f0/game/dota/pak01_dir/"
+ART = "lexogrine/dota2-assets/5fd46e62eae3f8fb4d37121e67d69c1a8c23281a/"
 PORTRAITS = "AbstractStatus/dota_hero_img/7765c6546fbd490153345692724d77e96fb0b70b/"
 RAW = "https://raw.githubusercontent.com/"
 

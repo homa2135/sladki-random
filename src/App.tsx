@@ -1,4 +1,5 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { About } from './components/About'
+import { lazy, Suspense, useCallback, useMemo, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Background, Drawer, Footer, Header, Steps } from './components/Chrome'
 import { Icon } from './components/Icon'
@@ -6,20 +7,20 @@ import { Roster } from './components/Roster'
 import { Preparation } from './components/Preparation'
 import { copyBuild, downloadBuild, makeBuildImage } from './export'
 import { heroes, packResult, resultText, unpackResult, type Hero, type HistoryEntry, type Result } from './model'
-import { defaultSettings, sound, useStored, useSystemReducedMotion } from './preferences'
+import { defaultSettings, silence, sound, useStored, useSystemReducedMotion } from './preferences'
 import { useSession } from './session'
 
 const Party = lazy(() => import('./party/Party').then(module => ({ default: module.Party })))
 function currentMode() {
   const mode = location.hash.slice(1).split(/[/?]/)[0]
-  return mode === 'party' || mode === 'challenges' ? mode : 'solo'
+  return mode === 'about' || mode === 'party' || mode === 'challenges' ? mode : 'solo'
 }
 const initialPreview = heroes.find(hero => hero.key === 'axe') ?? heroes[0]
 
 export default function App() {
   const [mode,setMode] = useState(currentMode)
-  const visitedParty = useRef(mode !== 'solo')
-  if(mode !== 'solo') visitedParty.current = true
+  const visitedParty = useRef(mode === 'party' || mode === 'challenges')
+  if(mode === 'party' || mode === 'challenges') visitedParty.current = true
   useEffect(() => {
     const change = () => setMode(currentMode())
     window.addEventListener('hashchange',change)
@@ -30,11 +31,16 @@ export default function App() {
   const systemReduced = useSystemReducedMotion()
   const reduced = settings.calm || systemReduced
   const [notice, setNotice] = useState('')
-  const session = useSession(settings, reduced, setNotice)
+  const [preview, setPreview] = useState(initialPreview)
+  const session = useSession(settings, reduced, setNotice, setPreview)
   const { hero, role, build, spinning, roleRoll, itemRoll, revision } = session
+  useEffect(() => { if (!settings.sound || !settings.volume) silence() }, [settings.sound,settings.volume])
+  useEffect(() => {
+    if (mode !== 'solo') session.skip()
+    window.scrollTo(0,0)
+  }, [mode])
   const final = !!hero && !!role && !!build && !roleRoll && !itemRoll
   const [query, setQuery] = useState('')
-  const [preview, setPreview] = useState(initialPreview)
   const [drawer, setDrawer] = useState<'settings' | 'history' | null>(null)
   const [saving, setSaving] = useState(false)
   const lastRecorded = useRef(0)
@@ -45,16 +51,17 @@ export default function App() {
     setPreview(candidate)
     sound(settingsRef.current, 'hover')
   }, [])
-  const history = (Array.isArray(saved) ? saved : []).slice(0, 10).flatMap(entry => {
+  const history = useMemo(() => (Array.isArray(saved) ? saved : []).flatMap(entry => {
     const result = unpackResult(entry)
     return result ? [result] : []
-  })
+  }).slice(0,30),[saved])
 
   useEffect(() => {
     if (!hero || !role || !build || roleRoll || itemRoll || lastRecorded.current === revision) return
     lastRecorded.current = revision
     const entry = packResult({ hero, role, build, date: Date.now() })
-    setSaved(previous => [entry, ...(Array.isArray(previous) ? previous : [])].slice(0, 10))
+    setSaved(previous => [entry, ...(Array.isArray(previous) ? previous : []).filter(old =>
+      unpackResult(old) && (old.hero !== entry.hero || old.role !== entry.role || old.items.join() !== entry.items.join()))].slice(0, 30))
   }, [hero, role, build, roleRoll, itemRoll, revision, setSaved])
 
   useEffect(() => {
@@ -67,9 +74,10 @@ export default function App() {
     return () => window.clearTimeout(id)
   }, [notice])
 
-  function rollHero() {
+  function rollHero(all=false) {
     if (query) flushSync(() => setQuery(''))
-    session.newHero()
+    if (all) session.all()
+    else session.newHero()
   }
 
   function reset() {
@@ -136,7 +144,7 @@ export default function App() {
     <Header mode={mode} settings={settings} onSound={toggleSound} onSettings={() => setDrawer('settings')}
       onHistory={() => setDrawer('history')} onReset={mode === 'solo' && ((hero && !final) || spinning) ? reset : undefined} />
     <main className="shell">
-      <div hidden={mode !== 'solo'}><div className={`intro ${hero ? 'intro-prep' : ''}`}>
+      {mode === 'solo' && <div><div className={`intro ${hero ? 'intro-prep' : ''}`}>
         <div>
 
           <h1 ref={heading} tabIndex={-1}>{hero ? final ? 'Ты готов к матчу' : 'Герой выбран' : 'Сладкий рандом'}</h1>
@@ -144,17 +152,20 @@ export default function App() {
         </div>
         <Steps stage={hero ? final ? 2 : 1 : 0} />
       </div>
-      {hero ? <Preparation hero={hero} role={role} build={build} roleRoll={roleRoll} itemRoll={itemRoll} final={final}
-        reduced={reduced} onRole={session.newRole} onBuild={rollBuild}
+      {session.busy && <button className="skip subtle-button" onClick={session.skip}>Пропустить <Icon name="arrow"/></button>}
+      {hero ? <Preparation locks={session.locks} toggle={session.toggle} all={session.all} hero={hero} role={role} build={build} roleRoll={roleRoll} itemRoll={itemRoll} final={final}
+        reduced={reduced || !settings.video || mode !== "solo"} onRole={session.newRole} onBuild={rollBuild}
         finishRole={session.finishRole} finishItem={session.finishItem} onReset={reset} onCopy={copy} onSave={save}
         onShare={typeof navigator.share === 'function' ? share : undefined} saving={saving} /> :
-        <section className="roster-section"><Roster query={query} setQuery={setQuery} preview={preview} onInspect={inspect} onRoll={rollHero} spinning={spinning} /></section>}
-      </div>
-      {visitedParty.current && <div hidden={mode==='solo'}><Suspense fallback={<p>Загрузка пати…</p>}><Party mode={mode} navigate={next=>{location.hash=next}}/></Suspense></div>}
+        <section className="roster-section"><Roster query={query} setQuery={setQuery} preview={preview} onInspect={inspect} onRoll={()=>rollHero()} onAll={()=>rollHero(true)} onSelect={session.newHero} spinning={spinning} /></section>}
+      </div>}
+      {mode==='about' && <About/>}
+      {visitedParty.current && <div hidden={mode==='solo'|| mode==='about'}><Suspense fallback={<p>Загрузка пати…</p>}><Party settingsAudio={settings} mode={mode} navigate={next=>{location.hash=next}}/></Suspense></div>}
       <Footer />
     </main>
     <div aria-live="polite" className="notice-region">{notice && <div className="notice"><Icon name="target" />{notice}</div>}</div>
     {drawer && <Drawer type={drawer} settings={settings} update={setSettings} history={history} openResult={openResult}
-      clear={() => { setSaved([]); setNotice('История очищена') }} close={() => setDrawer(null)} />}
+      remove={result=>setSaved(history.filter(x=>x!==result).map(packResult))}
+      clear={() => { if(!confirm('Очистить всю историю?')) return; setSaved([]); setNotice('История очищена') }} close={() => setDrawer(null)} />}
   </div>
 }

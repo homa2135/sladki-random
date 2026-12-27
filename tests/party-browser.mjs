@@ -72,7 +72,12 @@ try {
   ]) {
     await button(a, name).click()
     await Promise.all([a, b].map((p) => p.locator(signal).first().waitFor()))
+    if (name.includes('героев')) {
+      assert.ok(await a.evaluate(()=>[...document.querySelectorAll('.party-player .party-hero h3')].every((label,i)=>
+        label.textContent===document.querySelector(i?'.track-two':'.track-one')?.title)))
+    }
     if (name.includes('билды')) {
+      assert.equal(await b.locator('.party-player footer b').count(),0)
       assert.equal(await b.locator(signal).count(), 12)
       await b.screenshot({ path: dir + '/rolling.png' })
     }

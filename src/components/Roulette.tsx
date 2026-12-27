@@ -1,3 +1,4 @@
+import { localStat, missingDescriptions } from '../data/ru'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { animate } from 'motion/mini'
 import { displayItem, gold, slotLabels, type Item, type Role } from '../model'
@@ -16,14 +17,30 @@ function ReelTrack({ className, start, end, duration, onFinish, children }: {
   finish.current = onFinish
   useEffect(() => {
     if (!ref.current) return
-    const animation = animate(ref.current, { transform: [start, end] }, { duration: duration / 1000, ease: easing })
-    let mounted = true
-    void animation.finished.then(() => {
-      if (mounted) finish.current()
-    }).catch(() => undefined)
+    const node = ref.current
+    let done = false
+    const complete = () => {
+      if (done) return
+      done = true
+      clearTimeout(timer)
+      finish.current()
+    }
+    const timer = window.setTimeout(complete, duration + 180)
+    let animation: ReturnType<typeof animate> | undefined
+    try {
+      const offset = (card: Element | null) => {
+        const el = card as HTMLElement
+        return `translateX(-${el.offsetLeft + el.offsetWidth / 2}px)`
+      }
+      const frames = className === 'role-strip'
+        ? [offset(node.firstElementChild), offset(node.lastElementChild)] : [start,end]
+      animation = animate(node, { transform: frames }, { duration: duration / 1000, ease: easing })
+      void animation.finished.then(complete,complete)
+    } catch { complete() }
     return () => {
-      mounted = false
-      animation.stop()
+      done = true
+      clearTimeout(timer)
+      animation?.stop()
     }
   }, [start, end, duration])
   return <div ref={ref} className={className} style={{ transform: start }}>{children}</div>
@@ -31,9 +48,8 @@ function ReelTrack({ className, start, end, duration, onFinish, children }: {
 
 export function RoleRoulette({ role, roll, onFinish }: { role: Role | null; roll: RoleRoll | null; onFinish: (key: number) => void }) {
   if (roll) {
-    const position = (roll.strip.length - 1) * -124 - 58
     return <div className="role-window" aria-label="Рулетка ролей">
-      <ReelTrack key={roll.key} className="role-strip" start="translateX(-58px)" end={`translateX(${position}px)`} duration={roll.duration} onFinish={() => onFinish(roll.key)}>
+      <ReelTrack key={roll.key} className="role-strip" start="none" end="none" duration={roll.duration} onFinish={() => onFinish(roll.key)}>
         {roll.strip.map((candidate, index) => <div className="role-card" key={index} data-position={candidate.id}>
           <div><span>0{candidate.id}</span><Icon name={candidate.icon} /></div><strong>{candidate.name}</strong><small>{candidate.short}</small>
         </div>)}
@@ -52,14 +68,15 @@ export function RoleRoulette({ role, roll, onFinish }: { role: Role | null; roll
 }
 
 export function ItemDetails({ item, close }: { item: Item; close: () => void }) {
+  const description = item.description || missingDescriptions[item.key]
   return <div className="item-details">
     <div className="item-details-head">
       <Art src={item.image} eager /><div><strong>{displayItem(item)}</strong>{item.ru !== item.name && <span>{item.name}</span>}</div>
       <button className="icon-button" aria-label="Закрыть подсказку" onClick={close}><Icon name="close" /></button>
     </div>
     <div className="item-details-meta"><span>{item.categories.map(category => ({ boots: 'Ботинки', damage: 'Урон', farm: 'Фарм', utility: 'Универсальный' })[category]).join(' / ') || 'Случайный предмет'}</span><span className="gold"><Icon name="coin" />{gold(item.cost)}</span></div>
-    {!!item.stats.length && <ul>{item.stats.map((stat, index) => <li key={index}>{stat}</li>)}</ul>}
-    {item.description ? <p>{item.description}</p> : item.abilities.map((ability, index) => <p key={index}>
+    {!!item.stats.length && <ul>{item.stats.map((stat, index) => <li key={index}>{localStat(stat)}</li>)}</ul>}
+    {description ? <p>{description}</p> : item.abilities.map((ability, index) => <p key={index}>
       <strong>{ability.type === 'active' ? 'Активная способность' : ability.type === 'passive' ? 'Пассивная способность' : 'Свойство'}{ability.name && ` · ${ability.name}`}</strong>{ability.description}
     </p>)}
   </div>

@@ -169,3 +169,25 @@ test('item details have resolved stats and use current category rules', () => {
   assert.ok(!itemPools[1].some(item => item.key === 'skypiercer'))
   assert.ok(items.every(item => item.stats.every(stat => !stat.includes('{value}'))))
 })
+
+test('repeat protection relaxes only required slots and never repeats an entire set', () => {
+  const pools = example.map(item => [item])
+  assert.throws(()=>rollBuild(pools,undefined,example),/совместимых/)
+  pools[0].push(gear('phase_boots'))
+  const next = rollBuild(pools,()=>0,example)
+  assert.equal(next[0].key,'phase_boots')
+  assert.ok(validateBuild(next))
+  assert.deepEqual(rollBuild(pools,()=>0),example)
+  let previous = example
+  for(let i=0;i<2000;i++){
+    const build = rollBuild(itemPools,undefined,previous)
+    assert.ok(validateBuild(build))
+    assert.ok(build.every(item=>!previous.includes(item)))
+    previous = build
+  }
+})
+
+test('old and malformed dates cannot crash the history drawer',()=>{
+  const entry=packResult({hero:heroes[0],role:roles[0],build:example,date:1e30})
+  assert.equal(unpackResult(entry),null)
+})

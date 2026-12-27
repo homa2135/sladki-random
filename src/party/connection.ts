@@ -46,7 +46,9 @@ export function useParty() {
     tries = useRef(0)
   const activeUrl = useRef(''),
     next = useRef<object | null>(null)
+  const handshake = useRef<number | undefined>(undefined)
   function stop() {
+    clearTimeout(handshake.current)
     clearTimeout(retry.current)
     const s = socket.current
     socket.current = null
@@ -72,6 +74,9 @@ export function useParty() {
     setStatus(auth.current ? 'Восстанавливаем связь…' : 'Подключение…')
     const s = new WebSocket(address)
     socket.current = s
+    handshake.current = window.setTimeout(() => {
+      if (socket.current === s) s.close()
+    },10000)
     s.onopen = () => {
       if (socket.current !== s) return
       if (auth.current) {
@@ -87,6 +92,7 @@ export function useParty() {
       try {
         const m = envelope.parse(JSON.parse(event.data))
         if (m.type === 'session.ok') {
+          clearTimeout(handshake.current)
           const token = typeof m.data.token === 'string' ? m.data.token : auth.current?.token
           if (!token) throw Error()
           auth.current = { room: m.room, member: m.member, token }

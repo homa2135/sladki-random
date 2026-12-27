@@ -1,13 +1,20 @@
 import { useEffect, useState } from 'react'
 
-export type Settings = { sound: boolean; volume: number; effects: 'off' | 'low' | 'full'; speed: 'normal' | 'fast'; calm: boolean }
-export const defaultSettings: Settings = { sound: false, volume: 35, effects: 'full', speed: 'normal', calm: false }
+export type Settings = { video: boolean; protect: boolean; sound: boolean; volume: number; effects: 'off' | 'low' | 'full'; speed: 'normal' | 'fast'; calm: boolean }
+export const defaultSettings: Settings = { video: false, protect: true, sound: false, volume: 35, effects: 'full', speed: 'normal', calm: false }
 
 export function useStored<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(() => {
     try {
       const cached = localStorage.getItem(key)
-      return cached ? (JSON.parse(cached) as T) : initial
+      const value = cached ? JSON.parse(cached) : initial
+      if (key !== 'sweet-settings') return value as T
+      const valid = { ...defaultSettings }
+      for (const k of ['sound','calm','protect','video'] as const) if (typeof value?.[k] === 'boolean') valid[k] = value[k]
+      if (['off','low','full'].includes(value?.effects)) valid.effects = value.effects
+      if (value?.speed === 'fast') valid.speed = 'fast'
+      if (Number.isFinite(value?.volume)) valid.volume = Math.min(100, Math.max(0,value.volume))
+      return valid as T
     } catch {
       return initial
     }
@@ -36,11 +43,16 @@ export function useSystemReducedMotion() {
 type Cue = 'hover' | 'tick' | 'start' | 'lock' | 'finish'
 let audio: AudioContext | undefined
 let lastClick = 0
+const voices = new Set<OscillatorNode>()
+export function silence() {
+  voices.forEach(node => node.stop())
+  voices.clear()
+}
 
 export function sound(settings: Settings, cue: Cue) {
-  if (!settings.sound || !settings.volume || typeof AudioContext === 'undefined') return
+  if (document.hidden || !settings.sound || !settings.volume || typeof AudioContext === 'undefined') return
   const quiet = cue === 'hover' || cue === 'tick'
-  if (quiet && performance.now() - lastClick < 48) return
+  if (performance.now() - lastClick < (quiet ? 48 : 25)) return
   lastClick = performance.now()
 
   try {
@@ -60,6 +72,8 @@ export function sound(settings: Settings, cue: Cue) {
     envelope.gain.setValueAtTime(Math.max(.001, settings.volume / 100 * (quiet ? .07 : .27)), start)
     envelope.gain.exponentialRampToValueAtTime(.001, start + length)
     oscillator.connect(envelope).connect(audio.destination)
+    voices.add(oscillator)
+    oscillator.onended = () => voices.delete(oscillator)
     oscillator.start(start)
     oscillator.stop(start + length)
   } catch {

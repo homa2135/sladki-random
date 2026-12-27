@@ -75,7 +75,7 @@ export const itemPools = categoriesBySlot.map(category => items.filter(item => {
 const allowedIds = itemPools.map(pool => new Set(pool.map(item => item.id)))
 
 function compatibleKnown(a: Item, b: Item): boolean {
-  return a.id !== b.id && !conflicts.get(a.id)!.has(b.key)
+  return a.id !== b.id && !conflicts.get(a.id)!.has(b.key) && !conflicts.get(b.id)!.has(a.key)
 }
 
 export function areItemsCompatible(a: Item, b: Item): boolean {
@@ -116,7 +116,29 @@ export function pick<T>(pool: readonly T[], index: RandomIndex = randomIndex): T
   return pool[index(pool.length)]
 }
 
-export function rollBuild(pools = itemPools, index: RandomIndex = randomIndex): Item[] {
+// Each upgrade line shares a budget within a slot. Farm is the scarcest
+// primary category. Secondary draws stay possible but carry less weight.
+function family(key: string) {
+  if (key.startsWith('dagon')) return 'dagon'
+  if (key.endsWith('_blink')) return 'blink'
+  if (key === 'starforge') return 'meteor_hammer'
+  if (key === 'mjollnir') return 'maelstrom'
+  return key
+}
+const weights = itemPools.map((pool, slot) => new Map(pool.map(item => {
+  const size = pool.filter(other => family(other.key) === family(item.key)).length
+  const farm = item.categories.includes('farm')
+  const budget = farm && slot !== 3 ? 5 : slot >= 4 && item.categories.includes('damage') ? 15 : 60
+  return [item.id, Math.round(12 * budget / size)]
+})))
+
+function draw(pool: Item[], slot: number, index: RandomIndex) {
+  const weight = weights[slot]
+  let ticket = index(pool.reduce((sum, item) => sum + weight.get(item.id)!, 0))
+  return pool.findIndex(item => (ticket -= weight.get(item.id)!) < 0)
+}
+
+export function rollBuild(pools = itemPools, index: RandomIndex = randomIndex, previous: readonly Item[] = []): Item[] {
   if (pools.length !== 6) throw new Error('В данных должно быть шесть пулов предметов.')
   const candidates = pools === itemPools ? itemPools : pools.map((pool, slot) =>
     pool.filter(item => eligible(item) && allowedIds[slot].has(item.id)).map(item => byId.get(item.id)!))
@@ -124,24 +146,28 @@ export function rollBuild(pools = itemPools, index: RandomIndex = randomIndex): 
   let attempts = 0
   const maxAttempts = 4096
 
-  function fill(slot: number): boolean {
+  const excluded = new Set(previous.map(item => item.id))
+  function fill(slot: number, repeats: number): boolean {
     if (slot === 6) return validateBuild(result)
-    const remaining = candidates[slot].filter(item => result.every(other => compatibleKnown(other, item)))
+    const remaining = candidates[slot].filter(item => (repeats || !excluded.has(item.id)) && result.every(other => compatibleKnown(other, item)))
     while (remaining.length && attempts < maxAttempts) {
       // Draw without replacement. A dead end tries another candidate at this slot.
-      const position = index(remaining.length)
+      const position = draw(remaining, slot, index)
       result.push(remaining[position])
       remaining[position] = remaining[remaining.length - 1]
       remaining.pop()
       attempts++
-      if (fill(slot + 1)) return true
+      if (fill(slot + 1, repeats - Number(excluded.has(result[slot].id)))) return true
       result.pop()
     }
     return false
   }
 
-  if (!fill(0)) throw new Error('Не удалось подобрать шесть совместимых предметов. Проверьте игровые данные.')
-  return result
+  for (let repeats = 0; repeats <= Math.min(5, excluded.size); repeats++) {
+    attempts = 0
+    if (fill(0, repeats)) return result
+  }
+  throw new Error('Не удалось подобрать шесть совместимых предметов. Проверьте игровые данные.')
 }
 
 export type Result = { hero: Hero; role: Role; build: Item[]; date: number }
@@ -156,7 +182,7 @@ export function packResult(result: Result): HistoryEntry {
 }
 
 export function unpackResult(entry: HistoryEntry): Result | null {
-  if (!entry || !Array.isArray(entry.items) || entry.items.length !== 6 || !Number.isFinite(entry.date)) return null
+  if (!entry || !Array.isArray(entry.items) || entry.items.length !== 6 || !Number.isFinite(new Date(entry.date).getTime()) || !Number.isSafeInteger(entry.date) || entry.date < 0) return null
   const hero = heroes.find(candidate => candidate.id === entry.hero)
   const role = roles.find(candidate => candidate.id === entry.role)
   const build = entry.items.map(id => byId.get(id))

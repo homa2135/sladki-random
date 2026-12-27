@@ -2,6 +2,8 @@ import type { SVGProps } from 'react'
 import type { Attribute } from '../model'
 
 const paths = {
+  lock: 'M6 10h12v11H6z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
+  unlock: 'M6 10h12v11H6z M8 10V7a4 4 0 0 1 8 0 M12 14v3',
   dice: 'M6 3.5h12a2.5 2.5 0 0 1 2.5 2.5v12a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V6A2.5 2.5 0 0 1 6 3.5Z M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01',
   search: 'm21 21-4.1-4.1M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z',
   volume: 'M3 9h4l5-4v14l-5-4H3z m12 0a4 4 0 0 1 0 6 m2-8a7 7 0 0 1 0 10',

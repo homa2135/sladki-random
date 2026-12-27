@@ -1,3 +1,4 @@
+import { sound, type Settings } from '../preferences'
 import { useEffect, useState } from 'react'
 import { asset, heroes, items, roles, displayItem, gold, totalCost } from '../model'
 import { useParty, invite, type PartyConnection } from './connection'
@@ -108,7 +109,7 @@ function ClientPanel({ c }: { c: PartyConnection }) {
     </section>
   )
 }
-export function Party({ mode, navigate }: { mode: string; navigate: (mode: string) => void }) {
+export function Party({ mode, navigate, settingsAudio }: { settingsAudio: Settings; mode: string; navigate: (mode: string) => void }) {
   const c = useParty(),
     { room: r, send } = c
   const [nickname, setNick] = useState(() => localStorage.getItem('sweet-nickname') || ''),
@@ -117,10 +118,24 @@ export function Party({ mode, navigate }: { mode: string; navigate: (mode: strin
     [hint, setHint] = useState('')
   const [serverOpen, setServerOpen] = useState(!c.url || !!invite().server)
   const [tab, setTab] = useState<'create' | 'join'>(invite().code ? 'join' : 'create')
+  useEffect(()=>{
+    const updateInvite = () => {
+      const current = invite()
+      if (r || !current.code) return
+      setCode(current.code.toUpperCase())
+      setTab('join')
+      if (current.server) { c.setUrl(current.server); setServerOpen(true) }
+    }
+    window.addEventListener('hashchange',updateInvite)
+    return ()=>window.removeEventListener('hashchange',updateInvite)
+  },[r,c.setUrl])
   const [editNick, setEditNick] = useState('')
   const [settings, setSettings] = useState(false)
   const m = r?.members.find((p) => p.id === c.me),
     host = r?.host === c.me
+  useEffect(()=>{
+    if (r?.members.length === 2) sound(settingsAudio,'lock')
+  },[r?.members.length])
   const animation = useRoundTime(r?.round || null, c.offset)
   const completed =
     !!r &&
