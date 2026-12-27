@@ -27,21 +27,22 @@ export function RevengeComposition({ reduced, settings }: { reduced:boolean; set
     if(!draw) { setFailed(true); return }
     let visible = false, stopped = false, frame = 0
     let time = 0, last = 0, due = 0
-    const pointer = { x:0, y:0, active:false, strength:0 }
+    const pointer = { x:.71, y:.48, targetX:.71, targetY:.48, active:false, strength:0 }
     const follow = (event:PointerEvent)=>{
       const bounds = surface.getBoundingClientRect()
-      pointer.x = (event.clientX-bounds.left)/bounds.width
-      pointer.y = (event.clientY-bounds.top)/bounds.height
-      pointer.active = pointer.x>.45 && pointer.y>.12 && pointer.y<.85
+      pointer.targetX = (event.clientX-bounds.left)/bounds.width
+      pointer.targetY = (event.clientY-bounds.top)/bounds.height
+      pointer.active = pointer.targetX>.45 && pointer.targetY>.12 && pointer.targetY<.85
     }
     const leave = ()=>{ pointer.active = false }
     const lines = root.querySelectorAll<HTMLElement>('.revenge-quote span, .revenge-caption')
     function paint(){
       draw!(time,pointer)
-      if(time<4.2) lines.forEach((line,i)=>{
-        const t = Math.max(0,Math.min(1,(time-[0,.62,1.88,2.85][i])/.8))
-        line.style.opacity = String(1-(1-t)**3)
-        line.style.transform = 'translateY('+12*(1-t)**3+'px)'
+      if(time<5.4) lines.forEach((line,i)=>{
+        const t = Math.max(0,Math.min(1,(time-[0,.82,1.95,3.2][i])/1.45))
+        const eased = t*t*(3-2*t)
+        line.style.opacity = String(eased)
+        line.style.transform = 'translateY('+7*(1-eased)+'px)'
       })
     }
     function animate(now:number){
@@ -52,7 +53,10 @@ export function RevengeComposition({ reduced, settings }: { reduced:boolean; set
       time += Math.max(0,Math.min(.1,(now-last)/1000))
       if(before < .9 && time>=.9) sound(audio.current,'start')
       if(before < 2.6 && time>=2.6) sound(audio.current,'revenge')
-      pointer.strength += ((pointer.active ? 1 : 0)-pointer.strength)*.2
+      const blend = 1-Math.exp(-4*(time-before))
+      pointer.x += (pointer.targetX-pointer.x)*blend
+      pointer.y += (pointer.targetY-pointer.y)*blend
+      pointer.strength += ((pointer.active ? 1 : 0)-pointer.strength)*blend
       last = now
       due = now+interval-((now-due)%interval)
       paint()
