@@ -160,7 +160,7 @@ export default function App() {
         <section className="roster-section"><Roster query={query} setQuery={setQuery} preview={preview} onInspect={inspect} onRoll={()=>rollHero()} onAll={()=>rollHero(true)} onSelect={session.newHero} spinning={spinning} /></section>}
       </div>}
       {mode==='about' && <Suspense fallback={<p>Загрузка истории…</p>}><About reduced={reduced} settings={settings}/></Suspense>}
-      {visitedParty.current && <div hidden={mode==='solo'|| mode==='about'}><Suspense fallback={<p>Загрузка пати…</p>}><Party settingsAudio={settings} mode={mode} navigate={next=>{location.hash=next}}/></Suspense></div>}
+      {visitedParty.current && <div hidden={mode==='solo'|| mode==='about'}><Suspense fallback={<p>Загрузка пати…</p>}><Party reduced={reduced} settingsAudio={settings} mode={mode} navigate={next=>{location.hash=next}}/></Suspense></div>}
       <Footer />
     </main>
     <div aria-live="polite" className="notice-region">{notice && <div className="notice"><Icon name="target" />{notice}</div>}</div>

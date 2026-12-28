@@ -54,7 +54,7 @@ export function Background({ intensity }: { intensity: Settings['effects'] }) {
   }, [])
   return <div ref={ref} className={`background ${count ? 'background-live' : ''} ${intensity === 'low' ? 'background-low' : ''}`} aria-hidden="true">
     {Array.from({ length: count }, (_, index) => <i key={index} style={{
-      left: `${(index * 37 + 9) % 98}%`, animationDelay: `-${index * 1.77}s`, animationDuration: `${10 + index % 5 * 2}s`,
+      left: `${(index * 37 + 9) % 98}%`, animationDelay: `-${index * 1.77}s`, animationDuration: `${16 + index % 5 * 3}s`,
     }} />)}
   </div>
 }

@@ -13,14 +13,20 @@ import {
   areItemsCompatible,
 } from '../model'
 import type { Member, Round } from '../../shared/party'
-import { Art } from '../components/Art'
+import { Art, BlendedArt } from '../components/Art'
 
-export function useRoundTime(round: Round | null, offset: number) {
+export function useRoundTime(round: Round | null, offset: number, reduced: boolean) {
   const [clock, setClock] = useState(Date.now)
   useEffect(() => {
     const update = () => { if (!document.hidden) setClock(Date.now()) }
     setClock(Date.now())
     if (!round || Date.now() + offset >= round.start + round.duration) return
+    const end = round.start + round.duration - offset
+    if (reduced) {
+      // Keep results hidden until the shared server deadline.
+      const timeout = setTimeout(() => setClock(Math.max(end,Date.now())), Math.max(0,end-Date.now()))
+      return () => clearTimeout(timeout)
+    }
     const id = setInterval(() => {
       update()
       if (Date.now() + offset >= round.start + round.duration) clearInterval(id)
@@ -30,9 +36,10 @@ export function useRoundTime(round: Round | null, offset: number) {
       document.removeEventListener('visibilitychange',update)
       clearInterval(id)
     }
-  }, [round?.id, offset])
+  }, [round?.id, offset, reduced])
   const progress = round ? Math.max(0, Math.min(1, (clock + offset - round.start) / round.duration)) : 1
-  return { active: progress < 1, frame: Math.floor(25 * (1 - (1 - progress) ** 2)), progress }
+  const display = reduced && progress < 1 ? 0 : progress
+  return { active: progress < 1, frame: Math.floor(11 * (1 - (1 - display) ** 1.65)), progress:display }
 }
 function frameHero(round:Round, id:string, frame:number) {
   const lane = round.targets.indexOf(id)
@@ -115,8 +122,8 @@ export function PlayerCard({
         </b>
       </header>
       {hero && (
-        <div className="party-hero">
-          <Art src={hero.portrait || hero.image} eager />
+        <div className="party-hero" data-moving={moving('hero')}>
+          <BlendedArt src={moving('hero') ? hero.image : hero.portrait || hero.image} />
           <div>
             <small>{attributes[hero.attribute].name}</small>
             <h3>{hero.name}</h3>
@@ -125,7 +132,7 @@ export function PlayerCard({
       )}
       <div className={'party-role ' + (moving('role') ? 'rolling' : '')}>
         <small>Позиция</small>
-        <strong key={moving('role') ? frame : 'end'}>
+        <strong>
           {role ? '0' + role.id + ' · ' + role.name : 'Ещё не выбрана'}
         </strong>
       </div>
@@ -143,13 +150,13 @@ export function PlayerCard({
               title={item ? displayItem(item) + ' · ' + gold(item.cost) : s}
             >
               {item ? (
-                <div className="rolling-art" key={spinning ? frame : 'end'}>
-                  <Art src={item.image} />
+                <div className="rolling-art">
+                  <BlendedArt src={item.image} />
                 </div>
               ) : (
                 <span>{s}</span>
               )}
-              {item && <small>{displayItem(item)}</small>}
+              {item && <small>{spinning ? s : displayItem(item)}</small>}
             </div>
           )
         })}

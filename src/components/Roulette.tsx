@@ -1,5 +1,5 @@
 import { localStat, missingDescriptions } from '../data/ru'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { animate } from 'motion/mini'
 import { displayItem, gold, slotLabels, type Item, type Role } from '../model'
 import { Icon } from './Icon'
@@ -7,7 +7,7 @@ import { Art } from './Art'
 
 export type RoleRoll = { strip: Role[]; duration: number; key: number }
 export type ItemRoll = { winner: Item[]; strips: Item[][]; durations: number[]; stopped: number; key: number }
-const easing: [number, number, number, number] = [.35, .02, .12, 1]
+const easing: [number, number, number, number] = [.3, .04, .35, 1]
 
 function ReelTrack({ className, start, end, duration, onFinish, children }: {
   className: string; start: string; end: string; duration: number; onFinish: () => void; children: ReactNode
@@ -15,7 +15,7 @@ function ReelTrack({ className, start, end, duration, onFinish, children }: {
   const ref = useRef<HTMLDivElement>(null)
   const finish = useRef(onFinish)
   finish.current = onFinish
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!ref.current) return
     const node = ref.current
     let done = false

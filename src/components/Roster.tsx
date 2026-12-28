@@ -2,7 +2,7 @@ import aliases from '../data/aliases.json'
 import { memo, useCallback, useMemo, useRef, type CSSProperties } from 'react'
 import { attributes, heroes, type Attribute, type Hero } from '../model'
 import { Icon, AttributeIcon } from './Icon'
-import { Art } from './Art'
+import { Art, BlendedArt } from './Art'
 
 const groups = Object.entries(attributes) as [Attribute, typeof attributes[Attribute]][]
 const normalize = (text:string) => text.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]/g,'')
@@ -57,7 +57,7 @@ export function Roster({ query, setQuery, preview, onInspect, onRoll, onSelect, 
       <aside className="roster-aside">
         <div className="scan-preview">
           <div className="scan-image">
-            <Art key={preview.id} src={spinning ? preview.image : preview.portrait ?? preview.image} alt={preview.name} eager />
+            <BlendedArt src={spinning ? preview.image : preview.portrait ?? preview.image} alt={preview.name} />
           </div>
           <div className="scan-name"><strong>{preview.name}</strong><span style={{ color: attributes[preview.attribute].color }}>
             <AttributeIcon attribute={preview.attribute} />{attributes[preview.attribute].name}</span></div>

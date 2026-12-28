@@ -88,14 +88,14 @@ export function useSession(settings: Settings, reduced: boolean, onError: (messa
   function reels(plan: Plan) {
     if (plan.role) {
       const duration = 3000 * scale
-      setRoleRoll({ strip: strip(roles, plan.role, 27), duration, key: ++counter.current })
+      setRoleRoll({ strip: strip(roles, plan.role, scale < 1 ? 8 : 15), duration, key: ++counter.current })
       for (const fraction of [.09,.16,.22,.28,.34,.4,.48,.58,.72,.88]) later(() => play('tick'), duration * fraction)
     }
     if (plan.build) {
       const winner = plan.build
       const durations = winner.map((_, slot) => (1800 + 400 * slot) * scale)
       const strips = winner.map((item, slot) => strip(itemPools[slot].filter(candidate =>
-        winner.every((other, position) => position === slot || areItemsCompatible(candidate, other))), item, 15 + slot * 2))
+        winner.every((other, position) => position === slot || areItemsCompatible(candidate, other))), item, Math.round((9 + slot * 1.6) * (scale < 1 ? .6 : 1))))
       setItemRoll({ winner, strips, durations, stopped: 0, key: ++counter.current })
       if (!plan.role) for (let i=1;i<12;i++) later(() => play('tick'), (70*i + i*i*6)*scale)
     }
@@ -134,11 +134,12 @@ export function useSession(settings: Settings, reduced: boolean, onError: (messa
     // A mobile viewport may contain only part of the roster. Keep the
     // highlighted hero visible in the preview without scrolling the page.
     const candidates = heroes.filter(h => visible.has(h.id))
-    const frames = manual ? [winner] : strip(candidates.length >= 4 ? candidates : heroes,winner,25)
+    const steps = scale < 1 ? 8 : 14
+    const frames = manual ? [winner] : strip(candidates.length >= 4 ? candidates : heroes,winner,steps)
     let time = 0
     frames.forEach((candidate,i) => {
       const final = candidate === winner
-      time += manual ? 0 : (36 + 295 * (i / 25) ** 3) * scale
+      time += manual ? 0 : (110 + 270 * (i / steps) ** 3) * scale * 14 / steps
       later(() => {
         highlighted.current?.classList.remove('hero-tick','hero-winner')
         const card = document.querySelector<HTMLElement>(`[data-hero="${candidate.id}"]`)
@@ -151,7 +152,7 @@ export function useSession(settings: Settings, reduced: boolean, onError: (messa
     later(() => {
       commit({hero:winner})
       reels(plan)
-    }, time + (manual ? 280 : 820 * scale))
+    }, time + (manual ? 370 : 790 * scale))
   }
 
   function finishRole(key: number) {

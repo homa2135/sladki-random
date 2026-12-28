@@ -31,3 +31,25 @@ export function HeroArt({ hero, animated }: { hero: Hero; animated: boolean }) {
     {animated && active && <HeroMotion src={hero.large} />}
   </div>
 }
+
+// Hold the last decoded frame until the replacement is ready. Only two
+// images can be mounted even when the pointer crosses the whole roster.
+export function BlendedArt({ src, alt = '' }: { src: string; alt?: string }) {
+  const [images, setImages] = useState({ current: src, previous: '' })
+  useEffect(() => {
+    if (images.current === src) return
+    let cancelled = false
+    const next = new Image()
+    next.src = asset(src)
+    const display = () => {
+      if (!cancelled) setImages({ current: src, previous: images.current })
+    }
+    void next.decode().then(display, display)
+    return () => { cancelled = true }
+  }, [src, images.current])
+
+  return <span className="art-blend">
+    <Art src={images.current} alt={alt} eager />
+    {images.previous && <Art key={images.previous} src={images.previous} className="art-out" eager />}
+  </span>
+}

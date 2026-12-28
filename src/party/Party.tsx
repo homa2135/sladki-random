@@ -109,7 +109,7 @@ function ClientPanel({ c }: { c: PartyConnection }) {
     </section>
   )
 }
-export function Party({ mode, navigate, settingsAudio }: { settingsAudio: Settings; mode: string; navigate: (mode: string) => void }) {
+export function Party({ mode, navigate, settingsAudio, reduced }: { reduced:boolean; settingsAudio: Settings; mode: string; navigate: (mode: string) => void }) {
   const c = useParty(),
     { room: r, send } = c
   const [nickname, setNick] = useState(() => localStorage.getItem('sweet-nickname') || ''),
@@ -136,7 +136,7 @@ export function Party({ mode, navigate, settingsAudio }: { settingsAudio: Settin
   useEffect(()=>{
     if (r?.members.length === 2) sound(settingsAudio,'lock')
   },[r?.members.length])
-  const animation = useRoundTime(r?.round || null, c.offset)
+  const animation = useRoundTime(r?.round || null, c.offset, reduced)
   const completed =
     !!r &&
     r.members.length === 2 &&

@@ -38,6 +38,9 @@ async function assertMatchLayout(page) {
     const role = box('.role-panel')
     const inventory = box('.build-panel')
     const actions = box('.result-actions')
+    if (innerWidth === 1366 && innerHeight === 768 && actions.bottom > innerHeight) {
+      problems.push('result controls require scrolling on a laptop')
+    }
     if (!portrait?.naturalWidth || !portraitBox || portraitBox.width < 100 || portraitBox.height < 100 ||
       !inside(portraitBox, hero) || getComputedStyle(portrait).objectFit !== 'contain') {
       problems.push('hero art is missing or clipped')
